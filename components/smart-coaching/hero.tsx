@@ -1,109 +1,129 @@
-"use client"
+'use client'
 
-import Image from "next/image"
-import { ArrowRight, Play } from "lucide-react"
-import { navLinks, trustedLeagues } from "./data"
+import Image from 'next/image'
+import { Button } from '@/components/ui/buttons'
+import { cn } from '@/lib/utils'
+import { clubLogos, navLinks } from './data'
 
 function scrollToId(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
+/* Figma: Header - TopNavBar (2518:10250) — 80px tall, blurred 80% background. */
 export function Navbar() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-[rgba(19,19,19,0.8)] backdrop-blur-[6px]">
+      <div className="sc-container flex h-20 items-center justify-between">
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="inline-flex items-baseline font-display text-lg tracking-wider"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Smart Coaching — back to top"
+          className="relative h-[21.27px] w-[253.77px] shrink-0"
         >
-          SMART<span className="text-primary">COACHING</span>
-          <span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-primary" />
+          <Image
+            src="/images/figma/logo-wordmark.svg"
+            alt="Smart Coaching"
+            fill
+            priority
+            className="object-contain"
+          />
         </button>
-        <ul className="hidden items-center gap-8 md:flex">
+
+        <nav className="hidden h-full items-center gap-8 md:flex">
           {navLinks.map((link) => (
-            <li key={link.label}>
-              <button
-                type="button"
-                onClick={() => scrollToId(link.target)}
-                className="font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {link.label}
-              </button>
-            </li>
+            <button
+              key={link.label}
+              type="button"
+              onClick={() => scrollToId(link.target)}
+              className={cn(
+                'sc-eyebrow flex h-full items-center transition-colors',
+                link.active
+                  ? 'border-b-2 border-accent pb-1.5 pt-1 text-accent'
+                  : 'text-muted-foreground hover:text-accent',
+              )}
+            >
+              {link.label}
+            </button>
           ))}
-        </ul>
-        <button
-          type="button"
-          onClick={() => scrollToId("book")}
-          className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-105"
-        >
-          Contact Us
-          <ArrowRight className="h-3.5 w-3.5" />
-        </button>
-      </nav>
+        </nav>
+
+        <Button size="nav" onClick={() => scrollToId('book')}>
+          Contact us
+        </Button>
+      </div>
     </header>
   )
 }
 
+/* Figma: Hero - Analyse. Build. Perform. (2518:10215) */
 export function Hero() {
   return (
-    <section className="relative flex min-h-svh items-center overflow-hidden">
-      <Image
-        src="/images/hero.png"
-        alt="Professional footballer training in front of a goal"
-        fill
-        priority
-        className="object-cover object-right"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/20" />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+    <section className="relative flex min-h-[1015px] items-center overflow-hidden pb-[140px] pt-[220px]">
+      {/* Background image & overlays (2518:10217) */}
+      <div className="absolute inset-0">
+        {/*
+         * Two layered photos at 60% opacity, per Figma: a stretched backdrop
+         * (2518:10218) with the analysis huddle composited over its right side
+         * (2518:10219 — left 444/1610, top 66/1015, 1320x1026).
+         */}
+        <div className="absolute inset-0 overflow-hidden opacity-60">
+          <Image
+            src="/images/figma/hero-bg.jpg"
+            alt=""
+            aria-hidden
+            fill
+            sizes="100vw"
+            className="object-cover object-[center_63%]"
+          />
+          <div className="absolute left-[27.58%] top-[6.5%] h-[101.08%] w-[81.99%]">
+            <Image
+              src="/images/figma/hero-players.jpg"
+              alt=""
+              aria-hidden
+              fill
+              priority
+              sizes="82vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#131313] via-[rgba(19,19,19,0.8)] to-[rgba(19,19,19,0)]" />
+        <div className="bg-grid absolute inset-y-[42px] left-[342px] right-0 opacity-20" />
+      </div>
 
-      <div className="relative z-[1] mx-auto w-full max-w-7xl px-6 pb-16 pt-32 lg:px-10">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/60 px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            Smart Coaching <span className="text-foreground/40">/</span> v3.4.2
-          </span>
-          <h1 className="mt-6 font-display text-6xl leading-[0.9] text-balance md:text-8xl lg:text-9xl">
-            ANALYSE.
-            <br />
-            <span className="text-primary">BUILD.</span>
-            <br />
-            PERFORM.
-          </h1>
-          <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            We turn your matches into data-driven development. Professional video breakdowns, tactical
-            intelligence and a plan built specifically around you.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={() => scrollToId("book")}
-              className="group inline-flex items-center gap-3 rounded-full bg-primary px-8 py-4 font-mono text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-[1.03]"
-            >
-              Book Your Analysis
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToId("features")}
-              className="inline-flex items-center gap-3 rounded-full border border-border px-8 py-4 font-mono text-sm font-semibold uppercase tracking-widest text-foreground transition-colors hover:bg-secondary"
-            >
-              <Play className="h-4 w-4 text-primary" />
-              See How It Works
-            </button>
+      {/* Content container (2518:10224) — 12-col grid, copy occupies cols 1-6 */}
+      <div className="sc-container relative grid grid-cols-12 gap-6">
+        <div className="col-span-12 flex flex-col gap-8 py-12 lg:col-span-6">
+          <div className="flex flex-col gap-4">
+            <p className="sc-eyebrow tracking-[2.4px] text-accent">SMART COACHING / V3.4.2</p>
+            <h1 className="font-display text-[72px] uppercase leading-[72px] tracking-[1.44px] text-foreground">
+              Analyse. <span className="text-primary">Build.</span>
+              <br />
+              Perform.
+            </h1>
           </div>
 
-          <div className="mt-14 border-t border-border/60 pt-6">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              Trusted by professional players from
-            </p>
-            <div className="mt-3 flex flex-wrap gap-x-8 gap-y-2">
-              {trustedLeagues.map((league) => (
-                <span key={league} className="font-display text-xl text-foreground/70">
-                  {league}
-                </span>
+          <div className="flex flex-wrap gap-4 pt-4">
+            <Button onClick={() => scrollToId('book')} className="h-[64.39px] w-[294.19px] px-0">
+              Book Your Analysis
+            </Button>
+            <Button variant="outline" onClick={() => scrollToId('services')}>
+              See How It Works
+            </Button>
+          </div>
+
+          <div className="flex flex-col gap-4 pt-12">
+            <p className="sc-eyebrow text-subtle">Trusted by Professional Players from</p>
+            <div className="flex items-center gap-6 opacity-50 grayscale">
+              {clubLogos.map((logo) => (
+                <Image
+                  key={logo.src}
+                  src={logo.src}
+                  alt=""
+                  aria-hidden
+                  width={logo.width}
+                  height={logo.height}
+                />
               ))}
             </div>
           </div>

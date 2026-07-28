@@ -1,112 +1,348 @@
 import type { LucideIcon } from "lucide-react"
-import { Video, Target, LineChart, HeartPulse, Activity, Gauge, Timer } from "lucide-react"
+import { Building2, ClipboardList, User } from "lucide-react"
 
-export const navLinks = [
-  { label: "Performance", target: "features" },
-  { label: "Scouting", target: "quality" },
-  { label: "Tactics", target: "features" },
-  { label: "Academy", target: "players" },
+/* Region + role options for the pre-landing onboarding gate. */
+export const onboardingRegions = [
+  {
+    id: "uk",
+    title: "United Kingdom",
+    description: "For players, professionals and agencies based in the UK.",
+    image: "/images/uk-map.png",
+  },
+  {
+    id: "global",
+    title: "Global",
+    description: "For players, professionals and agencies outside the United Kingdom.",
+    image: "/images/world-map.png",
+  },
 ]
 
-export const trustedLeagues = ["EPL", "Championship", "Bundesliga", "Serie A"]
-
-export type Feature = {
+export const onboardingRoles: {
+  id: string
   title: string
   description: string
   icon: LucideIcon
+  illustration: string
+}[] = [
+  {
+    id: "player",
+    title: "Player",
+    description:
+      "Improve your game through professional performance analysis and personalised development.",
+    icon: User,
+    illustration: "/images/role-player.png",
+  },
+  {
+    id: "professional",
+    title: "Professional Player",
+    description:
+      "Advanced tactical analysis and elite performance support for professional footballers.",
+    icon: ClipboardList,
+    illustration: "/images/role-pro.png",
+  },
+  {
+    id: "agency",
+    title: "Agency",
+    description:
+      "Player profiling, recruitment intelligence and performance reports for agencies.",
+    icon: Building2,
+    illustration: "/images/role-agency.png",
+  },
+]
+
+export const navLinks = [
+  { label: "Performance", target: "services", active: true },
+  { label: "Scouting", target: "quality" },
+  { label: "Tactics", target: "differently" },
+  { label: "Academy", target: "players" },
+]
+
+/* Hero trust row (2518:10241) — sizes are the designed leaf dimensions. */
+export const clubLogos = [
+  { src: "/images/figma/club-1.svg", width: 30, height: 30 },
+  { src: "/images/figma/club-2.svg", width: 24, height: 30 },
+  { src: "/images/figma/club-3.svg", width: 24, height: 31.5 },
+  { src: "/images/figma/club-4.svg", width: 30, height: 28.5 },
+]
+
+export type CoreService = {
+  title: string
+  /** Newlines are preserved — the Mental & Health card is two paragraphs. */
+  description: string
+  icon: { src: string; width: number; height: number }
+  /** The Mental & Health card spans both columns (2518:10294). */
+  wide?: boolean
 }
 
-export const features: Feature[] = [
+/* Figma: Core Services feature grid (2518:10286) */
+export const coreServices: CoreService[] = [
   {
     title: "Video Analysis",
-    description: "Frame-by-frame breakdowns of every action, so nothing in your game goes unseen.",
-    icon: Video,
+    description: "Break down every action from your matches.",
+    icon: { src: "/images/figma/icon-video.svg", width: 20, height: 16 },
   },
   {
     title: "Tactical Intelligence",
-    description: "Positioning, movement and decision-making mapped against professional standards.",
-    icon: Target,
+    description: "Understand positioning, movement and decision making.",
+    icon: { src: "/images/figma/icon-tactical.svg", width: 19.06, height: 20 },
+  },
+  {
+    title: "Performance Data",
+    description: "Measure your game using professional metrics.",
+    icon: { src: "/images/figma/icon-data.svg", width: 18, height: 18 },
+  },
+  {
+    title: "Individual Development",
+    description: "Every programme is built specifically around your analysis.",
+    icon: { src: "/images/figma/icon-individual.svg", width: 18, height: 21 },
+  },
+  {
+    title: "Mental & Health Screening",
+    description:
+      "Powered by Performance 360\nAssessing habits to drive peak performance on the pitch.",
+    icon: { src: "/images/figma/icon-mental.svg", width: 18, height: 18 },
+    wide: true,
+  },
+]
+
+/*
+ * Figma: See The Game Differently — Feature Grid (2518:10440).
+ * Icon leaf sizes are the 0.876x-scaled render sizes from the frame.
+ */
+export const seeDifferentlyFeatures: CoreService[] = [
+  {
+    title: "Video Analysis",
+    description: "Detailed breakdown of every important moment.",
+    icon: { src: "/images/figma/icon-sgd-video.svg", width: 17.52, height: 14.01 },
+  },
+  {
+    title: "Tactical Intelligence",
+    description: "Improve positioning and decision making.",
+    icon: { src: "/images/figma/icon-sgd-tactical.svg", width: 16.65, height: 17.52 },
   },
   {
     title: "Performance Insights",
-    description: "Elite metrics turned into a clear, honest picture of where you stand.",
-    icon: LineChart,
+    description: "Identify strengths, weaknesses and key improvement areas.",
+    icon: { src: "/images/figma/icon-sgd-insights.svg", width: 15.77, height: 15.77 },
   },
   {
-    title: "Mental & Health Support",
-    description: "Powered by Performance 360 — strong minds and bodies build stronger players.",
-    icon: HeartPulse,
+    title: "Mental & Health support",
+    description: "Assessing habits and testing ones behaviours.",
+    icon: { src: "/images/figma/icon-sgd-insights.svg", width: 15.77, height: 15.77 },
+  },
+  {
+    title: "Personal Development",
+    description: "Every programme is tailored to the individual player.",
+    icon: { src: "/images/figma/icon-sgd-personal.svg", width: 15.77, height: 15.77 },
+    wide: true,
   },
 ]
 
-export type QualityStat = {
-  label: string
-  value: string
-  icon: LucideIcon
-  accent?: boolean
+export type ProcessVisual = "video" | "radar" | "bars" | "tactical"
+
+export type ProcessStep = {
+  step: string
+  /** Newlines mirror the designed two-line card titles. */
+  title: string
+  description: string
+  visual: ProcessVisual
 }
 
-export const qualityStats: QualityStat[] = [
-  { label: "Analyst Workspace", value: "v2.0", icon: Gauge, accent: true },
-  { label: "Pass Accuracy", value: "94%", icon: Activity },
-  { label: "Distance Covered", value: "11.2 km", icon: Timer },
+/* Figma: Our Analysis Process — Workflow Journey Layout (2518:10332) */
+export const processSteps: ProcessStep[] = [
+  {
+    step: "01",
+    title: "Match Analysis",
+    description:
+      "Every match is carefully reviewed to identify strengths, weaknesses and key moments.",
+    visual: "video",
+  },
+  {
+    step: "02",
+    title: "Performance\nBreakdown",
+    description:
+      "Professional performance metrics reveal exactly where improvements can be made.",
+    visual: "radar",
+  },
+  {
+    step: "03",
+    title: "Mental & Health\nScreening",
+    description: "Powered by Performance 360\nStrong minds build stronger players.",
+    visual: "bars",
+  },
+  {
+    step: "04",
+    title: "Personal\nDevelopment Plan",
+    description:
+      "Every player receives a personalised development programme based on their analysis.",
+    visual: "tactical",
+  },
+  {
+    step: "05",
+    title: "Continuous\nTracking",
+    description:
+      "Progress is continuously monitored to ensure measurable improvement over time.",
+    visual: "bars",
+  },
 ]
 
-export type Player = {
-  name: string
-  position: string
-  image: string
-  metric: string
-  metricLabel: string
-  cta: string
-  challenge: string
-  analysis: string
-  result: string
+/* Figma: Statistical Breakdown panel (2518:10508) — bar widths are as designed. */
+export const statBreakdown = [
+  { label: "Pass Accuracy", value: "88%", barWidth: "100%" },
+  { label: "Progressive Runs", value: "12%", barWidth: "13%" },
+  { label: "xG Contribution", value: "45%", barWidth: "50%" },
+]
+
+/* Figma: Built for Elite Analysis checklist (2518:10564) */
+export const qualityPillars = [
+  {
+    title: "Statistical Breakdown",
+    description: "Comprehensive data points mapped to match events.",
+  },
+  {
+    title: "Video Analysis",
+    description: "Visual evidence with professional tactical telestration.",
+  },
+  {
+    title: "Tactical Performance Review",
+    description: "Expert insights on positioning and decision making.",
+  },
+]
+
+
+/* Figma: Trusted by Elite Players — hero card (2518:10611) */
+export const eliteFeatured = {
+  name: "Destiny Udogie",
+  position: "Left Back",
+  league: "Premier League",
+  quote:
+    "The tactical insights provided by this system have completely transformed how I analyze my movement off the ball. It's an indispensable part of my weekly preparation.",
+  stats: [
+    { label: "Pass Accuracy", value: "94%", fill: "93.99%" },
+    { label: "Distance", value: "11.2", unit: "km", fill: "84.99%" },
+    { label: "Sprints", value: "24", fill: "69.99%" },
+  ],
 }
 
-export const players: Player[] = [
+/* Figma: small player cards (2518:10662 / 10679 / 10696) — names as authored. */
+export const elitePlayers = [
   {
-    name: "Destiny Udogie",
-    position: "Left Wing-Back",
-    image: "/images/case-4.png",
-    metric: "+14%",
-    metricLabel: "Progressive Runs",
-    cta: "View Player",
-    challenge: "Attacking output from wide areas was inconsistent, with overlaps arriving too late to hurt defences.",
-    analysis: "Positional mapping revealed hesitation in transition and predictable timing on forward runs.",
-    result: "A 14% rise in progressive carries and sharper final-third involvement across the season.",
+    name: "Kevin Danson",
+    position: "Centre Back \u2022",
+    tag: "Elite Prospect",
+    image: "/images/figma/player-danson.jpg",
   },
+  {
+    name: "Noah Saviolo",
+    position: "Winger \u2022",
+    tag: "International",
+    image: "/images/figma/player-saviolo.jpg",
+  },
+  {
+    name: "Ngal'ayel Mukau",
+    position: "Central Midfielder",
+    tag: "Championship",
+    image: "/images/figma/player-mukau.jpg",
+  },
+]
+
+/* Figma: Who's Behind It — credential cards (2518:10739) */
+export const credentials = [
+  {
+    title: "UEFA Qualified Coaches",
+    description: "Expert guidance from coaches holding top-tier European certifications.",
+    icon: { src: "/images/figma/icon-uefa.svg", width: 17.0, height: 17.0 },
+  },
+  {
+    title: "Professional Analysis Experience",
+    description: "Years of evaluating match footage for elite professional clubs.",
+    icon: { src: "/images/figma/icon-experience.svg", width: 18.71, height: 14.45 },
+  },
+  {
+    title: "Performance Specialists",
+    description: "Dedicated to optimizing physical and tactical player output.",
+    icon: { src: "/images/figma/icon-specialist.svg", width: 16.16, height: 17.0 },
+  },
+  {
+    title: "Data-Driven Development",
+    description: "Leveraging advanced metrics to build targeted improvement plans.",
+    icon: { src: "/images/figma/icon-datadriven.svg", width: 15.3, height: 15.3 },
+  },
+]
+
+/* Figma: Real Players. Real Progress. (2518:10800) */
+export const journeySteps = [
+  "Match Analysis",
+  "Performance Report",
+  "Personal Dev Plan",
+  "Improved Performance",
+]
+
+const CHIP_A = { src: "/images/figma/icon-chip-a.svg", width: 11.67, height: 7 }
+const CHIP_B = { src: "/images/figma/icon-chip-b.svg", width: 9.33, height: 11.67 }
+
+export const caseStudies = [
   {
     name: "Frank Onyeka",
-    position: "Central Midfielder",
-    image: "/images/case-1.png",
-    metric: "+18%",
-    metricLabel: "Conversion",
-    cta: "Read Case Study",
-    challenge: "Struggled to influence the final third, with inconsistent positioning during transitions.",
-    analysis: "Video review across six matches exposed late arrivals into the box and predictable passing lanes.",
-    result: "An 18% rise in goal conversion and measurable improvement in movement efficiency.",
+    role: "Central Midfielder | First Team",
+    image: "/images/figma/case-onyeka.jpg",
+    quote:
+      "The tactical breakdown showed me exactly where my runs were failing. Seeing the spatial data changed my entire approach in the final third.",
+    results: [
+      { label: "+18% Conversion.", icon: CHIP_A },
+      { label: "+12% Movement Eff.", icon: CHIP_B },
+    ],
   },
   {
     name: "Jeremy Monga",
-    position: "Right Winger",
-    image: "/images/case-2.png",
-    metric: "+22%",
-    metricLabel: "Pass Completion",
-    cta: "View Player",
-    challenge: "End product did not match his raw pace, with crosses and final passes breaking down.",
-    analysis: "Tactical mapping highlighted poor body orientation and rushed decisions on the touchline.",
-    result: "Pass completion up 22% and crossing accuracy up 15%, turning runs into real chances.",
+    role: "Winger | Elite Rising Talent",
+    image: "/images/figma/case-monga.jpg",
+    quote:
+      "The analysis helped me identify my crossing habits and improve my output in the final third.",
+    results: [
+      { label: "+22% Pass Comp.", icon: CHIP_A },
+      { label: "+15 Crossing Acc.", icon: CHIP_B },
+    ],
   },
   {
     name: "Aboubakary Koita",
-    position: "Centre Forward",
-    image: "/images/case-3.png",
-    metric: "+30%",
-    metricLabel: "Goal Conversion",
-    cta: "Read Case Study",
-    challenge: "Despite strong link-up play, finishing numbers were well below his chance volume.",
-    analysis: "Shot-map analysis exposed low-value shooting zones and hesitation in one-on-ones.",
-    result: "A 30% jump in goal conversion and a higher average match rating the following season.",
+    role: "Winger | First Team",
+    image: "/images/figma/case-koita.jpg",
+    quote:
+      "SC team have been a great help. The analysis exposed my poor body orientation before receiving the ball & my output in the final third",
+    results: [
+      // "Conversation" is the spelling used in the Figma file.
+      { label: "+30% Goal Conversation Rate.", icon: CHIP_A },
+      { label: "+30 Match Rating", icon: CHIP_B },
+    ],
   },
 ]
+
+/* Figma: Book Your Analysis — benefits list (2518:10967) */
+export const bookingBenefits = [
+  {
+    label: "Professional Match Analysis",
+    icon: { src: "/images/figma/icon-benefit-1.svg", width: 12.67, height: 12.67 },
+  },
+  {
+    label: "Personalised Development Plan",
+    icon: { src: "/images/figma/icon-benefit-2.svg", width: 11.81, height: 12.67 },
+  },
+  {
+    label: "Elite Football Performance Insights",
+    icon: { src: "/images/figma/icon-benefit-3.svg", width: 14.33, height: 10.76 },
+  },
+]
+
+/*
+ * Select options. The Figma frame only shows the placeholder state, so these
+ * lists are a sensible default rather than transcribed values.
+ */
+export const ageGroups = ["U12", "U14", "U16", "U18", "U21", "Senior"] as const
+
+export const playingPositions = [
+  "Goalkeeper",
+  "Defender",
+  "Midfielder",
+  "Forward",
+] as const

@@ -1,119 +1,129 @@
-"use client"
+import Image from 'next/image'
+import { cn } from '@/lib/utils'
+import { caseStudies, journeySteps } from './data'
+import { Accent, SectionHeading } from './section-heading'
 
-import { useState } from "react"
-import Image from "next/image"
-import { ArrowUpRight, X } from "lucide-react"
-import { players } from "./data"
-
-export function PlayerSpotlight() {
-  const [active, setActive] = useState<number | null>(null)
-
+/*
+ * Figma: Real Players. Real Progress. (2518:10791).
+ * Three always-open case-study cards — the design has no modal, so the old
+ * overlay behaviour is gone and this is a server component.
+ */
+export function CaseStudies() {
   return (
-    <section id="players" className="relative border-t border-border bg-background py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-widest text-primary">Proof</span>
-            <h2 className="mt-3 font-display text-4xl leading-[0.95] text-balance md:text-6xl">
-              REAL PLAYERS. MEASURABLE RESULTS.
-            </h2>
-          </div>
-          <p className="max-w-sm text-pretty leading-relaxed text-muted-foreground">
-            A look inside the analysis process and the gains that followed.
+    <section id="case-studies" className="relative overflow-hidden bg-background py-20">
+      {/* Ambient radial glow (2518:10793) */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_45%_at_50%_50%,rgba(255,212,0,0.08)_0%,rgba(255,212,0,0)_60%)]" />
+
+      <div className="sc-container relative flex flex-col items-center gap-20">
+        <header className="flex max-w-[768px] flex-col items-center gap-[22.9px]">
+          <SectionHeading align="center">
+            Real players. <Accent>Real progress.</Accent>
+          </SectionHeading>
+          <p className="text-center text-lg leading-[28.8px] text-muted-foreground">
+            Every player follows a different journey, but each begins with understanding the game
+            through professional analysis.
           </p>
-        </div>
+        </header>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {players?.map((p, i) => (
+        <div className="flex flex-wrap justify-center gap-8">
+          {caseStudies.map((study) => (
             <article
-              key={p.name}
-              className="group relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-2xl border border-border"
+              key={study.name}
+              className="flex w-[362.66px] max-w-full flex-col overflow-hidden rounded-xl border border-border bg-[#1a1a1a]"
             >
-              <Image
-                src={p.image || "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=800"}
-                alt={p.name}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+              <div className="relative h-72 border-b border-border">
+                <Image
+                  src={study.image}
+                  alt={study.name}
+                  fill
+                  sizes="363px"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a1a] to-[rgba(26,26,26,0)]" />
+              </div>
 
-              <span className="absolute left-4 top-4 rounded-lg bg-primary px-3 py-1.5 font-display text-lg leading-none text-primary-foreground">
-                {p.metric}
-                <span className="ml-1.5 font-mono text-[9px] uppercase tracking-widest opacity-70">
-                  {p.metricLabel}
-                </span>
-              </span>
+              <div className="flex flex-1 flex-col p-8">
+                <div className="flex flex-col gap-1">
+                  <h3 className="font-display text-[32px] uppercase leading-[38.4px] tracking-[0.8px] text-foreground">
+                    {study.name}
+                  </h3>
+                  <p className="text-xs font-bold leading-3 tracking-[1.2px] text-accent">
+                    {study.role}
+                  </p>
+                </div>
 
-              <div className="relative z-[1] p-5">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-primary">{p.position}</p>
-                <h3 className="mt-1 font-display text-2xl uppercase leading-none">{p.name}</h3>
-                <button
-                  type="button"
-                  onClick={() => setActive(i)}
-                  className="mt-4 inline-flex w-full items-center justify-between gap-2 rounded-full bg-primary px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-[1.02]"
-                >
-                  {p.cta}
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
+                <div className="relative pb-8 pt-4">
+                  <Image
+                    src="/images/figma/icon-quote.svg"
+                    alt=""
+                    aria-hidden
+                    width={17}
+                    height={12}
+                    className="absolute left-[-4px] top-[18px]"
+                  />
+                  <blockquote className="pl-6 text-base italic leading-6 text-muted-foreground">
+                    &ldquo;{study.quote}&rdquo;
+                  </blockquote>
+                </div>
+
+                {/* Development journey timeline (2518:10821) */}
+                <div className="flex flex-col gap-4 pb-8">
+                  <p className="text-xs font-bold uppercase leading-3 tracking-[1.2px] text-muted-foreground">
+                    Development Journey
+                  </p>
+                  <div className="relative flex flex-col gap-4">
+                    <span className="absolute bottom-2 left-[3px] top-2 w-px bg-[rgba(255,255,255,0.1)]" />
+                    {journeySteps.map((step, i) => {
+                      const isLast = i === journeySteps.length - 1
+                      return (
+                        <div key={step} className="relative flex items-center gap-4">
+                          <span
+                            className={cn(
+                              'size-2 shrink-0 rounded-full',
+                              isLast
+                                ? 'bg-primary shadow-[0px_0px_10px_0px_rgba(255,212,0,0.5)]'
+                                : 'border border-border-strong bg-[#353534]',
+                            )}
+                          />
+                          <span
+                            className={cn(
+                              'text-xs font-bold leading-3 tracking-[1.2px]',
+                              isLast ? 'text-accent' : 'text-foreground',
+                            )}
+                          >
+                            {step}
+                          </span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+
+                {/* Result chips (2518:10842) */}
+                <div className="mt-auto flex flex-col items-start gap-2 border-t border-border-subtle pt-[25px]">
+                  {study.results.map((result) => (
+                    <span
+                      key={result.label}
+                      className="inline-flex h-7 items-center gap-2 border border-border-subtle bg-background px-[13px]"
+                    >
+                      <Image
+                        src={result.icon.src}
+                        alt=""
+                        aria-hidden
+                        width={result.icon.width}
+                        height={result.icon.height}
+                      />
+                      <span className="text-xs font-bold leading-3 tracking-[1.2px] text-foreground">
+                        {result.label}
+                      </span>
+                    </span>
+                  ))}
+                </div>
               </div>
             </article>
           ))}
         </div>
       </div>
-
-      {active !== null && players[active] && (
-        <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
-          onClick={() => setActive(null)}
-        >
-          <div
-            className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-card transition-all"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative h-48">
-              <Image
-                src={players[active].image || "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=800"}
-                alt={players[active].name}
-                fill
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
-              <button
-                type="button"
-                onClick={() => setActive(null)}
-                aria-label="Close"
-                className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background/70 text-foreground transition-colors hover:bg-secondary"
-              >
-                <X className="h-4 w-4" />
-              </button>
-              <div className="absolute bottom-4 left-5">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-primary">
-                  {players[active].position}
-                </p>
-                <h3 className="font-display text-3xl uppercase leading-none">{players[active].name}</h3>
-              </div>
-            </div>
-            <div className="flex flex-col gap-4 p-6 text-sm">
-              {[
-                { label: "Challenge", value: players[active].challenge },
-                { label: "Analysis", value: players[active].analysis },
-                { label: "Result", value: players[active].result },
-              ].map((row) => (
-                <div key={row.label}>
-                  <dt className="font-mono text-[10px] uppercase tracking-widest text-primary">{row.label}</dt>
-                  <dd className="mt-1 leading-relaxed text-muted-foreground">{row.value}</dd>
-                </div>
-              ))}
-              <div className="mt-2 flex items-center gap-3 rounded-xl border border-primary bg-primary/10 p-4">
-                <span className="font-display text-3xl text-primary">{players[active].metric}</span>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                  {players[active].metricLabel}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   )
 }

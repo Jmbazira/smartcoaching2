@@ -1,250 +1,156 @@
-"use client"
+'use client'
 
-import { useState } from "react"
-import Image from "next/image"
-import { ArrowRight, Check, User, ClipboardList, Building2, type LucideIcon } from "lucide-react"
+import { useState } from 'react'
+import Image from 'next/image'
+import { ArrowRight, Check } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { onboardingRegions, onboardingRoles } from './data'
+import { Accent, SectionHeading } from './section-heading'
 
-type Region = {
-  id: string
-  title: string
-  description: string
-  image: string
-}
+type Step = 'region' | 'role'
 
-const regions: Region[] = [
-  {
-    id: "uk",
-    title: "United Kingdom",
-    description: "For players, professionals and agencies based in the UK.",
-    image: "/images/uk-map.png",
-  },
-  {
-    id: "global",
-    title: "Global",
-    description: "For players, professionals and agencies outside the United Kingdom.",
-    image: "/images/world-map.png",
-  },
-]
-
-type Role = {
-  id: string
-  title: string
-  description: string
-  icon: LucideIcon
-  illustration: string
-}
-
-const roles: Role[] = [
-  {
-    id: "player",
-    title: "Player",
-    description: "Improve your game through professional performance analysis and personalised development.",
-    icon: User,
-    illustration: "/images/role-player.png",
-  },
-  {
-    id: "professional",
-    title: "Professional Player",
-    description: "Advanced tactical analysis and elite performance support for professional footballers.",
-    icon: ClipboardList,
-    illustration: "/images/role-pro.png",
-  },
-  {
-    id: "agency",
-    title: "Agency",
-    description: "Player profiling, recruitment intelligence and performance reports for agencies.",
-    icon: Building2,
-    illustration: "/images/role-agency.png",
-  },
-]
-
-type Step = "region" | "role"
-
-function Logo() {
-  return (
-    <span className="inline-flex items-baseline font-display text-lg tracking-wider text-foreground">
-      SMART<span className="text-primary">COACHING</span>
-      <span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-primary" />
-    </span>
-  )
-}
-
+/*
+ * Region → role gate shown before the landing page.
+ * Not part of the Figma file, so it is styled from the design's own tokens
+ * (Bebas Neue headings, warm type ramp, 8/12px radii) to sit alongside it.
+ * The heading and cards share one screen; the staggered entrance animation is
+ * what makes it read as a sequence.
+ */
 export function Onboarding({ onComplete }: { onComplete?: () => void }) {
-  const [step, setStep] = useState<Step>("region")
+  const [step, setStep] = useState<Step>('region')
   const [region, setRegion] = useState<string | null>(null)
   const [role, setRole] = useState<string | null>(null)
 
-  const handleRegionClick = (id: string) => {
-    setRegion(id)
-    setStep("role")
-  }
-
-  const handleRoleClick = (id: string) => {
-    setRole(id)
-    if (typeof onComplete === "function") {
-      onComplete()
-    }
-  }
-
   return (
-    <div className="relative min-h-svh overflow-hidden bg-background bg-grid">
-      <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-6 py-6 md:px-10">
-        <Logo />
-        <div className="flex items-center gap-2">
-          {(["region", "role"] as Step[]).map((s) => (
+    <div className="bg-grid relative min-h-svh overflow-hidden bg-background">
+      <header className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-6 py-6 md:px-10">
+        <Image
+          src="/images/figma/logo-wordmark.svg"
+          alt="Smart Coaching"
+          width={253.77}
+          height={21.27}
+          priority
+        />
+        <div className="flex items-center gap-2" role="presentation">
+          {(['region', 'role'] as Step[]).map((s) => (
             <span
               key={s}
-              className={`h-1 w-10 rounded-full transition-colors ${step === s ? "bg-primary" : "bg-border"}`}
+              className={cn(
+                'h-1 w-10 rounded-full transition-colors',
+                step === s ? 'bg-primary' : 'bg-border-strong',
+              )}
             />
           ))}
         </div>
-      </div>
+      </header>
 
-      <div className="relative z-[1] mx-auto flex min-h-svh max-w-7xl flex-col items-center justify-center px-6 py-24">
-        {step === "region" && (
-          <div key="region" className="w-full">
+      <div className="sc-container relative z-[1] flex min-h-svh flex-col items-center justify-center py-24">
+        {step === 'region' ? (
+          <div className="w-full">
             <div className="animate-fade-up mb-10 text-center">
-              <span className="font-mono text-xs uppercase tracking-widest text-primary">Step 01 / Region</span>
-              <h1 className="mt-4 font-display text-5xl uppercase leading-[0.9] text-balance text-white md:text-7xl">
-                WELCOME TO SMART COACHING
-              </h1>
-              <p className="mx-auto mt-4 max-w-lg text-pretty leading-relaxed text-[#E2DAA8]/70">
+              <p className="sc-eyebrow uppercase text-primary">Step 01 / Region</p>
+              <SectionHeading as="h1" align="center" className="mt-4">
+                Welcome to <Accent>Smart Coaching</Accent>
+              </SectionHeading>
+              <p className="mx-auto mt-4 max-w-lg text-lg leading-[28.8px] text-muted-foreground">
                 To provide the most relevant experience, please select your region.
               </p>
             </div>
 
             <div className="mx-auto grid max-w-5xl gap-8 sm:grid-cols-2">
-              {regions.map((r, i) => {
-                const selected = region === r.id
-                return (
-                  <button
-                    key={r.id}
-                    type="button"
-                    onClick={() => handleRegionClick(r.id)}
-                    style={{ animationDelay: `${i * 100}ms` }}
-                    className={`group animate-card-up relative flex min-h-[520px] w-full cursor-pointer flex-col overflow-hidden rounded-2xl border bg-card p-10 text-left transition-all ${
-                      selected
-                        ? "border-primary shadow-[0_0_0_1px_var(--primary)]"
-                        : "border-border hover:border-primary hover:shadow-[0_0_0_1px_var(--primary)]"
-                    }`}
-                  >
-                    <span
-                      className={`absolute left-1/2 top-5 z-[2] inline-flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-all duration-300 ${
-                        selected ? "scale-100 opacity-100" : "scale-0 opacity-0"
-                      }`}
-                    >
-                      <Check className="h-4 w-4" strokeWidth={3} />
-                    </span>
-                    <div className="pointer-events-none relative mb-8 h-80 w-full flex-shrink-0 overflow-hidden rounded-xl bg-secondary">
-                      <Image
-                        src={r.image || "/placeholder.svg"}
-                        alt={`${r.title} map`}
-                        fill
-                        className={`object-contain p-6 transition-opacity ${
-                          selected ? "opacity-100" : "opacity-60 group-hover:opacity-100"
-                        }`}
-                      />
-                    </div>
-                    <div className="pointer-events-none z-10 flex flex-col">
-                      <h3 className="font-display text-3xl uppercase">{r.title}</h3>
-                      <p className="mt-3 max-w-sm text-pretty text-base leading-relaxed text-[#E2DAA8]/70">
-                        {r.description}
-                      </p>
-                    </div>
-                    <span
-                      className={`pointer-events-none absolute bottom-8 right-8 inline-flex h-10 w-10 items-center justify-center rounded-full transition-all ${
-                        selected
-                          ? "border border-primary bg-primary text-primary-foreground"
-                          : "border border-border text-muted-foreground group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
-                      }`}
-                    >
-                      <ArrowRight className="h-4 w-4" />
-                    </span>
-                  </button>
-                )
-              })}
+              {onboardingRegions.map((r, i) => (
+                <OptionCard
+                  key={r.id}
+                  selected={region === r.id}
+                  animationDelay={i * 100}
+                  onClick={() => {
+                    setRegion(r.id)
+                    setStep('role')
+                  }}
+                >
+                  <div className="relative mb-8 h-80 w-full shrink-0 overflow-hidden rounded-lg bg-white/[0.03]">
+                    <Image
+                      src={r.image}
+                      alt={`${r.title} map`}
+                      fill
+                      className={cn(
+                        'object-contain p-6 transition-opacity',
+                        region === r.id ? 'opacity-100' : 'opacity-60 group-hover:opacity-100',
+                      )}
+                    />
+                  </div>
+                  <h2 className="font-display text-[32px] uppercase leading-[38.4px] text-foreground">
+                    {r.title}
+                  </h2>
+                  <p className="mt-3 max-w-sm text-base leading-6 text-muted-foreground">
+                    {r.description}
+                  </p>
+                </OptionCard>
+              ))}
             </div>
           </div>
-        )}
-
-        {step === "role" && (
-          <div key="role" className="animate-fade-up w-full">
+        ) : (
+          <div className="animate-fade-up w-full">
             <div className="mb-10 text-center">
-              <span className="font-mono text-xs uppercase tracking-widest text-primary">Step 02 / Role</span>
-              <h1 className="mt-3 font-display text-4xl leading-[0.95] text-balance md:text-6xl">WHO ARE YOU?</h1>
-              <p className="mx-auto mt-4 max-w-lg text-pretty leading-relaxed text-[#E2DAA8]/70">
+              <p className="sc-eyebrow uppercase text-primary">Step 02 / Role</p>
+              <SectionHeading as="h1" align="center" className="mt-3">
+                Who <Accent>are you?</Accent>
+              </SectionHeading>
+              <p className="mx-auto mt-4 max-w-lg text-lg leading-[28.8px] text-muted-foreground">
                 Choose the experience that best matches your role.
               </p>
             </div>
 
             <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
-              {roles.map((r) => {
+              {onboardingRoles.map((r, i) => {
                 const Icon = r.icon
                 const selected = role === r.id
                 return (
-                  <button
+                  <OptionCard
                     key={r.id}
-                    type="button"
-                    onClick={() => handleRoleClick(r.id)}
-                    className={`group relative flex min-h-[560px] w-full cursor-pointer flex-col overflow-hidden rounded-2xl border bg-card text-left transition-all hover:-translate-y-1 ${
-                      selected
-                        ? "border-primary shadow-[0_0_0_1px_var(--primary)]"
-                        : "border-border hover:border-primary hover:shadow-[0_0_0_1px_var(--primary)]"
-                    }`}
+                    selected={selected}
+                    animationDelay={i * 100}
+                    onClick={() => {
+                      setRole(r.id)
+                      onComplete?.()
+                    }}
                   >
-                    <div className="pointer-events-none relative h-80 w-full flex-shrink-0 overflow-hidden bg-secondary/40">
+                    <div className="relative mb-6 h-80 w-full shrink-0 overflow-hidden rounded-lg bg-white/[0.03]">
                       <Image
-                        src={r.illustration || "/placeholder.svg"}
+                        src={r.illustration}
                         alt={`${r.title} illustration`}
                         fill
-                        className={`object-contain p-6 transition-opacity ${
-                          selected ? "opacity-100" : "opacity-70 group-hover:opacity-100"
-                        }`}
+                        className={cn(
+                          'object-contain p-6 transition-opacity',
+                          selected ? 'opacity-100' : 'opacity-70 group-hover:opacity-100',
+                        )}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
-
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#1c1b1b] via-transparent to-transparent" />
                       <span
-                        className={`absolute left-5 top-5 inline-flex h-11 w-11 items-center justify-center rounded-xl transition-all ${
+                        className={cn(
+                          'absolute left-5 top-5 inline-flex size-11 items-center justify-center rounded-lg transition-colors',
                           selected
-                            ? "bg-primary text-primary-foreground"
-                            : "bg-background/80 text-primary backdrop-blur-sm group-hover:bg-primary group-hover:text-primary-foreground"
-                        }`}
+                            ? 'bg-primary text-primary-foreground'
+                            : 'bg-background/80 text-primary backdrop-blur-sm group-hover:bg-primary group-hover:text-primary-foreground',
+                        )}
                       >
-                        <Icon className="h-5 w-5" />
-                      </span>
-
-                      <span
-                        className={`absolute right-5 top-5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-all duration-300 ${
-                          selected ? "scale-100 opacity-100" : "scale-0 opacity-0"
-                        }`}
-                      >
-                        <Check className="h-4 w-4" strokeWidth={3} />
+                        <Icon className="size-5" />
                       </span>
                     </div>
-
-                    <div className="pointer-events-none z-10 flex flex-1 flex-col p-8 pt-6">
-                      <h3 className="font-display text-3xl uppercase leading-tight">{r.title}</h3>
-                      <p className="mt-3 text-pretty text-base leading-relaxed text-[#E2DAA8]/70">{r.description}</p>
-                      <span
-                        className={`mt-auto inline-flex h-10 w-10 items-center justify-center self-end rounded-full transition-all ${
-                          selected
-                            ? "border border-primary bg-primary text-primary-foreground"
-                            : "border border-border text-muted-foreground group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
-                        }`}
-                      >
-                        <ArrowRight className="h-4 w-4" />
-                      </span>
-                    </div>
-                  </button>
+                    <h2 className="font-display text-[32px] uppercase leading-[38.4px] text-foreground">
+                      {r.title}
+                    </h2>
+                    <p className="mt-3 text-base leading-6 text-muted-foreground">{r.description}</p>
+                  </OptionCard>
                 )
               })}
             </div>
 
-            <div className="mt-10 flex items-center justify-center">
+            <div className="mt-10 flex justify-center">
               <button
                 type="button"
-                onClick={() => setStep("region")}
-                className="font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
+                onClick={() => setStep('region')}
+                className="sc-eyebrow uppercase text-muted-foreground transition-colors hover:text-foreground"
               >
                 Back
               </button>
@@ -253,5 +159,52 @@ export function Onboarding({ onComplete }: { onComplete?: () => void }) {
         )}
       </div>
     </div>
+  )
+}
+
+function OptionCard({
+  selected,
+  animationDelay,
+  onClick,
+  children,
+}: {
+  selected: boolean
+  animationDelay: number
+  onClick: () => void
+  children: React.ReactNode
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      style={{ animationDelay: `${animationDelay}ms` }}
+      className={cn(
+        'animate-card-up group relative flex w-full cursor-pointer flex-col rounded-xl border bg-[#1c1b1b] p-8 text-left transition-colors',
+        selected ? 'border-primary' : 'border-border hover:border-primary',
+      )}
+    >
+      <span
+        className={cn(
+          'absolute right-5 top-5 z-[2] inline-flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-300',
+          selected ? 'scale-100' : 'scale-0',
+        )}
+      >
+        <Check className="size-4" strokeWidth={3} />
+      </span>
+
+      {children}
+
+      <span
+        className={cn(
+          'mt-auto inline-flex size-10 items-center justify-center self-end rounded-full border transition-colors',
+          selected
+            ? 'border-primary bg-primary text-primary-foreground'
+            : 'border-border text-muted-foreground group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground',
+        )}
+      >
+        <ArrowRight className="size-4" />
+      </span>
+    </button>
   )
 }
