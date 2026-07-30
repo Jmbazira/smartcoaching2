@@ -74,6 +74,18 @@
   body {
     @apply bg-background text-foreground;
   }
+  /*
+   * scroll-padding offsets in-page scrolling for the 80px fixed header.
+   *
+   * scroll-behavior: smooth is deliberately NOT set here — on the root element
+   * it interferes with the browser restoring the previous scroll position on
+   * reload. Smooth scrolling is instead requested per-call via
+   * scrollIntoView({ behavior: 'smooth' }), which honours prefers-reduced-motion
+   * automatically.
+   */
+  html {
+    scroll-padding-top: 80px;
+  }
 }
 
 @layer components {

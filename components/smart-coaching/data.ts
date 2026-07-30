@@ -1,6 +1,32 @@
 import type { LucideIcon } from "lucide-react"
 import { Building2, ClipboardList, User } from "lucide-react"
 
+/*
+ * Route model. The region/role choice lives in the URL rather than React
+ * state, so a refresh keeps you on the same page, the back button works, and
+ * a specific variant can be linked directly.
+ */
+export const regionSlugs = ["uk", "global"] as const
+export const roleSlugs = ["player", "pro", "agency"] as const
+
+export type RegionSlug = (typeof regionSlugs)[number]
+export type RoleSlug = (typeof roleSlugs)[number]
+
+/** Every valid site path, e.g. "/uk/player". */
+export const sitePaths: string[] = regionSlugs.flatMap((region) =>
+  roleSlugs.map((role) => `/${region}/${role}`),
+)
+
+export const isRegionSlug = (value: string): value is RegionSlug =>
+  (regionSlugs as readonly string[]).includes(value)
+
+export const isRoleSlug = (value: string): value is RoleSlug =>
+  (roleSlugs as readonly string[]).includes(value)
+
+/** Guards the ?from= return path so it can only ever point back into the site. */
+export const isSitePath = (value: string | undefined): boolean =>
+  Boolean(value && sitePaths.includes(value))
+
 /* Region + role options for the pre-landing onboarding gate. */
 export const onboardingRegions = [
   {
@@ -33,7 +59,7 @@ export const onboardingRoles: {
     illustration: "/images/role-player.png",
   },
   {
-    id: "professional",
+    id: "pro",
     title: "Professional Player",
     description:
       "Advanced tactical analysis and elite performance support for professional footballers.",
@@ -338,7 +364,89 @@ export const bookingBenefits = [
  * Select options. The Figma frame only shows the placeholder state, so these
  * lists are a sensible default rather than transcribed values.
  */
+export type DevelopmentPath = {
+  option: string
+  title: string
+  description: string
+  features: string[]
+  /** Only the recommended tier has an action in sprint 1. */
+  cta?: { label: string; href: string }
+  /** Option 02 is the highlighted tier: yellow border, glow, solid CTA. */
+  recommended?: boolean
+}
+
+/*
+ * "Choose the right development path" service tiers. Not in the Figma file —
+ * built from supplied designs, styled with the established tokens.
+ */
+export const developmentPaths: DevelopmentPath[] = [
+  {
+    option: "Option 01",
+    title: "Video Analysis",
+    description:
+      "Professional match-by-match video analysis designed to identify strengths, weaknesses and key improvement opportunities.",
+    features: ["Match footage review", "Tactical observations", "Personal feedback"],
+  },
+  {
+    option: "Option 02",
+    title: "Complete Performance Analysis",
+    description:
+      "Our most comprehensive service combining video review, performance data and personalised recommendations.",
+    features: [
+      "Video analysis",
+      "Performance metrics",
+      "Personal development plan",
+      "Follow-up review",
+    ],
+    cta: { label: "Book a call", href: "#book" },
+    recommended: true,
+  },
+  {
+    option: "Option 03",
+    title: "Ongoing Player Development",
+    description:
+      "Long-term support for players committed to continuous improvement throughout the season.",
+    features: ["Ongoing reviews", "Progress tracking", "Updated analysis", "Personal guidance"],
+  },
+]
+
+/* Closing "Let's Talk" CTA. */
+export const letsTalk = {
+  badge: "Limited player development",
+  lede: "We work with a limited number of players at any one time. If this looks like the right fit, let's have a conversation and find out.",
+  cta: { label: "Start the conversation", href: "#book" },
+  smallPrint:
+    "No pressure. No obligation. Just an honest conversation about your game and where you want to go next.",
+}
+
 export const ageGroups = ["U12", "U14", "U16", "U18", "U21", "Senior"] as const
+
+/*
+ * Who is filling the form in. Mirrors the three onboarding routes: a player
+ * acting for themselves, a parent/guardian, or an agent acting for a
+ * professional or academy player.
+ */
+export const enquirerTypes = [
+  { id: "player", label: "I'm the player (16 or over)" },
+  { id: "guardian", label: "I'm a parent or guardian" },
+  { id: "advisor", label: "I'm an agent or advisor" },
+] as const
+
+export type EnquirerType = (typeof enquirerTypes)[number]["id"]
+
+/*
+ * Age groups below the UK digital-consent age of 16 for our purposes. A player
+ * in one of these cannot submit the form for themselves — an adult must. U18
+ * is excluded because it contains 16- and 17-year-olds, who can act for
+ * themselves.
+ */
+export const underSixteenAgeGroups: readonly string[] = ["U12", "U14", "U16"]
+
+export const UNDER_SIXTEEN_MESSAGE =
+  "Players under 16 can't submit this form themselves. A parent, guardian or agent needs to complete it on your behalf."
+
+export const CONSENT_LABEL =
+  "I have read the Privacy Policy and consent to Smart Coaching using these details to respond to my enquiry."
 
 export const playingPositions = [
   "Goalkeeper",

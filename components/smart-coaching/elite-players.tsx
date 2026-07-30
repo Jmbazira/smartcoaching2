@@ -21,19 +21,6 @@ export function ElitePlayers() {
               competitive edge on the pitch.
             </p>
           </div>
-          <button
-            type="button"
-            className="inline-flex shrink-0 items-center gap-2 rounded border border-border-strong px-[25px] py-[13px] text-xs font-bold uppercase leading-3 tracking-[1.2px] text-white transition-colors hover:bg-white/5"
-          >
-            View all athletes
-            <Image
-              src="/images/figma/icon-arrow.svg"
-              alt=""
-              aria-hidden
-              width={10.667}
-              height={10.667}
-            />
-          </button>
         </header>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -145,18 +132,6 @@ function SmallCard({ player }: { player: (typeof elitePlayers)[number] }) {
         <p className="pb-1.5 text-xs font-bold leading-3 tracking-[1.2px] text-muted-foreground">
           {player.position}
         </p>
-        <div className="mt-auto flex items-center justify-between border-t border-border pt-[9px]">
-          <span className="text-xs font-bold leading-3 tracking-[1.2px] text-primary">
-            View Stats
-          </span>
-          <Image
-            src="/images/figma/icon-arrow-sm.svg"
-            alt=""
-            aria-hidden
-            width={9.333}
-            height={9.333}
-          />
-        </div>
       </div>
     </article>
   )
@@ -170,15 +145,9 @@ function NetworkCard() {
         <Image src="/images/figma/icon-globe.svg" alt="" aria-hidden width={30} height={15} />
       </span>
       <h4 className="font-display text-[32px] uppercase leading-[38.4px] text-white">+50 Pros</h4>
-      <p className="pb-6 pt-1 text-base leading-6 text-muted-foreground">
+      <p className="pt-1 text-base leading-6 text-muted-foreground">
         Join the global network of elite athletes using our platform.
       </p>
-      <button
-        type="button"
-        className="rounded bg-primary px-6 py-2 font-display text-xl uppercase leading-7 text-black transition-colors hover:bg-primary/90"
-      >
-        Explore Network
-      </button>
     </article>
   )
 }

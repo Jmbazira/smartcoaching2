@@ -1,11 +1,12 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
 /*
  * Figma: Footer (2518:11062).
  * Deliberately minimal — the design has only the SC mark, a copyright line
  * and a Privacy Policy link. No social icons, no wordmark.
  */
-export function Footer() {
+export function Footer({ privacyHref }: { privacyHref: string }) {
   return (
     <footer className="border-t border-border-subtle bg-surface">
       <div className="sc-container grid grid-cols-1 gap-6 py-16 md:grid-cols-12">
@@ -21,12 +22,12 @@ export function Footer() {
           </p>
         </div>
         <nav className="flex items-start md:col-span-6 md:justify-end md:pr-8">
-          <a
-            href="/privacy"
+          <Link
+            href={privacyHref}
             className="text-base leading-6 text-muted-foreground transition-colors hover:text-foreground"
           >
             Privacy Policy
-          </a>
+          </Link>
         </nav>
       </div>
     </footer>

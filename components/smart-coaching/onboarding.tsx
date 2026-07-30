@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 import { ArrowRight, Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { onboardingRegions, onboardingRoles } from './data'
@@ -15,8 +16,12 @@ type Step = 'region' | 'role'
  * (Bebas Neue headings, warm type ramp, 8/12px radii) to sit alongside it.
  * The heading and cards share one screen; the staggered entrance animation is
  * what makes it read as a sequence.
+ *
+ * Picking a role navigates to /{region}/{role} rather than flipping local
+ * state, so the choice survives a refresh and is linkable.
  */
-export function Onboarding({ onComplete }: { onComplete?: () => void }) {
+export function Onboarding() {
+  const router = useRouter()
   const [step, setStep] = useState<Step>('region')
   const [region, setRegion] = useState<string | null>(null)
   const [role, setRole] = useState<string | null>(null)
@@ -112,7 +117,7 @@ export function Onboarding({ onComplete }: { onComplete?: () => void }) {
                     animationDelay={i * 100}
                     onClick={() => {
                       setRole(r.id)
-                      onComplete?.()
+                      router.push(`/${region}/${r.id}`)
                     }}
                   >
                     <div className="relative mb-6 h-80 w-full shrink-0 overflow-hidden rounded-lg bg-white/[0.03]">

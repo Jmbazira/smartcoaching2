@@ -1,15 +1,9 @@
-'use client'
-
-import { useState } from 'react'
 import { Onboarding } from '@/components/smart-coaching/onboarding'
-import { Landing } from '@/components/smart-coaching/landing'
 
+/*
+ * The region/role picker. Choosing a role navigates to /{region}/{role}, so
+ * the visitor's choice lives in the URL rather than component state.
+ */
 export default function Page() {
-  const [onboarded, setOnboarded] = useState(false)
-
-  if (!onboarded) {
-    return <Onboarding onComplete={() => setOnboarded(true)} />
-  }
-
-  return <Landing />
+  return <Onboarding />
 }

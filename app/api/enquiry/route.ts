@@ -1,0 +1,97 @@
+import { NextResponse } from 'next/server'
+import { formatEnquiry, validateEnquiry, type EnquiryPayload } from '@/lib/enquiry'
+
+/*
+ * Enquiry endpoint.
+ *
+ * Validation always runs here, so the under-16 rule holds even if the client
+ * bundle is tampered with. Delivery is separate: until RESEND_API_KEY is set
+ * the route validates and tells the client to fall back to a mailto link, so
+ * nothing is ever stored or sent to a third party. Adding the env vars in
+ * Vercel switches on real delivery with no code change.
+ *
+ * Required to enable delivery:
+ *   RESEND_API_KEY   — from resend.com
+ *   ENQUIRY_TO       — e.g. anthony@smart-coaching.co.uk
+ *   ENQUIRY_FROM     — e.g. enquiries@send.smart-coaching.co.uk (verified domain)
+ */
+
+/*
+ * Best-effort per-IP throttle. In-memory, so on serverless it only protects a
+ * warm instance — it is a speed bump, not a guarantee. Vercel WAF or a KV store
+ * is the real answer if abuse becomes a problem.
+ */
+const WINDOW_MS = 60_000
+const MAX_PER_WINDOW = 5
+const hits = new Map<string, number[]>()
+
+function rateLimited(ip: string): boolean {
+  const now = Date.now()
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS)
+  recent.push(now)
+  hits.set(ip, recent)
+  return recent.length > MAX_PER_WINDOW
+}
+
+export async function POST(request: Request) {
+  const ip =
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
+
+  if (rateLimited(ip)) {
+    return NextResponse.json(
+      { ok: false, errors: { _form: 'Too many attempts. Please try again shortly.' } },
+      { status: 429 },
+    )
+  }
+
+  let payload: EnquiryPayload
+  try {
+    payload = (await request.json()) as EnquiryPayload
+  } catch {
+    return NextResponse.json(
+      { ok: false, errors: { _form: 'Malformed request.' } },
+      { status: 400 },
+    )
+  }
+
+  const { ok, errors } = validateEnquiry(payload)
+  if (!ok) {
+    return NextResponse.json({ ok: false, errors }, { status: 422 })
+  }
+
+  const apiKey = process.env.RESEND_API_KEY
+  const to = process.env.ENQUIRY_TO
+  const from = process.env.ENQUIRY_FROM
+
+  // Not configured yet — validated, but the client sends it via the user's own
+  // email client instead. No data is stored or transmitted by us.
+  if (!apiKey || !to || !from) {
+    return NextResponse.json({ ok: true, delivered: false, fallback: 'mailto' })
+  }
+
+  const replyTo =
+    payload.enquirerType === 'player' ? payload.email : payload.adultEmail
+
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from,
+      to: [to],
+      reply_to: replyTo,
+      subject: `Analysis enquiry — ${payload.firstName} ${payload.lastName} (${payload.ageGroup})`,
+      text: formatEnquiry(payload),
+    }),
+  })
+
+  if (!response.ok) {
+    // Don't lose the enquiry: let the client fall back to mailto.
+    console.error('Resend delivery failed', response.status, await response.text())
+    return NextResponse.json({ ok: true, delivered: false, fallback: 'mailto' })
+  }
+
+  return NextResponse.json({ ok: true, delivered: true })
+}
