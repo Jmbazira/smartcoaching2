@@ -2,12 +2,19 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 /*
- * Button treatments measured from Figma Hero (2518:10233 / 10235) and the
- * TopNavBar CTA (2518:10276). Note the nav CTA is square and set in Bebas
- * Neue, while the hero pair are 8px-radius and set in Inter Medium.
+ * Single source of truth for every call-to-action on the site.
+ *
+ * One type size (Inter Medium 24/32, mixed case per the supplied hero design)
+ * and one padding for all buttons, so the nav
+ * CTA, hero CTAs, card CTAs and form submit are identical in size and
+ * typography. Previously there were five primary buttons across four different
+ * sizes and two different fonts.
+ *
+ * `block` only changes width — it deliberately keeps the same type size and
+ * vertical padding so a full-width button still matches the others in height.
  */
 const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-lg text-2xl font-medium leading-8 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-70',
   {
     variants: {
       variant: {
@@ -15,16 +22,14 @@ const buttonVariants = cva(
         outline:
           'border border-border-strong text-foreground hover:border-foreground/40 hover:bg-white/5',
       },
-      size: {
-        // Hero CTAs: Inter Medium 24/38.4
-        lg: 'rounded-lg px-8 py-3 text-2xl font-medium leading-[38.4px]',
-        // Nav CTA: Bebas Neue 28/38.4, square corners
-        nav: 'font-display px-6 pb-[8.39px] pt-[7px] text-[28px] uppercase leading-[38.4px]',
+      block: {
+        true: 'w-full px-8 py-4',
+        false: 'px-8 py-4',
       },
     },
     defaultVariants: {
       variant: 'primary',
-      size: 'lg',
+      block: false,
     },
   },
 )
@@ -32,10 +37,10 @@ const buttonVariants = cva(
 export type ButtonProps = React.ComponentProps<'button'> &
   VariantProps<typeof buttonVariants>
 
-export function Button({ className, variant, size, ...props }: ButtonProps) {
+export function Button({ className, variant, block, ...props }: ButtonProps) {
   return (
     <button
-      className={cn(buttonVariants({ variant, size }), className)}
+      className={cn(buttonVariants({ variant, block }), className)}
       {...props}
     />
   )

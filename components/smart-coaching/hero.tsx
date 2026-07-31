@@ -47,7 +47,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <Button size="nav" onClick={() => scrollToId('book')}>
+        <Button onClick={() => scrollToId('book')}>
           Contact us
         </Button>
       </div>
@@ -95,20 +95,23 @@ export function Hero() {
       <div className="sc-container relative grid grid-cols-12 gap-6">
         <div className="col-span-12 flex flex-col gap-8 py-12 lg:col-span-6">
           <div className="flex flex-col gap-4">
-            <p className="sc-eyebrow tracking-[2.4px] text-accent">SMART COACHING / V3.4.2</p>
             <h1 className="font-display text-[72px] uppercase leading-[72px] tracking-[1.44px] text-foreground">
               Analyse. <span className="text-primary">Build.</span>
               <br />
               Perform.
             </h1>
+            <p className="max-w-[648px] text-base leading-6 text-muted-foreground">
+              Every player has a ceiling nobody&apos;s told them about. We find it, show you exactly
+              what&apos;s in the way, and build the plan to move past it.
+            </p>
           </div>
 
           <div className="flex flex-wrap gap-4 pt-4">
-            <Button onClick={() => scrollToId('book')} className="h-[64.39px] w-[294.19px] px-0">
-              Book Your Analysis
+            <Button onClick={() => scrollToId('book')}>
+              Start your Journey Now
             </Button>
             <Button variant="outline" onClick={() => scrollToId('services')}>
-              See How It Works
+              See a Sample Analysis
             </Button>
           </div>
 

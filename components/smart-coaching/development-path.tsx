@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils'
 import { developmentPaths } from './data'
 import { Accent, SectionHeading } from './section-heading'
 import { ScrollLink } from './scroll-link'
+import { buttonVariants } from '@/components/ui/buttons'
 
 /*
  * "Choose the right development path" — service tiers.
@@ -82,7 +83,7 @@ export function DevelopmentPath() {
                 {path.cta && (
                   <ScrollLink
                     href={path.cta.href}
-                    className="flex w-full items-center justify-center gap-3 rounded-lg bg-primary px-6 py-4 font-display text-xl uppercase leading-7 text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className={buttonVariants({ block: true })}
                   >
                     {path.cta.label}
                     <Image

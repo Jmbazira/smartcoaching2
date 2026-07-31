@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/buttons'
 import { formatEnquiry, validateEnquiry, type EnquiryPayload } from '@/lib/enquiry'
 import {
   ageGroups,
@@ -95,7 +96,7 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
   }
 
   return (
-    <section id="book" className="relative overflow-hidden bg-background px-16 py-32">
+    <section id="book" className="relative overflow-hidden bg-background py-24">
       {/* Ambient glow behind the form card (2518:11061) */}
       <div className="pointer-events-none absolute left-[29.44%] right-[8.06%] top-1/2 h-[800px] -translate-y-1/2 rounded-full bg-[rgba(255,212,0,0.05)] blur-[60px]" />
 
@@ -140,7 +141,7 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
               height={19.731}
             />
             <span className="text-xs font-bold uppercase leading-3 tracking-[1.2px] text-subtle">
-              Trusted by professional and academy players.
+              Trusted by 200+ Professional and Academy players.
             </span>
           </div>
         </div>
@@ -344,11 +345,7 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
 
               <FieldError message={errors._form} />
 
-              <button
-                type="submit"
-                disabled={status === 'sending'}
-                className="mt-2 flex h-[70.39px] w-full items-center justify-center gap-3 rounded-lg bg-primary font-display text-[32px] uppercase leading-[38.4px] text-background transition-colors hover:bg-primary/90 disabled:opacity-70"
-              >
+              <Button type="submit" block disabled={status === 'sending'} className="mt-2">
                 {status === 'sending' ? 'Sending…' : 'Book my analysis'}
                 <Image
                   src="/images/figma/icon-arrow-cta.svg"
@@ -357,7 +354,7 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
                   width={15}
                   height={15}
                 />
-              </button>
+              </Button>
             </form>
           )}
         </div>

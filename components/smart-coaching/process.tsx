@@ -13,7 +13,7 @@ export function Process() {
   return (
     <section
       id="process"
-      className="relative border-t border-border-subtle bg-background pb-24 pt-[97px]"
+      className="relative border-t border-border-subtle bg-background py-24"
     >
       <div className="sc-container flex flex-col items-center gap-20">
         <SectionHeading align="center" className="w-[768px] max-w-full text-accent tracking-[-3.6px]">
@@ -32,7 +32,7 @@ export function Process() {
             {processSteps.map((step) => (
               <div key={step.step} className="flex min-w-0 flex-1 flex-col items-center">
                 <div className="flex h-[72px] w-12 flex-col items-start pb-6">
-                  <span className="flex size-12 items-center justify-center rounded-full border border-[#3a3939] bg-[#201f1f] text-center text-xs font-bold leading-3 tracking-[1.2px] text-accent">
+                  <span className="flex size-12 items-center justify-center rounded-full border border-[#3a3939] bg-[#201f1f] text-center text-xs font-bold uppercase leading-3 tracking-[1.2px] text-accent">
                     {step.step}
                   </span>
                 </div>

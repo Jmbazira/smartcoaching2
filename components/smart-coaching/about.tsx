@@ -9,8 +9,8 @@ import { credentials } from './data'
  */
 export function About() {
   return (
-    <section id="about" className="flex justify-center bg-background">
-      <div className="sc-container flex flex-col items-center gap-[65.3px] py-[90px]">
+    <section id="about" className="flex justify-center bg-background py-24">
+      <div className="sc-container flex flex-col items-center gap-20 py-24">
         <header className="flex w-full flex-col items-center gap-[23.26px]">
           <SectionHeading
             align="center"
@@ -19,9 +19,8 @@ export function About() {
             Who&apos;s <Accent>Behind It</Accent>
           </SectionHeading>
           <p className="max-w-[663px] text-center text-[18.37px] leading-[29.38px] text-muted-foreground">
-            Smart Coaching is led by experienced UEFA-qualified coaches, performance analysts and
-            sports specialists dedicated to helping players reach elite levels through professional
-            football analysis.
+            Smart Coaching is led by UEFA-qualified coaches and performance analysts, alongside
+            sports scientists and data specialists.
           </p>
         </header>
 

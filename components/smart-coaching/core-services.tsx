@@ -8,7 +8,7 @@ export function CoreServices() {
   return (
     <section
       id="services"
-      className="relative overflow-hidden border-t border-border bg-background pb-24 pt-[97px]"
+      className="relative overflow-hidden border-t border-border bg-background py-24"
     >
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-10" />
       {/* Ambient cream glow, top-left (2518:10280) */}
@@ -21,6 +21,18 @@ export function CoreServices() {
             <br />
             <Accent>We analyse.</Accent>
           </SectionHeading>
+
+          <div className="flex flex-col gap-4">
+            <p className="text-base leading-6 text-foreground">
+              Most players train hard. Few know exactly what&apos;s holding them back.
+            </p>
+            <p className="text-base leading-6 text-muted-foreground">
+              That&apos;s the gap we work in. We&apos;re not another training session or another set
+              of drills — we&apos;re an analysis-led player development service. We study your game
+              the way a professional club&apos;s analysis department studies its first team, then
+              build a programme around what we actually find. Not a generic plan. Yours.
+            </p>
+          </div>
 
           <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
             {coreServices.map((service) => (

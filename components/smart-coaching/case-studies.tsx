@@ -10,7 +10,7 @@ import { Accent, SectionHeading } from './section-heading'
  */
 export function CaseStudies() {
   return (
-    <section id="case-studies" className="relative overflow-hidden bg-background py-20">
+    <section id="case-studies" className="relative overflow-hidden bg-background py-24">
       {/* Ambient radial glow (2518:10793) */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_45%_at_50%_50%,rgba(255,212,0,0.08)_0%,rgba(255,212,0,0)_60%)]" />
 
@@ -47,7 +47,7 @@ export function CaseStudies() {
                   <h3 className="font-display text-[32px] uppercase leading-[38.4px] tracking-[0.8px] text-foreground">
                     {study.name}
                   </h3>
-                  <p className="text-xs font-bold leading-3 tracking-[1.2px] text-accent">
+                  <p className="text-xs font-bold uppercase leading-3 tracking-[1.2px] text-accent">
                     {study.role}
                   </p>
                 </div>
@@ -87,7 +87,7 @@ export function CaseStudies() {
                           />
                           <span
                             className={cn(
-                              'text-xs font-bold leading-3 tracking-[1.2px]',
+                              'text-xs font-bold uppercase leading-3 tracking-[1.2px]',
                               isLast ? 'text-accent' : 'text-foreground',
                             )}
                           >
@@ -113,7 +113,7 @@ export function CaseStudies() {
                         width={result.icon.width}
                         height={result.icon.height}
                       />
-                      <span className="text-xs font-bold leading-3 tracking-[1.2px] text-foreground">
+                      <span className="text-xs font-bold uppercase leading-3 tracking-[1.2px] text-foreground">
                         {result.label}
                       </span>
                     </span>

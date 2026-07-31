@@ -100,34 +100,31 @@ export type CoreService = {
   wide?: boolean
 }
 
-/* Figma: Core Services feature grid (2518:10286) */
+/*
+ * Core Services cards. Four, per the supplied design — the previous
+ * "Mental & Health Screening" card was dropped. Note that Mental & Health
+ * still appears in the Process and See The Game Differently sections.
+ */
 export const coreServices: CoreService[] = [
   {
     title: "Video Analysis",
-    description: "Break down every action from your matches.",
+    description: "every key moment from their match footage, broken down and explained",
     icon: { src: "/images/figma/icon-video.svg", width: 20, height: 16 },
   },
   {
     title: "Tactical Intelligence",
-    description: "Understand positioning, movement and decision making.",
+    description: "how they read the game, not just how they move in it",
     icon: { src: "/images/figma/icon-tactical.svg", width: 19.06, height: 20 },
   },
   {
     title: "Performance Data",
-    description: "Measure your game using professional metrics.",
+    description: "The numbers behind your game, benchmarked against pros.",
     icon: { src: "/images/figma/icon-data.svg", width: 18, height: 18 },
   },
   {
     title: "Individual Development",
-    description: "Every programme is built specifically around your analysis.",
+    description: "A programme built from what we find, not a template",
     icon: { src: "/images/figma/icon-individual.svg", width: 18, height: 21 },
-  },
-  {
-    title: "Mental & Health Screening",
-    description:
-      "Powered by Performance 360\nAssessing habits to drive peak performance on the pitch.",
-    icon: { src: "/images/figma/icon-mental.svg", width: 18, height: 18 },
-    wide: true,
   },
 ]
 
@@ -237,39 +234,32 @@ export const qualityPillars = [
 
 
 /* Figma: Trusted by Elite Players — hero card (2518:10611) */
-export const eliteFeatured = {
-  name: "Destiny Udogie",
-  position: "Left Back",
-  league: "Premier League",
-  quote:
-    "The tactical insights provided by this system have completely transformed how I analyze my movement off the ball. It's an indispensable part of my weekly preparation.",
-  stats: [
-    { label: "Pass Accuracy", value: "94%", fill: "93.99%" },
-    { label: "Distance", value: "11.2", unit: "km", fill: "84.99%" },
-    { label: "Sprints", value: "24", fill: "69.99%" },
-  ],
+export type ElitePlayer = {
+  name: string
+  position: string
+  /** Omitted where the portrait hasn't been supplied yet. */
+  image?: string
 }
 
-/* Figma: small player cards (2518:10662 / 10679 / 10696) — names as authored. */
-export const elitePlayers = [
-  {
-    name: "Kevin Danson",
-    position: "Centre Back \u2022",
-    tag: "Elite Prospect",
-    image: "/images/figma/player-danson.jpg",
-  },
-  {
-    name: "Noah Saviolo",
-    position: "Winger \u2022",
-    tag: "International",
-    image: "/images/figma/player-saviolo.jpg",
-  },
+/*
+ * "Trusted by Elite Players" — uniform 4x2 grid of eight players.
+ * Replaces the earlier featured-card + small-cards + "+50 Pros" bento.
+ * TODO(asset): Belghali, Abe and McAidoo portraits are outstanding; those
+ * cards fall back to an initials placeholder until the exports arrive.
+ */
+export const elitePlayers: ElitePlayer[] = [
+  { name: "Jeremy Monga", position: "Winger", image: "/images/figma/case-monga.jpg" },
+  { name: "Destiny Udogie", position: "Left Back", image: "/images/figma/player-udogie.jpg" },
+  { name: "Noah Saviolo", position: "Winger", image: "/images/figma/player-saviolo.jpg" },
   {
     name: "Ngal'ayel Mukau",
     position: "Central Midfielder",
-    tag: "Championship",
     image: "/images/figma/player-mukau.jpg",
   },
+  { name: "Rafik Belghali", position: "Right-back" },
+  { name: "Kevin Danso", position: "Centre Back", image: "/images/figma/player-danson.jpg" },
+  { name: "Josh Abe", position: "Winger and Forward" },
+  { name: "Ryan McAidoo", position: "Winger" },
 ]
 
 /* Figma: Who's Behind It — credential cards (2518:10739) */

@@ -18,7 +18,7 @@ export function Footer({ privacyHref }: { privacyHref: string }) {
             height={37.429}
           />
           <p className="max-w-96 text-base leading-6 text-muted-foreground">
-            © 2024 SMART COACHING. ELITE PERFORMANCE ANALYTICS.
+            © 2026 SMART COACHING. ELITE PERFORMANCE ANALYTICS.
           </p>
         </div>
         <nav className="flex items-start md:col-span-6 md:justify-end md:pr-8">

@@ -1,6 +1,8 @@
 import Image from 'next/image'
+import { cn } from '@/lib/utils'
 import { letsTalk } from './data'
 import { ScrollLink } from './scroll-link'
+import { buttonVariants } from '@/components/ui/buttons'
 
 /* Closing "Let's Talk" CTA over the supplied pitch photo. */
 export function LetsTalk() {
@@ -38,7 +40,7 @@ export function LetsTalk() {
 
         <ScrollLink
           href={cta.href}
-          className="mt-10 inline-flex items-center gap-3 rounded-lg bg-primary px-10 py-5 font-display text-2xl uppercase leading-7 text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className={cn(buttonVariants(), 'mt-10')}
         >
           {cta.label}
           <Image src="/images/figma/icon-arrow-cta.svg" alt="" aria-hidden width={15} height={15} />
