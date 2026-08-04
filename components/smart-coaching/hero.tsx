@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/buttons'
 import { cn } from '@/lib/utils'
@@ -9,8 +10,43 @@ function scrollToId(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
+/*
+ * Tracks which navigated section is currently in view so the nav underline
+ * means "you are here". Replaces a hardcoded active flag that left one item
+ * highlighted permanently.
+ */
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState<string | null>(null)
+
+  useEffect(() => {
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null)
+    if (!sections.length) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // Of everything currently intersecting, take the one nearest the top.
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        if (visible[0]) setActive(visible[0].target.id)
+      },
+      // Offset the 80px header, and only count a section once it's properly in view.
+      { rootMargin: '-80px 0px -55% 0px', threshold: 0 },
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [ids])
+
+  return active
+}
+
 /* Figma: Header - TopNavBar (2518:10250) — 80px tall, blurred 80% background. */
 export function Navbar() {
+  const active = useActiveSection(navLinks.map((link) => link.target))
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-[rgba(19,19,19,0.8)] backdrop-blur-[6px]">
       <div className="sc-container flex h-20 items-center justify-between">
@@ -37,7 +73,7 @@ export function Navbar() {
               onClick={() => scrollToId(link.target)}
               className={cn(
                 'sc-eyebrow flex h-full items-center transition-colors',
-                link.active
+                active === link.target
                   ? 'border-b-2 border-accent pb-1.5 pt-1 text-accent'
                   : 'text-muted-foreground hover:text-accent',
               )}
@@ -47,7 +83,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <Button onClick={() => scrollToId('book')}>
+        <Button size="nav" onClick={() => scrollToId('book')}>
           Contact us
         </Button>
       </div>
@@ -62,30 +98,20 @@ export function Hero() {
       {/* Background image & overlays (2518:10217) */}
       <div className="absolute inset-0">
         {/*
-         * Two layered photos at 60% opacity, per Figma: a stretched backdrop
-         * (2518:10218) with the analysis huddle composited over its right side
-         * (2518:10219 — left 444/1610, top 66/1015, 1320x1026).
+         * A single full-bleed photo. The previous build layered a stretched
+         * backdrop behind this one and composited it over the right-hand side,
+         * which left a visible seam down the middle of the hero.
          */}
         <div className="absolute inset-0 overflow-hidden opacity-60">
           <Image
-            src="/images/figma/hero-bg.jpg"
+            src="/images/figma/hero-analysis.jpg"
             alt=""
             aria-hidden
             fill
+            priority
             sizes="100vw"
-            className="object-cover object-[center_63%]"
+            className="object-cover object-center"
           />
-          <div className="absolute left-[27.58%] top-[6.5%] h-[101.08%] w-[81.99%]">
-            <Image
-              src="/images/figma/hero-players.jpg"
-              alt=""
-              aria-hidden
-              fill
-              priority
-              sizes="82vw"
-              className="object-cover"
-            />
-          </div>
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-[#131313] via-[rgba(19,19,19,0.8)] to-[rgba(19,19,19,0)]" />
         <div className="bg-grid absolute inset-y-[42px] left-[342px] right-0 opacity-20" />
@@ -100,18 +126,11 @@ export function Hero() {
               <br />
               Perform.
             </h1>
-            <p className="max-w-[648px] text-base leading-6 text-muted-foreground">
-              Every player has a ceiling nobody&apos;s told them about. We find it, show you exactly
-              what&apos;s in the way, and build the plan to move past it.
-            </p>
           </div>
 
           <div className="flex flex-wrap gap-4 pt-4">
             <Button onClick={() => scrollToId('book')}>
               Start your Journey Now
-            </Button>
-            <Button variant="outline" onClick={() => scrollToId('services')}>
-              See a Sample Analysis
             </Button>
           </div>
 

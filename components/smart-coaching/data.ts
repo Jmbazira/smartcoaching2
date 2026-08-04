@@ -76,11 +76,20 @@ export const onboardingRoles: {
   },
 ]
 
+/*
+ * Nav follows the order a visitor actually asks things in: what is this, how
+ * does it work, does it work, how do I engage. "Work With Us" mirrors the
+ * eyebrow on the section it points at, so the label and the heading reinforce
+ * each other. `Contact us` covers the final step.
+ *
+ * No item is hardcoded active — the underline is driven by scroll position, so
+ * it means "you are here" rather than being permanently stuck on one item.
+ */
 export const navLinks = [
-  { label: "Performance", target: "services", active: true },
-  { label: "Scouting", target: "quality" },
-  { label: "Tactics", target: "differently" },
-  { label: "Academy", target: "players" },
+  { label: "What We Do", target: "services" },
+  { label: "How It Works", target: "process" },
+  { label: "Results", target: "case-studies" },
+  { label: "Work With Us", target: "paths" },
 ]
 
 /* Hero trust row (2518:10241) — sizes are the designed leaf dimensions. */
@@ -101,30 +110,36 @@ export type CoreService = {
 }
 
 /*
- * Core Services cards. Four, per the supplied design — the previous
- * "Mental & Health Screening" card was dropped. Note that Mental & Health
- * still appears in the Process and See The Game Differently sections.
+ * Core Services cards — five, per the approved design board, with the Mental &
+ * Health Screening card spanning both columns.
  */
 export const coreServices: CoreService[] = [
   {
     title: "Video Analysis",
-    description: "every key moment from their match footage, broken down and explained",
+    description: "Break down every action from your matches.",
     icon: { src: "/images/figma/icon-video.svg", width: 20, height: 16 },
   },
   {
     title: "Tactical Intelligence",
-    description: "how they read the game, not just how they move in it",
+    description: "Understand positioning, movement and decision making.",
     icon: { src: "/images/figma/icon-tactical.svg", width: 19.06, height: 20 },
   },
   {
     title: "Performance Data",
-    description: "The numbers behind your game, benchmarked against pros.",
+    description: "Measure your game using professional metrics.",
     icon: { src: "/images/figma/icon-data.svg", width: 18, height: 18 },
   },
   {
     title: "Individual Development",
-    description: "A programme built from what we find, not a template",
+    description: "Every programme is built specifically around your analysis.",
     icon: { src: "/images/figma/icon-individual.svg", width: 18, height: 21 },
+  },
+  {
+    title: "Mental & Health Screening",
+    description:
+      "Powered by Performance 360\nAssessing habits to drive peak performance on the pitch.",
+    icon: { src: "/images/figma/icon-mental.svg", width: 18, height: 18 },
+    wide: true,
   },
 ]
 
@@ -244,22 +259,32 @@ export type ElitePlayer = {
 /*
  * "Trusted by Elite Players" — uniform 4x2 grid of eight players.
  * Replaces the earlier featured-card + small-cards + "+50 Pros" bento.
- * TODO(asset): Belghali, Abe and McAidoo portraits are outstanding; those
- * cards fall back to an initials placeholder until the exports arrive.
  */
 export const elitePlayers: ElitePlayer[] = [
-  { name: "Jeremy Monga", position: "Winger", image: "/images/figma/case-monga.jpg" },
+  { name: "Jeremy Monga", position: "Winger", image: "/images/figma/player-monga-v2.jpg" },
   { name: "Destiny Udogie", position: "Left Back", image: "/images/figma/player-udogie.jpg" },
-  { name: "Noah Saviolo", position: "Winger", image: "/images/figma/player-saviolo.jpg" },
+  { name: "Noah Saviolo", position: "Winger", image: "/images/figma/player-saviolo-v2.jpg" },
   {
     name: "Ngal'ayel Mukau",
     position: "Central Midfielder",
     image: "/images/figma/player-mukau.jpg",
   },
-  { name: "Rafik Belghali", position: "Right-back" },
+  {
+    name: "Rafik Belghali",
+    position: "Right-back",
+    image: "/images/figma/player-belghali.jpg",
+  },
   { name: "Kevin Danso", position: "Centre Back", image: "/images/figma/player-danson.jpg" },
-  { name: "Josh Abe", position: "Winger and Forward" },
-  { name: "Ryan McAidoo", position: "Winger" },
+  {
+    name: "Josh Abe",
+    position: "Winger and Forward",
+    image: "/images/figma/player-abe.jpg",
+  },
+  {
+    name: "Ryan McAidoo",
+    position: "Winger",
+    image: "/images/figma/player-mcaidoo.jpg",
+  },
 ]
 
 /* Figma: Who's Behind It — credential cards (2518:10739) */
@@ -312,7 +337,7 @@ export const caseStudies = [
   {
     name: "Jeremy Monga",
     role: "Winger | Elite Rising Talent",
-    image: "/images/figma/case-monga.jpg",
+    image: "/images/figma/player-monga-v2.jpg",
     quote:
       "The analysis helped me identify my crossing habits and improve my output in the final third.",
     results: [

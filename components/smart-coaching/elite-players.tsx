@@ -4,12 +4,11 @@ import { elitePlayers, type ElitePlayer } from './data'
 /*
  * "Trusted by Elite Players" — uniform 4x2 grid.
  *
- * Rebuilt from a supplied design (the previous Figma node was deleted when the
- * file was restructured, so values follow the established tokens rather than
- * measured ones). "View all athletes" and "View Stats" are rendered as
- * non-interactive labels: the design includes them, but there is nowhere for
- * them to lead until a player-stats page exists, and a control that announces
- * itself as actionable while doing nothing is an accessibility failure.
+ * The design includes a "View all athletes" button and a "View Stats" link on
+ * each card. Both are omitted until there is somewhere for them to lead: a
+ * control that looks actionable but does nothing is worse than no control, and
+ * screen readers announce it as interactive either way. Reinstate them together
+ * with an /athletes route.
  */
 export function ElitePlayers() {
   return (
@@ -20,7 +19,7 @@ export function ElitePlayers() {
       </div>
 
       <div className="sc-container relative flex flex-col gap-20">
-        <header className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <header className="flex flex-col items-start gap-6">
           <div className="max-w-[672px]">
             <h2 className="font-display text-5xl uppercase leading-[52.8px] tracking-[1.2px] text-white">
               Trusted by <span className="text-primary">Elite Players</span>
@@ -30,16 +29,6 @@ export function ElitePlayers() {
               competitive edge on the pitch.
             </p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-border-strong px-[25px] py-[13px] text-xs font-bold uppercase leading-3 tracking-[1.2px] text-white">
-            View all athletes
-            <Image
-              src="/images/figma/icon-arrow.svg"
-              alt=""
-              aria-hidden
-              width={10.667}
-              height={10.667}
-            />
-          </span>
         </header>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -69,24 +58,12 @@ function PlayerCard({ player }: { player: ElitePlayer }) {
         )}
       </div>
 
-      {/* Fixed-height text block so all eight cards align exactly */}
+      {/* Grid items stretch, so all eight cards stay equal height. */}
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
         <h3 className="font-display text-2xl uppercase leading-7 text-white">{player.name}</h3>
         <p className="mt-1 text-xs font-bold leading-3 tracking-[1.2px] text-muted-foreground">
           {player.position}
         </p>
-        <div className="mt-auto flex items-center justify-between border-t border-border pt-3">
-          <span className="text-xs font-bold leading-3 tracking-[1.2px] text-primary">
-            View Stats
-          </span>
-          <Image
-            src="/images/figma/icon-arrow-sm.svg"
-            alt=""
-            aria-hidden
-            width={9.333}
-            height={9.333}
-          />
-        </div>
       </div>
     </article>
   )

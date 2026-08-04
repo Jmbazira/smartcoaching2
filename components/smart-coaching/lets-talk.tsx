@@ -11,18 +11,19 @@ export function LetsTalk() {
   return (
     <section id="lets-talk" className="relative overflow-hidden">
       <Image
-        src="/images/figma/lets-talk.jpg"
+        src="/images/figma/lets-talk-training.jpg"
         alt=""
         aria-hidden
         fill
         sizes="100vw"
-        className="object-cover object-center"
+        className="object-cover object-[center_30%]"
       />
       {/*
-        Scrim. The source photo is already monochrome and low-key, so this is
-        lighter than the stand-in needed — enough to hold text contrast while
-        leaving the two figures readable. The vertical fade blends the band into
-        the sections above and below rather than banding hard at the edges.
+        Scrim. The source photo is a bright, sunny, full-colour shot, so it needs
+        more darkening than a low-key image would — white and yellow text has to
+        stay legible over a pale blue sky. object-position favours the upper
+        third because the photo is portrait (1200x1600) in a wide band, so a
+        centred crop would land on grass rather than the players.
       */}
       <div className="absolute inset-0 bg-[rgba(19,19,19,0.82)]" />
       <div className="absolute inset-0 bg-gradient-to-b from-[#131313] via-transparent to-[#131313]" />

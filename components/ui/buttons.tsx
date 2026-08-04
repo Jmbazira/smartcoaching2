@@ -2,19 +2,19 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 /*
- * Single source of truth for every call-to-action on the site.
+ * Single source of truth for every call-to-action.
  *
- * One type size (Inter Medium 24/32, mixed case per the supplied hero design)
- * and one padding for all buttons, so the nav
- * CTA, hero CTAs, card CTAs and form submit are identical in size and
- * typography. Previously there were five primary buttons across four different
- * sizes and two different fonts.
+ * Sizes are measured off the approved design board:
+ *   default — Inter Medium 24/32, 8px radius, ~62px tall (hero and card CTAs,
+ *             plus the form submit via `block`)
+ *   nav     — the same Inter Medium face, scaled down to ~48px tall so the CTA
+ *             sits comfortably inside the 80px header rather than filling it
  *
- * `block` only changes width — it deliberately keeps the same type size and
- * vertical padding so a full-width button still matches the others in height.
+ * Both sizes share one typeface. The approved design set the header button in
+ * condensed Bebas caps, but every button now uses Inter for consistency.
  */
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-lg text-2xl font-medium leading-8 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-70',
+  'inline-flex items-center justify-center gap-3 whitespace-nowrap transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-70',
   {
     variants: {
       variant: {
@@ -22,13 +22,18 @@ const buttonVariants = cva(
         outline:
           'border border-border-strong text-foreground hover:border-foreground/40 hover:bg-white/5',
       },
+      size: {
+        default: 'rounded-lg px-8 py-4 text-2xl font-medium leading-8',
+        nav: 'rounded-sm px-6 py-3 text-lg font-medium leading-6',
+      },
       block: {
-        true: 'w-full px-8 py-4',
-        false: 'px-8 py-4',
+        true: 'w-full',
+        false: '',
       },
     },
     defaultVariants: {
       variant: 'primary',
+      size: 'default',
       block: false,
     },
   },
@@ -37,10 +42,10 @@ const buttonVariants = cva(
 export type ButtonProps = React.ComponentProps<'button'> &
   VariantProps<typeof buttonVariants>
 
-export function Button({ className, variant, block, ...props }: ButtonProps) {
+export function Button({ className, variant, size, block, ...props }: ButtonProps) {
   return (
     <button
-      className={cn(buttonVariants({ variant, block }), className)}
+      className={cn(buttonVariants({ variant, size, block }), className)}
       {...props}
     />
   )
