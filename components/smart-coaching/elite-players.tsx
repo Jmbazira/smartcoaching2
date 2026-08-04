@@ -21,7 +21,7 @@ export function ElitePlayers() {
       <div className="sc-container relative flex flex-col gap-20">
         <header className="flex flex-col items-start gap-6">
           <div className="max-w-[672px]">
-            <h2 className="font-display text-[72px] uppercase leading-[72px] tracking-[1.44px] text-white">
+            <h2 className="sc-heading text-white">
               Trusted by <span className="text-primary">Elite Players</span>
             </h2>
             <p className="mt-4 text-lg leading-[28.8px] text-muted-foreground">

@@ -16,7 +16,7 @@ export function Process() {
       className="relative border-t border-border-subtle bg-background py-24"
     >
       <div className="sc-container flex flex-col items-center gap-20">
-        <SectionHeading align="center" className="w-[768px] max-w-full text-accent tracking-[-3.6px]">
+        <SectionHeading align="center" className="max-w-[768px] text-accent tracking-[-3.6px]">
           From match footage to
           <br />
           <Accent>Better performance.</Accent>
@@ -37,11 +37,11 @@ export function Process() {
                   </span>
                 </div>
 
-                <article className="flex h-full w-full flex-col gap-3 overflow-hidden rounded-xl border border-border bg-[#1c1b1b] p-[25px]">
+                <article className="flex h-full w-full flex-col gap-3 overflow-hidden rounded-xl border border-border bg-[#1c1b1b] p-5 lg:p-[25px]">
                   <div className="relative h-32 w-full overflow-hidden rounded-lg border border-[#3a3939] bg-background">
                     <StepVisual visual={step.visual} />
                   </div>
-                  <h3 className="whitespace-pre-line pt-[11px] text-center font-display text-[32px] leading-[38.4px] text-accent">
+                  <h3 className="whitespace-pre-line pt-[11px] text-center sc-card-title text-accent">
                     {step.title}
                   </h3>
                   <p className="whitespace-pre-line text-center text-base leading-6 text-muted-foreground">

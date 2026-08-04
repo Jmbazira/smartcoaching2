@@ -34,7 +34,7 @@ export function SeeDifferently() {
 
         {/* Right: heading, lede, 5-card grid (2518:10433) */}
         <div className="flex w-full flex-1 flex-col justify-center">
-          <h2 className="pb-[21px] font-display text-[72px] uppercase leading-[72px] tracking-[1.44px] text-foreground">
+          <h2 className="pb-[21px] sc-heading text-foreground">
             See the game
             <br />
             <span className="text-primary">Differently.</span>

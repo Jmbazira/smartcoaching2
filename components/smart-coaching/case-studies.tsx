@@ -44,7 +44,7 @@ export function CaseStudies() {
 
               <div className="flex flex-1 flex-col p-8">
                 <div className="flex flex-col gap-1">
-                  <h3 className="font-display text-[32px] uppercase leading-[38.4px] tracking-[0.64px] text-foreground">
+                  <h3 className="sc-card-title uppercase tracking-[0.64px] text-foreground">
                     {study.name}
                   </h3>
                   <p className="text-xs font-bold uppercase leading-3 tracking-[1.2px] text-accent">

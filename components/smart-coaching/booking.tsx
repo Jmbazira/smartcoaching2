@@ -147,13 +147,13 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
         </div>
 
         {/* Right column: form card (2518:10992) */}
-        <div className="relative overflow-hidden rounded-xl border border-border bg-[#201f1f] p-[41px] shadow-[0px_0px_60px_0px_rgba(0,0,0,0.6)] lg:col-span-7">
+        <div className="relative overflow-hidden rounded-xl border border-border bg-[#201f1f] p-5 sm:p-8 lg:p-[41px] shadow-[0px_0px_60px_0px_rgba(0,0,0,0.6)] lg:col-span-7">
           {/* Tech accent line (2518:11060) */}
           <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-[rgba(255,212,0,0)] via-[rgba(255,212,0,0.5)] to-[rgba(255,212,0,0)]" />
 
           {status === 'delivered' || status === 'mailto' ? (
-            <div className="flex min-h-[560px] flex-col items-center justify-center text-center">
-              <h3 className="font-display text-[32px] uppercase leading-[38.4px] text-foreground">
+            <div className="flex min-h-[380px] lg:min-h-[560px] flex-col items-center justify-center text-center">
+              <h3 className="sc-card-title uppercase text-foreground">
                 {status === 'delivered' ? 'Request received' : 'Almost there'}
               </h3>
               <p className="mt-3 max-w-sm text-base leading-6 text-muted-foreground">

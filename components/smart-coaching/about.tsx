@@ -14,7 +14,7 @@ export function About() {
         <header className="flex w-full flex-col items-center gap-[23.26px]">
           <SectionHeading
             align="center"
-            className="text-[72px] leading-[72px] tracking-[1.44px]"
+            className="sc-heading"
           >
             Who&apos;s <Accent>Behind It</Accent>
           </SectionHeading>
@@ -26,7 +26,7 @@ export function About() {
 
         <div className="flex w-full flex-col items-stretch justify-center gap-[48.97px] lg:flex-row">
           {/* Left: analysts image (2518:10735) */}
-          <div className="relative min-h-[510px] flex-1 overflow-hidden rounded-[24.49px] border-[1.02px] border-[rgba(229,226,225,0.1)] bg-[#1c1b1b] shadow-[0px_0px_40.8px_0px_rgba(0,0,0,0.5)]">
+          <div className="relative min-h-[320px] lg:min-h-[510px] flex-1 overflow-hidden rounded-[24.49px] border-[1.02px] border-[rgba(229,226,225,0.1)] bg-[#1c1b1b] shadow-[0px_0px_40.8px_0px_rgba(0,0,0,0.5)]">
             <Image
               src="/images/figma/about-analysts.jpg"
               alt="Performance analysts reviewing tactical data on multiple screens in a coaching room"

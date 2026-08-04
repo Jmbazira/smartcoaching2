@@ -19,7 +19,7 @@ export function SectionHeading({
   return (
     <Tag
       className={cn(
-        'font-display text-[72px] uppercase leading-[72px] tracking-[1.44px] text-foreground',
+        'sc-heading text-foreground',
         align === 'center' && 'text-center',
         className,
       )}

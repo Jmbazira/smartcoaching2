@@ -53,7 +53,7 @@ export function DevelopmentPath() {
               >
                 {path.option}
               </p>
-              <h3 className="mt-4 font-display text-[32px] uppercase leading-[38.4px] text-foreground">
+              <h3 className="mt-4 sc-card-title uppercase text-foreground">
                 {path.title}
               </h3>
               <p className="mt-3 text-base leading-6 text-muted-foreground">{path.description}</p>

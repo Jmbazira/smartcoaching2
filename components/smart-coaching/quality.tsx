@@ -16,7 +16,7 @@ export function Quality() {
         <div className="flex flex-col items-center">
           <SectionHeading
             align="center"
-            className="pb-[30px] text-[72px] leading-[72px] tracking-[1.44px]"
+            className="pb-[30px] sc-heading"
           >
             The <Accent>Quality</Accent> of our work
           </SectionHeading>
@@ -39,7 +39,7 @@ export function Quality() {
 /* Left column: Dashboard Showcase (2518:10492) */
 function AnalystWorkspace() {
   return (
-    <div className="flex flex-col gap-[30px] rounded-[15px] border-[1.258px] border-border-subtle bg-surface p-[41.5px]">
+    <div className="flex flex-col gap-[30px] rounded-[15px] border-[1.258px] border-border-subtle bg-surface p-5 sm:p-8 lg:p-[41.5px]">
       {/* Window chrome */}
       <div className="flex items-center justify-between border-b-[1.258px] border-border-subtle pb-[21.4px]">
         <p className="text-base font-bold leading-[24px] text-primary">
@@ -54,7 +54,7 @@ function AnalystWorkspace() {
 
       <div className="flex flex-wrap items-start gap-[30px]">
         {/* Statistical breakdown (2518:10502) */}
-        <div className="relative min-w-[280px] flex-1 rounded-md border border-border-subtle bg-[#1c1b1b] p-[26px]">
+        <div className="relative w-full flex-1 rounded-md sm:min-w-[280px] border border-border-subtle bg-[#1c1b1b] p-[26px]">
           <p className="font-display text-base leading-[23px] tracking-[1px] text-[rgba(229,226,225,0.6)]">
             STATISTICAL BREAKDOWN
           </p>
@@ -87,8 +87,8 @@ function AnalystWorkspace() {
         </div>
 
         {/* Performance radar (2518:10542) */}
-        <div className="flex h-[232px] w-[192px] flex-col items-center justify-center rounded-[10px] border-[1.258px] border-border-subtle bg-[#1c1b1b] px-[21.4px] py-[34px]">
-          <p className="w-[138px] text-base font-bold leading-[21px] text-[rgba(229,226,225,0.6)]">
+        <div className="flex h-[232px] w-full flex-col sm:w-[192px] items-center justify-center rounded-[10px] border-[1.258px] border-border-subtle bg-[#1c1b1b] px-[21.4px] py-[34px]">
+          <p className="w-full text-base font-bold sm:w-[138px] leading-[21px] text-[rgba(229,226,225,0.6)]">
             PERFORMANCE RADAR
           </p>
           <Image
@@ -102,7 +102,7 @@ function AnalystWorkspace() {
       </div>
 
       {/* Video analysis frame (2518:10547) */}
-      <div className="relative flex h-[290px] items-center justify-center overflow-hidden rounded-[10px] border-[1.259px] border-border bg-[#2a2a2a]">
+      <div className="relative flex h-[200px] items-center lg:h-[290px] justify-center overflow-hidden rounded-[10px] border-[1.259px] border-border bg-[#2a2a2a]">
         <Image
           src="/images/figma/icon-play-lg.svg"
           alt=""

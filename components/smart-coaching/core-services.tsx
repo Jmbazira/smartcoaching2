@@ -14,7 +14,7 @@ export function CoreServices() {
       {/* Ambient cream glow, top-left (2518:10280) */}
       <div className="pointer-events-none absolute -left-24 -top-24 size-96 rounded-full bg-[rgba(255,243,214,0.05)] blur-[60px]" />
 
-      <div className="sc-container relative grid grid-cols-12 gap-12">
+      <div className="sc-container relative grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="col-span-12 flex flex-col gap-8 self-center lg:col-span-6">
           <SectionHeading>
             We don&apos;t just coach.
@@ -28,7 +28,7 @@ export function CoreServices() {
               <article
                 key={service.title}
                 className={cn(
-                  'flex flex-col gap-2 rounded-xl border border-border bg-[#1c1b1b] p-[25px]',
+                  'flex flex-col gap-2 rounded-xl border border-border bg-[#1c1b1b] p-5 lg:p-[25px]',
                   service.wide && 'sm:col-span-2',
                 )}
               >
@@ -39,7 +39,7 @@ export function CoreServices() {
                   width={service.icon.width}
                   height={service.icon.height}
                 />
-                <h3 className="pt-[7px] font-display text-[32px] leading-[38.4px] text-foreground">
+                <h3 className="pt-[7px] sc-card-title text-foreground">
                   {service.title}
                 </h3>
                 <p className="whitespace-pre-line text-base leading-6 text-muted-foreground">
@@ -54,7 +54,7 @@ export function CoreServices() {
             Figma desaturates this via a white mix-blend-saturation layer; kept
             in colour here at the client's request. */}
         <div className="col-span-12 lg:col-span-6">
-          <div className="relative h-[764px] overflow-hidden rounded-xl border border-border p-px">
+          <div className="relative h-[380px] overflow-hidden lg:h-[764px] rounded-xl border border-border p-px">
             <Image
               src="/images/figma/services-coach.jpg"
               alt="Coach presenting tactical analysis to a player"

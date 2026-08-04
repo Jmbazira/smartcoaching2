@@ -28,12 +28,12 @@ export function LetsTalk() {
       <div className="absolute inset-0 bg-[rgba(19,19,19,0.82)]" />
       <div className="absolute inset-0 bg-gradient-to-b from-[#131313] via-transparent to-[#131313]" />
 
-      <div className="sc-container relative flex flex-col items-center py-32 text-center">
+      <div className="sc-container relative flex flex-col items-center py-20 text-center lg:py-32">
         <span className="rounded-full border border-border-strong px-5 py-2 text-xs font-bold uppercase leading-3 tracking-[1.2px] text-primary">
           {badge}
         </span>
 
-        <h2 className="mt-10 font-display text-[72px] uppercase leading-[72px] tracking-[1.44px] text-foreground">
+        <h2 className="mt-10 sc-heading text-foreground">
           Let&apos;s <span className="text-primary">Talk</span>
         </h2>
 

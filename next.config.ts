@@ -26,6 +26,15 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  /*
+   * Development only. Next blocks cross-origin requests to dev resources by
+   * default, so opening the dev server from a phone on the LAN loads the HTML
+   * but never finishes hydrating — the page renders and nothing is clickable.
+   * Wildcards cover the local subnet so this survives a DHCP lease change.
+   * Has no effect on production.
+   */
+  allowedDevOrigins: ['192.168.0.15', '192.168.0.*', '192.168.1.*', '*.local'],
+
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },

@@ -27,7 +27,7 @@ export function Onboarding() {
   const [role, setRole] = useState<string | null>(null)
 
   return (
-    <div className="bg-grid relative min-h-svh overflow-hidden bg-background">
+    <div className="bg-grid relative min-h-svh overflow-x-hidden bg-background">
       <header className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-6 py-6 md:px-10">
         <Image
           src="/images/figma/logo-wordmark.svg"
@@ -49,7 +49,7 @@ export function Onboarding() {
         </div>
       </header>
 
-      <div className="sc-container relative z-[1] flex min-h-svh flex-col items-center justify-center py-24">
+      <div className="sc-container relative z-[1] flex min-h-svh flex-col items-center py-28 sm:py-24">
         {step === 'region' ? (
           <div className="w-full">
             <div className="animate-fade-up mb-10 text-center">
@@ -62,7 +62,7 @@ export function Onboarding() {
               </p>
             </div>
 
-            <div className="mx-auto grid max-w-5xl gap-8 sm:grid-cols-2">
+            <div className="mx-auto grid max-w-5xl gap-5 sm:gap-8 sm:grid-cols-2">
               {onboardingRegions.map((r, i) => (
                 <OptionCard
                   key={r.id}
@@ -73,7 +73,7 @@ export function Onboarding() {
                     setStep('role')
                   }}
                 >
-                  <div className="relative mb-8 h-80 w-full shrink-0 overflow-hidden rounded-lg bg-white/[0.03]">
+                  <div className="relative mb-6 h-44 w-full shrink-0 overflow-hidden rounded-lg bg-white/[0.03] sm:mb-8 sm:h-80">
                     <Image
                       src={r.image}
                       alt={`${r.title} map`}
@@ -84,7 +84,7 @@ export function Onboarding() {
                       )}
                     />
                   </div>
-                  <h2 className="font-display text-[32px] uppercase leading-[38.4px] text-foreground">
+                  <h2 className="sc-card-title uppercase text-foreground">
                     {r.title}
                   </h2>
                   <p className="mt-3 max-w-sm text-base leading-6 text-muted-foreground">
@@ -120,7 +120,7 @@ export function Onboarding() {
                       router.push(`/${region}/${r.id}`)
                     }}
                   >
-                    <div className="relative mb-6 h-80 w-full shrink-0 overflow-hidden rounded-lg bg-white/[0.03]">
+                    <div className="relative mb-6 h-44 w-full shrink-0 overflow-hidden rounded-lg bg-white/[0.03] sm:h-80">
                       <Image
                         src={r.illustration}
                         alt={`${r.title} illustration`}
@@ -142,7 +142,7 @@ export function Onboarding() {
                         <Icon className="size-5" />
                       </span>
                     </div>
-                    <h2 className="font-display text-[32px] uppercase leading-[38.4px] text-foreground">
+                    <h2 className="sc-card-title uppercase text-foreground">
                       {r.title}
                     </h2>
                     <p className="mt-3 text-base leading-6 text-muted-foreground">{r.description}</p>
@@ -185,7 +185,7 @@ function OptionCard({
       aria-pressed={selected}
       style={{ animationDelay: `${animationDelay}ms` }}
       className={cn(
-        'animate-card-up group relative flex w-full cursor-pointer flex-col rounded-xl border bg-[#1c1b1b] p-8 text-left transition-colors',
+        'animate-card-up group relative flex w-full cursor-pointer flex-col rounded-xl border bg-[#1c1b1b] p-5 text-left transition-colors sm:p-8',
         selected ? 'border-primary' : 'border-border hover:border-primary',
       )}
     >

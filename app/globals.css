@@ -90,14 +90,63 @@
 
 @layer components {
   /*
-   * 1440px content container with 64px gutters, matching every section frame's
-   * "Container" node in Figma.
+   * 1440px content container. Gutters scale down on small screens — the design's
+   * 64px would leave only ~262px of content on a 390px phone.
    */
   .sc-container {
     margin-inline: auto;
     width: 100%;
     max-width: var(--container-canvas);
-    padding-inline: var(--spacing-gutter);
+    padding-inline: 20px;
+  }
+  @media (min-width: 640px) {
+    .sc-container {
+      padding-inline: 32px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .sc-container {
+      padding-inline: var(--spacing-gutter);
+    }
+  }
+
+  /*
+   * Section heading. One place to change the display scale, because a fixed
+   * 72px cannot fit a single long word inside a phone's content width.
+   */
+  .sc-heading {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 36px;
+    line-height: 36px;
+    letter-spacing: 0.72px;
+  }
+  @media (min-width: 640px) {
+    .sc-heading {
+      font-size: 52px;
+      line-height: 52px;
+      letter-spacing: 1.04px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .sc-heading {
+      font-size: 72px;
+      line-height: 72px;
+      letter-spacing: 1.44px;
+    }
+  }
+
+  /* Card title: 32px on desktop, stepped down so it doesn't dominate on mobile. */
+  .sc-card-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    line-height: 28.8px;
+  }
+  @media (min-width: 1024px) {
+    .sc-card-title {
+      font-size: 32px;
+      line-height: 38.4px;
+    }
   }
 
   /* Inter Bold 12px + tracking — the design's label style (there is no mono). */
