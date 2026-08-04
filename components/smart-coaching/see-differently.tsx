@@ -34,13 +34,13 @@ export function SeeDifferently() {
 
         {/* Right: heading, lede, 5-card grid (2518:10433) */}
         <div className="flex w-full flex-1 flex-col justify-center">
-          <h2 className="pb-[21px] font-display text-[63.06px] uppercase leading-[63.06px] tracking-[1.26px] text-foreground">
+          <h2 className="pb-[21px] font-display text-[72px] uppercase leading-[72px] tracking-[1.44px] text-foreground">
             See the game
             <br />
             <span className="text-primary">Differently.</span>
           </h2>
 
-          <p className="max-w-[504.5px] text-[15.77px] leading-[25.23px] text-[rgba(229,226,225,0.8)]">
+          <p className="max-w-[504.5px] text-lg leading-[28px] text-[rgba(229,226,225,0.8)]">
             We don&apos;t just watch matches. We break every phase of play into actionable
             insights that help players improve faster and perform at a higher level.
           </p>
@@ -63,10 +63,10 @@ export function SeeDifferently() {
                     height={feature.icon.height}
                   />
                 </span>
-                <h3 className="pt-[7px] font-display text-[17.52px] leading-[24.53px] text-foreground">
+                <h3 className="pt-[7px] font-display text-[20px] leading-[28px] text-foreground">
                   {feature.title}
                 </h3>
-                <p className="text-[14.01px] leading-[22.77px] text-[rgba(229,226,225,0.6)]">
+                <p className="text-base leading-[24px] text-[rgba(229,226,225,0.6)]">
                   {feature.description}
                 </p>
               </article>

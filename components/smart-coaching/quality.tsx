@@ -16,11 +16,11 @@ export function Quality() {
         <div className="flex flex-col items-center">
           <SectionHeading
             align="center"
-            className="pb-[30px] text-[90.56px] leading-[90.56px] tracking-[1.81px]"
+            className="pb-[30px] text-[72px] leading-[72px] tracking-[1.44px]"
           >
             The <Accent>Quality</Accent> of our work
           </SectionHeading>
-          <p className="max-w-[900px] text-center text-[22.64px] leading-[36.79px] text-[rgba(229,226,225,0.8)]">
+          <p className="max-w-[900px] text-center text-lg leading-[28px] text-[rgba(229,226,225,0.8)]">
             We don&apos;t just watch games and give opinions. Every analysis we deliver is built
             using the same structured methodology trusted across professional football
             environments.
@@ -42,7 +42,7 @@ function AnalystWorkspace() {
     <div className="flex flex-col gap-[30px] rounded-[15px] border-[1.258px] border-border-subtle bg-surface p-[41.5px]">
       {/* Window chrome */}
       <div className="flex items-center justify-between border-b-[1.258px] border-border-subtle pb-[21.4px]">
-        <p className="text-[20.13px] font-bold leading-[30.19px] text-primary">
+        <p className="text-base font-bold leading-[24px] text-primary">
           ANALYST WORKSPACE v2.0
         </p>
         <div className="flex gap-[10px]">
@@ -55,7 +55,7 @@ function AnalystWorkspace() {
       <div className="flex flex-wrap items-start gap-[30px]">
         {/* Statistical breakdown (2518:10502) */}
         <div className="relative min-w-[280px] flex-1 rounded-md border border-border-subtle bg-[#1c1b1b] p-[26px]">
-          <p className="font-display text-[20.13px] leading-[23px] tracking-[1px] text-[rgba(229,226,225,0.6)]">
+          <p className="font-display text-base leading-[23px] tracking-[1px] text-[rgba(229,226,225,0.6)]">
             STATISTICAL BREAKDOWN
           </p>
           <div className="relative mt-9">
@@ -69,10 +69,10 @@ function AnalystWorkspace() {
               {statBreakdown.map((row) => (
                 <div key={row.label}>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm leading-[25.16px] text-[rgba(229,226,225,0.8)]">
+                    <span className="text-sm leading-[20px] text-[rgba(229,226,225,0.8)]">
                       {row.label}
                     </span>
-                    <span className="text-sm leading-[25.16px] text-primary">{row.value}</span>
+                    <span className="text-sm leading-[20px] text-primary">{row.value}</span>
                   </div>
                   <div className="h-3 rounded-[3px] bg-primary" style={{ width: row.barWidth }} />
                 </div>
@@ -88,7 +88,7 @@ function AnalystWorkspace() {
 
         {/* Performance radar (2518:10542) */}
         <div className="flex h-[232px] w-[192px] flex-col items-center justify-center rounded-[10px] border-[1.258px] border-border-subtle bg-[#1c1b1b] px-[21.4px] py-[34px]">
-          <p className="w-[138px] text-[20.13px] font-bold leading-[21px] text-[rgba(229,226,225,0.6)]">
+          <p className="w-[138px] text-base font-bold leading-[21px] text-[rgba(229,226,225,0.6)]">
             PERFORMANCE RADAR
           </p>
           <Image
@@ -113,10 +113,10 @@ function AnalystWorkspace() {
         <div className="absolute inset-0 bg-gradient-to-t from-[rgba(0,0,0,0.6)] to-[rgba(0,0,0,0)]" />
         <div className="absolute inset-x-5 bottom-[44px] flex items-end justify-between">
           <div className="flex flex-col gap-[5px]">
-            <p className="text-[12.58px] font-bold leading-[18.87px] text-primary">
+            <p className="text-[10px] font-bold leading-[16px] text-primary">
               TACTICAL ANNOTATION
             </p>
-            <p className="text-[15.09px] leading-[20.13px] text-white">
+            <p className="text-xs leading-[16px] text-white">
               Phase 3: Defensive Transition
             </p>
           </div>
@@ -132,10 +132,10 @@ function EliteAnalysis() {
   return (
     <div className="flex flex-col gap-[40.25px]">
       <div className="flex flex-col gap-[20.14px]">
-        <h3 className="font-display text-[40.25px] uppercase leading-[48.3px] text-foreground">
+        <h3 className="font-display text-[32px] uppercase leading-[38px] text-foreground">
           Built for elite analysis
         </h3>
-        <p className="text-[20.13px] leading-[32.7px] text-[rgba(229,226,225,0.8)]">
+        <p className="text-base leading-[24px] text-[rgba(229,226,225,0.8)]">
           Every report combines professional video review, performance metrics and tactical
           observations into one clear development plan.
         </p>
@@ -153,10 +153,10 @@ function EliteAnalysis() {
               className="shrink-0"
             />
             <div>
-              <p className="text-[20.13px] font-semibold leading-[30.19px] text-foreground">
+              <p className="text-base font-semibold leading-[24px] text-foreground">
                 {pillar.title}
               </p>
-              <p className="text-[17.61px] leading-[25.16px] text-[rgba(229,226,225,0.6)]">
+              <p className="text-sm leading-[20px] text-[rgba(229,226,225,0.6)]">
                 {pillar.description}
               </p>
             </div>
@@ -166,10 +166,10 @@ function EliteAnalysis() {
 
       {/* Trust callout (2518:10590) */}
       <div className="mt-[40.25px] flex flex-col gap-[10px] rounded-r-[10px] border-l-[5.031px] border-primary bg-[#2a2a2a] py-[30.19px] pl-[35.2px] pr-[30.19px]">
-        <p className="text-[20.13px] font-bold leading-[30.19px] text-primary">
+        <p className="text-base font-bold leading-[24px] text-primary">
           PROFESSIONAL STANDARD.
         </p>
-        <p className="text-[20.13px] italic leading-[30.19px] text-[rgba(229,226,225,0.9)]">
+        <p className="text-base italic leading-[24px] text-[rgba(229,226,225,0.9)]">
           &ldquo;Our reports follow the same structured analytical workflow used throughout elite
           football performance environments.&rdquo;
         </p>

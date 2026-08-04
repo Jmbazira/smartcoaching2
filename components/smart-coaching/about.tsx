@@ -14,11 +14,11 @@ export function About() {
         <header className="flex w-full flex-col items-center gap-[23.26px]">
           <SectionHeading
             align="center"
-            className="text-[73.46px] leading-[73.46px] tracking-[1.47px]"
+            className="text-[72px] leading-[72px] tracking-[1.44px]"
           >
             Who&apos;s <Accent>Behind It</Accent>
           </SectionHeading>
-          <p className="max-w-[663px] text-center text-[18.37px] leading-[29.38px] text-muted-foreground">
+          <p className="max-w-[663px] text-center text-lg leading-[28px] text-muted-foreground">
             Smart Coaching is led by UEFA-qualified coaches and performance analysts, alongside
             sports scientists and data specialists.
           </p>
@@ -54,21 +54,21 @@ export function About() {
                   />
                 </span>
                 <div className="flex flex-col gap-[8.16px]">
-                  <h3 className="text-[12.24px] font-bold leading-[12.24px] tracking-[0.61px] text-foreground">
+                  <h3 className="text-xs font-bold leading-[12px] tracking-[1.2px] text-foreground">
                     {item.title}
                   </h3>
-                  <p className="text-[16.32px] leading-[24.49px] text-muted-foreground">
+                  <p className="text-base leading-[24px] text-muted-foreground">
                     {item.description}
                   </p>
                 </div>
               </article>
             ))}
 
-            <div className="relative mt-[16.32px] overflow-hidden rounded-[16.32px] border-[1.02px] border-[rgba(229,226,225,0.05)] bg-[#1a1a1a] px-[33.67px] pb-[33.67px] pt-[32.65px]">
-              <h4 className="font-display text-[32.65px] uppercase leading-[39.18px] tracking-[0.82px] text-foreground">
+            <div className="relative mt-4 overflow-hidden rounded-[16.32px] border-[1.02px] border-[rgba(229,226,225,0.05)] bg-[#1a1a1a] px-[33.67px] pb-[33.67px] pt-[32.65px]">
+              <h4 className="font-display text-[32px] uppercase leading-[38px] tracking-[0.64px] text-foreground">
                 Professional Experience
               </h4>
-              <p className="mt-[16.32px] text-[16.32px] leading-[26.53px] text-muted-foreground">
+              <p className="mt-4 text-base leading-[28px] text-muted-foreground">
                 Our team combines coaching, performance analysis and sports science to deliver
                 structured player development built on proven methodologies.
               </p>

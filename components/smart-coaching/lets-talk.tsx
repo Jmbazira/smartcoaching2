@@ -33,7 +33,7 @@ export function LetsTalk() {
           {badge}
         </span>
 
-        <h2 className="mt-10 font-display text-[90px] uppercase leading-[90px] tracking-[1.8px] text-foreground">
+        <h2 className="mt-10 font-display text-[72px] uppercase leading-[72px] tracking-[1.44px] text-foreground">
           Let&apos;s <span className="text-primary">Talk</span>
         </h2>
 
