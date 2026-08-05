@@ -8,7 +8,7 @@ export function CoreServices() {
   return (
     <section
       id="services"
-      className="relative overflow-hidden border-t border-border bg-background py-24"
+      className="relative overflow-hidden border-t border-border bg-background py-14 sm:py-24"
     >
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-10" />
       {/* Ambient cream glow, top-left (2518:10280) */}

@@ -10,7 +10,7 @@ import { Accent, SectionHeading } from './section-heading'
  */
 export function CaseStudies() {
   return (
-    <section id="case-studies" className="relative overflow-hidden bg-background py-24">
+    <section id="case-studies" className="relative overflow-hidden bg-background py-14 sm:py-24">
       {/* Ambient radial glow (2518:10793) */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_45%_at_50%_50%,rgba(255,212,0,0.08)_0%,rgba(255,212,0,0)_60%)]" />
 

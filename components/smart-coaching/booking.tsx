@@ -19,6 +19,33 @@ const ENQUIRY_EMAIL = 'anthony@smart-coaching.co.uk'
 
 type Status = 'idle' | 'sending' | 'delivered' | 'mailto'
 
+/*
+ * On a phone the form is taller than the viewport, so a validation failure can
+ * leave the offending field off-screen with no indication of where the problem
+ * is. Scroll the first one into view and focus it.
+ *
+ * Errors are walked in DOM order rather than object order, so the user is taken
+ * to the topmost problem. Keys without an input of their own (consent, _form)
+ * fall through to their container.
+ */
+function focusFirstError(errors: Record<string, string>) {
+  const keys = Object.keys(errors)
+  if (!keys.length) return
+
+  const candidates = keys
+    .map((key) => document.getElementById(key) ?? document.getElementsByName(key)[0])
+    .filter((el): el is HTMLElement => Boolean(el))
+    // topmost on the page, not first in the errors object
+    .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
+
+  const target = candidates[0]
+  if (!target) return
+
+  target.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  // preventScroll so focus doesn't fight the smooth scroll we just started
+  target.focus({ preventScroll: true })
+}
+
 /* Figma: Book Your Analysis (2518:10958) */
 export function Booking({ privacyHref }: { privacyHref: string }) {
   const [enquirerType, setEnquirerType] = useState<EnquirerType | ''>('')
@@ -57,6 +84,7 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
     const local = validateEnquiry(payload)
     if (!local.ok) {
       setErrors(local.errors)
+      focusFirstError(local.errors)
       return
     }
 
@@ -96,7 +124,7 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
   }
 
   return (
-    <section id="book" className="relative overflow-hidden bg-background py-24">
+    <section id="book" className="relative overflow-hidden bg-background py-14 sm:py-24">
       {/* Ambient glow behind the form card (2518:11061) */}
       <div className="pointer-events-none absolute left-[29.44%] right-[8.06%] top-1/2 h-[800px] -translate-y-1/2 rounded-full bg-[rgba(255,212,0,0.05)] blur-[60px]" />
 
@@ -214,15 +242,15 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
               {/* Adult's own details — only when acting on a player's behalf */}
               {actingAdult && (
                 <div className="grid grid-cols-1 gap-6 border-t border-border pt-6 sm:grid-cols-2">
-                  <Field name="adultName" label="Your name" placeholder="SARAH DOE" error={errors.adultName} />
-                  <Field
+                  <Field autoComplete="name" name="adultName" label="Your name" placeholder="SARAH DOE" error={errors.adultName} />
+                  <Field autoComplete="email" inputMode="email"
                     name="adultEmail"
                     label="Your email"
                     type="email"
                     placeholder="YOU@EXAMPLE.COM"
                     error={errors.adultEmail}
                   />
-                  <Field
+                  <Field autoComplete="tel" inputMode="tel"
                     name="adultPhone"
                     label="Your phone number"
                     type="tel"
@@ -249,20 +277,20 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
                     Player details
                   </p>
                 )}
-                <Field name="firstName" label="First name" placeholder="JOHN" error={errors.firstName} />
-                <Field name="lastName" label="Last name" placeholder="DOE" error={errors.lastName} />
+                <Field autoComplete="given-name" name="firstName" label="First name" placeholder="JOHN" error={errors.firstName} />
+                <Field autoComplete="family-name" name="lastName" label="Last name" placeholder="DOE" error={errors.lastName} />
 
                 {/* Player's own contact details only when they're the enquirer */}
                 {!actingAdult && (
                   <>
-                    <Field
+                    <Field autoComplete="email" inputMode="email"
                       name="email"
                       label="Email address"
                       type="email"
                       placeholder="PLAYER@CLUB.COM"
                       error={errors.email}
                     />
-                    <Field
+                    <Field autoComplete="tel" inputMode="tel"
                       name="phone"
                       label="Phone number"
                       type="tel"
@@ -272,7 +300,7 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
                   </>
                 )}
 
-                <Field name="club" label="Current club" placeholder="E.G. ARSENAL ACADEMY" error={errors.club} />
+                <Field autoComplete="organization" name="club" label="Current club" placeholder="E.G. ARSENAL ACADEMY" error={errors.club} />
                 <SelectField
                   name="ageGroup"
                   label="Age group"
@@ -363,10 +391,10 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
   )
 }
 
-function FieldError({ message }: { message?: string }) {
+function FieldError({ message, id }: { message?: string; id?: string }) {
   if (!message) return null
   return (
-    <p role="alert" className="text-sm leading-5 text-[#ff8a8a]">
+    <p id={id} role="alert" className="text-sm leading-5 text-[#ff8a8a]">
       {message}
     </p>
   )
@@ -393,12 +421,18 @@ function Field({
   type = 'text',
   placeholder,
   error,
+  autoComplete,
+  inputMode,
 }: {
   name: string
   label: string
   type?: string
   placeholder: string
   error?: string
+  /* Lets the phone offer a saved value instead of retyping. */
+  autoComplete?: string
+  /* Picks the on-screen keyboard: email gets @, tel gets a keypad. */
+  inputMode?: 'text' | 'email' | 'tel' | 'numeric'
 }) {
   return (
     <div className="flex flex-col gap-2">
@@ -408,10 +442,13 @@ function Field({
         name={name}
         type={type}
         placeholder={placeholder}
+        autoComplete={autoComplete}
+        inputMode={inputMode}
         aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${name}-error` : undefined}
         className={cn(fieldClass, error && 'border-[#ff8a8a]')}
       />
-      <FieldError message={error} />
+      <FieldError message={error} id={`${name}-error`} />
     </div>
   )
 }

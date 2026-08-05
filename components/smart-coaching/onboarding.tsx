@@ -49,7 +49,7 @@ export function Onboarding() {
         </div>
       </header>
 
-      <div className="sc-container relative z-[1] flex min-h-svh flex-col items-center py-28 sm:py-24">
+      <div className="sc-container relative z-[1] flex min-h-svh flex-col items-center py-28 sm:py-14 sm:py-24">
         {step === 'region' ? (
           <div className="w-full">
             <div className="animate-fade-up mb-10 text-center">

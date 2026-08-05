@@ -11,7 +11,7 @@ import { qualityPillars, statBreakdown } from './data'
  */
 export function Quality() {
   return (
-    <section id="quality" className="bg-background py-24">
+    <section id="quality" className="bg-background py-14 sm:py-24">
       <div className="sc-container flex flex-col items-center gap-20">
         <div className="flex flex-col items-center">
           <SectionHeading

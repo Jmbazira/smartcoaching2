@@ -9,8 +9,8 @@ import { credentials } from './data'
  */
 export function About() {
   return (
-    <section id="about" className="flex justify-center bg-background py-24">
-      <div className="sc-container flex flex-col items-center gap-20 py-24">
+    <section id="about" className="flex justify-center bg-background py-14 sm:py-24">
+      <div className="sc-container flex flex-col items-center gap-20">
         <header className="flex w-full flex-col items-center gap-[23.26px]">
           <SectionHeading
             align="center"

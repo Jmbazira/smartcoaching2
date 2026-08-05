@@ -111,29 +111,19 @@
   }
 
   /*
-   * Section heading. One place to change the display scale, because a fixed
-   * 72px cannot fit a single long word inside a phone's content width.
+   * Section heading — one place to change the display scale.
+   *
+   * Fluid rather than stepped, so foldables and tablets get a proportionate
+   * size instead of snapping at a breakpoint. Bottoms out at 36px — the largest
+   * that fits the longest single word inside a 390px phone — and tops out at
+   * the 72px the approved design specifies, reached at about 1120px.
    */
   .sc-heading {
     font-family: var(--font-display);
     text-transform: uppercase;
-    font-size: 36px;
-    line-height: 36px;
-    letter-spacing: 0.72px;
-  }
-  @media (min-width: 640px) {
-    .sc-heading {
-      font-size: 52px;
-      line-height: 52px;
-      letter-spacing: 1.04px;
-    }
-  }
-  @media (min-width: 1024px) {
-    .sc-heading {
-      font-size: 72px;
-      line-height: 72px;
-      letter-spacing: 1.44px;
-    }
+    font-size: clamp(2.25rem, 5vw + 1rem, 4.5rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
   }
 
   /* Card title: 32px on desktop, stepped down so it doesn't dominate on mobile. */

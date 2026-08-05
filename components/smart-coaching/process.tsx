@@ -13,7 +13,7 @@ export function Process() {
   return (
     <section
       id="process"
-      className="relative border-t border-border-subtle bg-background py-24"
+      className="relative border-t border-border-subtle bg-background py-14 sm:py-24"
     >
       <div className="sc-container flex flex-col items-center gap-20">
         <SectionHeading align="center" className="max-w-[768px] text-accent tracking-[-3.6px]">
@@ -31,13 +31,17 @@ export function Process() {
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-stretch lg:justify-center">
             {processSteps.map((step) => (
               <div key={step.step} className="flex min-w-0 flex-1 flex-col items-center">
-                <div className="flex h-[72px] w-12 flex-col items-start pb-6">
+                <div className="hidden h-[72px] w-12 flex-col items-start pb-6 lg:flex">
                   <span className="flex size-12 items-center justify-center rounded-full border border-[#3a3939] bg-[#201f1f] text-center text-xs font-bold uppercase leading-3 tracking-[1.2px] text-accent">
                     {step.step}
                   </span>
                 </div>
 
-                <article className="flex h-full w-full flex-col gap-3 overflow-hidden rounded-xl border border-border bg-[#1c1b1b] p-5 lg:p-[25px]">
+                <article className="relative flex h-full w-full flex-col gap-3 overflow-hidden rounded-xl border border-border bg-[#1c1b1b] p-5 lg:p-[25px]">
+                  {/* Mobile counterpart to the badge above, attached to the card. */}
+                  <span className="absolute right-4 top-4 z-[1] text-xs font-bold uppercase leading-3 tracking-[1.2px] text-subtle lg:hidden">
+                    {step.step}
+                  </span>
                   <div className="relative h-32 w-full overflow-hidden rounded-lg border border-[#3a3939] bg-background">
                     <StepVisual visual={step.visual} />
                   </div>

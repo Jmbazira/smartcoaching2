@@ -49,6 +49,20 @@ export function Navbar() {
   const active = useActiveSection(navLinks.map((link) => link.target))
   const [menuOpen, setMenuOpen] = useState(false)
 
+  /*
+   * Lock the page behind the drawer. Without this the body scrolls under the
+   * open panel, which on a phone reads as the menu drifting off-screen.
+   * The previous overflow value is restored rather than assumed to be empty.
+   */
+  useEffect(() => {
+    if (!menuOpen) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [menuOpen])
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-[rgba(19,19,19,0.8)] backdrop-blur-[6px]">
       <div className="sc-container flex h-20 items-center justify-between gap-4">
@@ -186,7 +200,7 @@ export function Hero() {
             </Button>
           </div>
 
-          <div className="flex flex-col gap-4 pt-12">
+          <div className="hidden flex-col gap-4 pt-12 sm:flex">
             <p className="sc-eyebrow text-subtle">Trusted by Professional Players from</p>
             <div className="flex items-center gap-6 opacity-50 grayscale">
               {clubLogos.map((logo) => (

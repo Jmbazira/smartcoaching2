@@ -10,6 +10,7 @@ import { DevelopmentPath } from './development-path'
 import { Booking } from './booking'
 import { LetsTalk } from './lets-talk'
 import { Footer } from './footer'
+import { StickyCta } from './sticky-cta'
 
 /*
  * basePath is the current variant, e.g. "/uk/player". It is passed to anything
@@ -36,7 +37,11 @@ export function Landing({ basePath }: { basePath: string }) {
         <Booking privacyHref={privacyHref} />
         <LetsTalk />
       </main>
-      <Footer privacyHref={privacyHref} />
+      {/* Bottom padding clears the mobile sticky bar so the footer isn't hidden. */}
+      <div className="pb-24 lg:pb-0">
+        <Footer privacyHref={privacyHref} />
+      </div>
+      <StickyCta />
     </div>
   )
 }

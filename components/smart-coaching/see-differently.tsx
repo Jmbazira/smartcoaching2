@@ -14,7 +14,7 @@ export function SeeDifferently() {
   return (
     <section
       id="differently"
-      className="relative overflow-hidden bg-background py-24"
+      className="relative overflow-hidden bg-background py-14 sm:py-24"
     >
       {/* Ambient yellow glow behind the image column (2518:10481) */}
       <div className="pointer-events-none absolute left-[5.59%] right-[46.15%] top-1/2 h-[800px] -translate-y-1/2 rounded-full bg-[rgba(255,212,0,0.05)] blur-[60px]" />

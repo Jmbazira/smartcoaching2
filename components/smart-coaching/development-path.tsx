@@ -13,7 +13,7 @@ import { buttonVariants } from '@/components/ui/buttons'
  */
 export function DevelopmentPath() {
   return (
-    <section id="paths" className="relative overflow-hidden bg-background py-24">
+    <section id="paths" className="relative overflow-hidden bg-background py-14 sm:py-24">
       <div className="sc-container flex flex-col gap-12">
         <div className="flex flex-col gap-6">
           <p className="sc-eyebrow uppercase text-primary">How to work with us</p>
