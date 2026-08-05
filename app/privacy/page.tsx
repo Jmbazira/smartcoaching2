@@ -42,8 +42,8 @@ export default async function PrivacyPage({
        the in-page scroll behaviour. */
     <div className="animate-fade-in min-h-svh bg-background">
       <header className="border-b border-border">
-        <div className="sc-container flex h-20 items-center justify-between">
-          <Link href={backHref} aria-label="Smart Coaching — back to site" className="relative block h-[21.27px] w-[253.77px]">
+        <div className="sc-container flex h-20 items-center justify-between gap-4">
+          <Link href={backHref} aria-label="Smart Coaching — back to site" className="relative block h-[16px] w-[190px] shrink-0 sm:h-[21.27px] sm:w-[253.77px]">
             <Image
               src="/images/figma/logo-wordmark.svg"
               alt="Smart Coaching"
@@ -61,9 +61,9 @@ export default async function PrivacyPage({
         </div>
       </header>
 
-      <main className="sc-container py-24">
+      <main className="sc-container py-14 sm:py-24">
         <div className="max-w-[720px]">
-          <h1 className="font-display text-[72px] uppercase leading-[72px] tracking-[1.44px] text-foreground">
+          <h1 className="sc-heading text-foreground">
             Privacy <span className="text-primary">Policy</span>
           </h1>
           <p className="mt-4 text-xs font-bold uppercase leading-3 tracking-[1.2px] text-subtle">
@@ -178,7 +178,7 @@ export default async function PrivacyPage({
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-12">
-      <h2 className="font-display text-[32px] uppercase leading-[38.4px] text-foreground">
+      <h2 className="sc-card-title uppercase text-foreground">
         {title}
       </h2>
       <div className="mt-3 flex flex-col gap-4">{children}</div>
