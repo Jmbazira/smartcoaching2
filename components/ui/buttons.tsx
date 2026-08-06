@@ -6,7 +6,9 @@ import { cn } from '@/lib/utils'
  *
  * Sizes are measured off the approved design board:
  *   default — Inter Medium 24/32, 8px radius, ~62px tall (hero and card CTAs,
- *             plus the form submit via `block`)
+ *             plus the form submit via `block`). Steps down to 18/24 at ~48px
+ *             tall below sm — 62px is a heavy target on a phone and crowded the
+ *             hero.
  *   nav     — the same Inter Medium face, scaled down to ~48px tall so the CTA
  *             sits comfortably inside the 80px header rather than filling it
  *
@@ -23,7 +25,8 @@ const buttonVariants = cva(
           'border border-border-strong text-foreground hover:border-foreground/40 hover:bg-white/5',
       },
       size: {
-        default: 'rounded-lg px-8 py-4 text-2xl font-medium leading-8',
+        default:
+          'rounded-lg px-6 py-3 text-lg font-medium leading-6 sm:px-8 sm:py-4 sm:text-2xl sm:leading-8',
         nav: 'rounded-sm px-6 py-3 text-lg font-medium leading-6',
       },
       block: {

@@ -132,7 +132,7 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
         {/* Left column: copy & value prop (2518:10960) */}
         <div className="flex flex-col gap-8 lg:col-span-5 lg:pr-12 lg:pt-20">
           <div className="flex flex-col gap-[22.8px]">
-            <SectionHeading className="tracking-[-1.8px]">
+            <SectionHeading className="tracking-[-0.025em]">
               Ready to see your
               <br />
               <Accent>Game differently?</Accent>

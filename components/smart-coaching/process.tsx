@@ -16,7 +16,19 @@ export function Process() {
       className="relative border-t border-border-subtle bg-background py-14 sm:py-24"
     >
       <div className="sc-container flex flex-col items-center gap-20">
-        <SectionHeading align="center" className="max-w-[768px] text-accent tracking-[-3.6px]">
+        {/*
+          The design tightens this heading to -3.6px, which is -0.05em at its
+          72px desktop size. Applied as px it stayed -3.6px at the 36px mobile
+          size — -0.1em, twice the relative tightness — and the letters ran into
+          each other. Bebas Neue is already condensed, so on a phone the
+          negative tracking is dropped entirely in favour of the same spacing
+          every other heading uses; from lg up the design's value applies
+          unchanged.
+        */}
+        <SectionHeading
+          align="center"
+          className="max-w-[768px] text-accent lg:tracking-[-0.05em]"
+        >
           From match footage to
           <br />
           <Accent>Better performance.</Accent>
