@@ -10,15 +10,13 @@ export const metadata: Metadata = {
 }
 
 /*
- * This policy deliberately describes only what the site does TODAY. Online
- * enquiry delivery is not yet enabled — the form composes an email in the
- * visitor's own email client — so no processor holds enquiry data and there is
- * nothing to disclose about third-party storage.
- *
- * WHEN RESEND IS ENABLED, this page must be updated to name Resend as a
- * processor, state where it processes data, and give a retention period.
+ * Describes only what the site actually does. Online enquiry delivery is now
+ * live via Resend (eu-west-1, Ireland), so Resend is named as a processor and
+ * the transfer position is stated. Keep this page in step with any change to
+ * how enquiries are handled — it is a legal representation, and a policy that
+ * misdescribes the processing is worse than none.
  */
-const UPDATED = '29 July 2026'
+const UPDATED = '6 August 2026'
 const CONTACT = 'anthony@smart-coaching.co.uk'
 
 /*
@@ -85,11 +83,14 @@ export default async function PrivacyPage({
               the player — age group, position, current club and playing level.
             </P>
             <P>
-              Online submission is not yet enabled. When you complete the form, it opens a
-              pre-addressed message in your own email application for you to send. This means we do
-              not host, store or transmit the form&apos;s contents, and no third-party service
-              receives them. We only hold what arrives in our email inbox after you choose to send
-              it.
+              When you submit the form, the details are sent to us by email using{' '}
+              <A href="https://resend.com">Resend</A>, an email delivery service acting as our
+              processor. Resend transmits the message and does not retain the contents once
+              delivered. The enquiry then sits in our email inbox, which is hosted by Microsoft.
+            </P>
+            <P>
+              We do not store form submissions in any database, and no analytics or advertising
+              service receives them.
             </P>
             <P>
               <strong className="text-foreground">Website analytics.</strong> We use Vercel Web
@@ -135,7 +136,7 @@ export default async function PrivacyPage({
 
           <Section title="How long we keep it">
             <P>
-              Enquiries that do not lead to work are deleted within six months. Client records are
+              Enquiry emails that do not lead to work are deleted from our inbox within six months. Client records are
               kept for the duration of our engagement and then for six years, as required for tax
               purposes.
             </P>
@@ -143,9 +144,13 @@ export default async function PrivacyPage({
 
           <Section title="Where your data is held">
             <P>
-              This website is hosted by Vercel. Our email is hosted by Microsoft. Both may process
-              data outside the UK, protected by appropriate safeguards such as Standard Contractual
-              Clauses.
+              This website is hosted by Vercel. Enquiry emails are sent through Resend, configured
+              to process in <strong className="text-foreground">Ireland (eu-west-1)</strong>. Our
+              email inbox is hosted by Microsoft.
+            </P>
+            <P>
+              Vercel and Microsoft may process some data outside the UK, protected by appropriate
+              safeguards such as Standard Contractual Clauses.
             </P>
           </Section>
 
@@ -165,8 +170,7 @@ export default async function PrivacyPage({
 
           <Section title="Changes">
             <P>
-              We will update this page when our practices change and revise the date above. We
-              expect to update it when online enquiry submission is enabled.
+              We will update this page when our practices change and revise the date above.
             </P>
           </Section>
         </div>

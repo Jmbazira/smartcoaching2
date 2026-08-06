@@ -66,7 +66,12 @@ export async function POST(request: Request) {
   // Not configured yet — validated, but the client sends it via the user's own
   // email client instead. No data is stored or transmitted by us.
   if (!apiKey || !to || !from) {
-    return NextResponse.json({ ok: true, delivered: false, fallback: 'mailto' })
+    return NextResponse.json({
+      ok: true,
+      delivered: false,
+      fallback: 'mailto',
+      reason: 'not-configured',
+    })
   }
 
   const replyTo =
@@ -88,9 +93,21 @@ export async function POST(request: Request) {
   })
 
   if (!response.ok) {
-    // Don't lose the enquiry: let the client fall back to mailto.
-    console.error('Resend delivery failed', response.status, await response.text())
-    return NextResponse.json({ ok: true, delivered: false, fallback: 'mailto' })
+    /*
+     * Don't lose the enquiry — the client falls back to the visitor's own mail
+     * client either way. But report *why* separately from the unconfigured case:
+     * both used to return an identical body, which made a provider rejection
+     * indistinguishable from missing env vars without reading server logs.
+     */
+    const detail = await response.text()
+    console.error('Resend delivery failed', response.status, detail)
+    return NextResponse.json({
+      ok: true,
+      delivered: false,
+      fallback: 'mailto',
+      reason: 'provider-error',
+      status: response.status,
+    })
   }
 
   return NextResponse.json({ ok: true, delivered: true })
