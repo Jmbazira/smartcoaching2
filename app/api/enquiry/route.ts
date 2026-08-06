@@ -14,6 +14,12 @@ import { formatEnquiry, validateEnquiry, type EnquiryPayload } from '@/lib/enqui
  *   RESEND_API_KEY   — from resend.com
  *   ENQUIRY_TO       — e.g. anthony@smart-coaching.co.uk
  *   ENQUIRY_FROM     — e.g. enquiries@send.smart-coaching.co.uk (verified domain)
+ *
+ * Optional:
+ *   ENQUIRY_CC       — extra recipients, comma-separated. Kept separate from
+ *                      ENQUIRY_TO so the primary recipient is never disturbed
+ *                      when adding or removing someone; deleting this variable
+ *                      is enough to stop the copies.
  */
 
 /*
@@ -77,6 +83,16 @@ export async function POST(request: Request) {
   const replyTo =
     payload.enquirerType === 'player' ? payload.email : payload.adultEmail
 
+  /*
+   * Split on commas and drop blanks, so a trailing comma or a stray space in
+   * the dashboard can't produce an empty recipient that Resend rejects with a
+   * 422 — which would fail the whole send, not just the copy.
+   */
+  const cc = (process.env.ENQUIRY_CC ?? '')
+    .split(',')
+    .map((address) => address.trim())
+    .filter(Boolean)
+
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -86,6 +102,7 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       from,
       to: [to],
+      ...(cc.length > 0 && { cc }),
       reply_to: replyTo,
       subject: `Analysis enquiry — ${payload.firstName} ${payload.lastName} (${payload.ageGroup})`,
       text: formatEnquiry(payload),
