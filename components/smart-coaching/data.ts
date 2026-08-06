@@ -134,13 +134,6 @@ export const coreServices: CoreService[] = [
     description: "Every programme is built specifically around your analysis.",
     icon: { src: "/images/figma/icon-individual.svg", width: 18, height: 21 },
   },
-  {
-    title: "Mental & Health Screening",
-    description:
-      "Powered by Performance 360\nAssessing habits to drive peak performance on the pitch.",
-    icon: { src: "/images/figma/icon-mental.svg", width: 18, height: 18 },
-    wide: true,
-  },
 ]
 
 /*
