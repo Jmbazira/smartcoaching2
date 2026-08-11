@@ -2,9 +2,12 @@ import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import { coreServices } from './data'
 import { Accent, SectionHeading } from './section-heading'
+import type { VariantContent } from './content'
+
+type IntroContent = NonNullable<VariantContent['intro']>
 
 /* Figma: Core Services (2518:10278) */
-export function CoreServices() {
+export function CoreServices({ content }: { content?: IntroContent }) {
   return (
     <section
       id="services"
@@ -17,11 +20,30 @@ export function CoreServices() {
       <div className="sc-container relative grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="col-span-12 flex flex-col gap-8 self-center lg:col-span-6">
           <SectionHeading>
-            We don&apos;t just coach.
-            <br />
-            <Accent>We analyse.</Accent>
+            {content?.heading ? (
+              <>
+                {content.heading.lead}
+                <br />
+                <Accent>{content.heading.accent}</Accent>
+              </>
+            ) : (
+              <>
+                We don&apos;t just coach.
+                <br />
+                <Accent>We analyse.</Accent>
+              </>
+            )}
           </SectionHeading>
 
+          {/* Introduction paragraphs — the slot a lede previously occupied. */}
+          {content?.paragraphs?.map((paragraph) => (
+            <p
+              key={paragraph.slice(0, 40)}
+              className="max-w-[560px] text-lg leading-[28px] text-muted-foreground"
+            >
+              {paragraph}
+            </p>
+          ))}
 
           <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
             {coreServices.map((service) => (

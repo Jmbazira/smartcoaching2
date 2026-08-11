@@ -1,6 +1,9 @@
 import Image from 'next/image'
 import { Accent, SectionHeading } from './section-heading'
 import { qualityPillars, statBreakdown } from './data'
+import type { VariantContent } from './content'
+
+type AddOnContent = NonNullable<VariantContent['addOn']>
 
 /*
  * Figma: The Quality of Our Work (2518:10482).
@@ -9,7 +12,7 @@ import { qualityPillars, statBreakdown } from './data'
  * The left column is a faux analyst dashboard built from primitives; the radar
  * is the same exported chart used in the Process section, scaled up.
  */
-export function Quality() {
+export function Quality({ content }: { content?: AddOnContent }) {
   return (
     <section id="quality" className="bg-background py-14 sm:py-24">
       <div className="sc-container flex flex-col items-center gap-20">
@@ -18,18 +21,25 @@ export function Quality() {
             align="center"
             className="pb-[30px] sc-heading"
           >
-            The <Accent>Quality</Accent> of our work
+            {content?.heading ? (
+              <>
+                {content.heading.lead} <Accent>{content.heading.accent}</Accent>
+              </>
+            ) : (
+              <>
+                The <Accent>Quality</Accent> of our work
+              </>
+            )}
           </SectionHeading>
           <p className="max-w-[900px] text-center text-lg leading-[28px] text-[rgba(229,226,225,0.8)]">
-            We don&apos;t just watch games and give opinions. Every analysis we deliver is built
-            using the same structured methodology trusted across professional football
-            environments.
+            {content?.lede ??
+              "We don't just watch games and give opinions. Every analysis we deliver is built using the same structured methodology trusted across professional football environments."}
           </p>
         </div>
 
         <div className="grid w-full grid-cols-1 gap-[89px] lg:grid-cols-2">
           <AnalystWorkspace />
-          <EliteAnalysis />
+          <EliteAnalysis content={content} />
         </div>
       </div>
     </section>
@@ -128,21 +138,25 @@ function AnalystWorkspace() {
 }
 
 /* Right column: Elite Content (2518:10558) */
-function EliteAnalysis() {
+function EliteAnalysis({ content }: { content?: AddOnContent }) {
+  const pillars = content?.items ?? qualityPillars
+
   return (
     <div className="flex flex-col gap-[40.25px]">
       <div className="flex flex-col gap-[20.14px]">
         <h3 className="font-display text-[32px] uppercase leading-[38px] text-foreground">
-          Built for elite analysis
+          {content?.listHeading ?? 'Built for elite analysis'}
         </h3>
-        <p className="text-base leading-[24px] text-[rgba(229,226,225,0.8)]">
-          Every report combines professional video review, performance metrics and tactical
-          observations into one clear development plan.
-        </p>
+        {!content && (
+          <p className="text-base leading-[24px] text-[rgba(229,226,225,0.8)]">
+            Every report combines professional video review, performance metrics and tactical
+            observations into one clear development plan.
+          </p>
+        )}
       </div>
 
       <div className="flex flex-col gap-[30.19px]">
-        {qualityPillars.map((pillar) => (
+        {pillars.map((pillar) => (
           <div key={pillar.title} className="flex items-start gap-[20.13px]">
             <Image
               src="/images/figma/icon-check.svg"

@@ -1,6 +1,9 @@
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import { seeDifferentlyFeatures } from './data'
+import type { VariantContent } from './content'
+
+type BenefitsContent = NonNullable<VariantContent['benefits']>
 
 /*
  * Figma: See The Game Differently (2518:10427).
@@ -10,7 +13,9 @@ import { seeDifferentlyFeatures } from './data'
  * section matches the design; the card treatment is genuinely different from
  * Core Services (#1a1a1a with a circular icon chip, not #1c1b1b).
  */
-export function SeeDifferently() {
+export function SeeDifferently({ content }: { content?: BenefitsContent }) {
+  const features = content?.items ?? seeDifferentlyFeatures
+
   return (
     <section
       id="differently"
@@ -35,18 +40,40 @@ export function SeeDifferently() {
         {/* Right: heading, lede, 5-card grid (2518:10433) */}
         <div className="flex w-full flex-1 flex-col justify-center">
           <h2 className="pb-[21px] sc-heading text-foreground">
-            See the game
-            <br />
-            <span className="text-primary">Differently.</span>
+            {content?.heading ? (
+              <>
+                {content.heading.lead}
+                <br />
+                <span className="text-primary">{content.heading.accent}</span>
+              </>
+            ) : (
+              <>
+                See the game
+                <br />
+                <span className="text-primary">Differently.</span>
+              </>
+            )}
           </h2>
 
-          <p className="max-w-[504.5px] text-lg leading-[28px] text-[rgba(229,226,225,0.8)]">
-            We don&apos;t just watch matches. We break every phase of play into actionable
-            insights that help players improve faster and perform at a higher level.
-          </p>
+          {/*
+            The client's copy for this section is a bullet list with no
+            introductory line, so the lede is only rendered when there is one.
+          */}
+          {content ? (
+            content.lede && (
+              <p className="max-w-[504.5px] text-lg leading-[28px] text-[rgba(229,226,225,0.8)]">
+                {content.lede}
+              </p>
+            )
+          ) : (
+            <p className="max-w-[504.5px] text-lg leading-[28px] text-[rgba(229,226,225,0.8)]">
+              We don&apos;t just watch matches. We break every phase of play into actionable
+              insights that help players improve faster and perform at a higher level.
+            </p>
+          )}
 
           <div className="mt-[21px] grid grid-cols-1 gap-[21px] sm:grid-cols-2">
-            {seeDifferentlyFeatures.map((feature) => (
+            {features.map((feature) => (
               <article
                 key={feature.title}
                 className={cn(

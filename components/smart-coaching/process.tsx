@@ -1,6 +1,9 @@
 import Image from 'next/image'
 import { Accent, SectionHeading } from './section-heading'
 import { processSteps, type ProcessVisual } from './data'
+import type { VariantContent } from './content'
+
+type StepsContent = NonNullable<VariantContent['steps']>
 
 /*
  * Figma: Our Analysis Process (2518:10327).
@@ -9,7 +12,9 @@ import { processSteps, type ProcessVisual } from './data'
  * rules) rather than flattened to images, except the radar chart which is an
  * exported SVG.
  */
-export function Process() {
+export function Process({ content }: { content?: StepsContent }) {
+  const steps = content?.items ?? processSteps
+
   return (
     <section
       id="process"
@@ -29,9 +34,19 @@ export function Process() {
           align="center"
           className="max-w-[768px] text-accent lg:tracking-[-0.05em]"
         >
-          From match footage to
-          <br />
-          <Accent>Better performance.</Accent>
+          {content?.heading ? (
+            <>
+              {content.heading.lead}
+              <br />
+              <Accent>{content.heading.accent}</Accent>
+            </>
+          ) : (
+            <>
+              From match footage to
+              <br />
+              <Accent>Better performance.</Accent>
+            </>
+          )}
         </SectionHeading>
 
         <div className="relative w-full">
@@ -41,7 +56,7 @@ export function Process() {
           </div>
 
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-stretch lg:justify-center">
-            {processSteps.map((step) => (
+            {steps.map((step) => (
               <div key={step.step} className="flex min-w-0 flex-1 flex-col items-center">
                 <div className="hidden h-[72px] w-12 flex-col items-start pb-6 lg:flex">
                   <span className="flex size-12 items-center justify-center rounded-full border border-[#3a3939] bg-[#201f1f] text-center text-xs font-bold uppercase leading-3 tracking-[1.2px] text-accent">

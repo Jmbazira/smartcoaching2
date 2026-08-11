@@ -280,6 +280,91 @@ export const elitePlayers: ElitePlayer[] = [
   },
 ]
 
+/*
+ * "Individual 1-to-1 Performance Training" — UK pages only, all three roles.
+ * Two delivery modules alongside the EBT Triangle.
+ */
+export const trainingModules = [
+  {
+    number: "01",
+    title: "On-Pitch Coaching",
+    description:
+      "Technical and tactical development through structured on-pitch sessions. Ball mastery, positional awareness, decision-making under pressure, and game-scenario drills — all designed from your analysis.",
+    icon: "pitch" as const,
+  },
+  {
+    number: "02",
+    title: "In-Gym Conditioning",
+    description:
+      "Strength, speed, agility, and injury prevention programmes tailored to football demands. Built around your physical profile and matched to the physical benchmarks identified in your performance data.",
+    icon: "gym" as const,
+  },
+]
+
+/*
+ * EBT Triangle tiers, bottom band first. `side` is the outcome label that sits
+ * to the right of each band in the design.
+ */
+export const ebtTiers = [
+  { tier: "Execution", side: "Build the action" },
+  { tier: "Time", side: "Add pressure" },
+  { tier: "Fatigue", side: "Maintain quality" },
+]
+
+/*
+ * "Data Evaluation" — UK agency page only. Each card carries a different proof
+ * device below its copy: plain metrics, labelled bars, or a trajectory line.
+ */
+export type AgencyEvalCard = {
+  number: string
+  title: string
+  description: string
+  icon: "chart" | "profile" | "database"
+  metrics?: { label: string; value: string }[]
+  bars?: { label: string; value: string; pct: number }[]
+  trajectory?: { label: string; points: string }
+}
+
+export const agencyEvalCards: AgencyEvalCard[] = [
+  {
+    number: "01",
+    title: "Objective Negotiation Data",
+    description:
+      "Arm yourself with concrete performance metrics, statistical benchmarks, and trend data that strengthen your position at the negotiation table. No opinions — just evidence.",
+    icon: "chart",
+    metrics: [
+      { label: "Pass Accuracy", value: "87%" },
+      { label: "Progressive Carries", value: "+12%" },
+      { label: "Defensive Actions", value: "Top 15%" },
+    ],
+  },
+  {
+    number: "02",
+    title: "Comprehensive Player Profiling",
+    description:
+      "Full technical, tactical, physical, and mental breakdowns for each player. A complete dossier that goes beyond surface-level stats to reveal the full picture of a player's capabilities.",
+    icon: "profile",
+    bars: [
+      { label: "Technical", value: "85%", pct: 85 },
+      { label: "Tactical", value: "78%", pct: 78 },
+      { label: "Physical", value: "91%", pct: 91 },
+      { label: "Mental", value: "74%", pct: 74 },
+    ],
+  },
+  {
+    number: "03",
+    title: "Performance & Data Evaluation",
+    description:
+      "Detailed match-by-match and season-long evaluations. We track progression, identify strengths and development areas, and benchmark against league and positional averages.",
+    icon: "database",
+    trajectory: {
+      label: "Performance Trajectory (YTD)",
+      // Gently rising line, matching the shape drawn in the design.
+      points: "0,58 42,54 84,55 126,40 168,30 210,22 252,16",
+    },
+  },
+]
+
 /* Figma: Who's Behind It — credential cards (2518:10739) */
 export const credentials = [
   {

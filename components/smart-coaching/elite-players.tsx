@@ -3,6 +3,9 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { elitePlayers, type ElitePlayer } from './data'
+import type { VariantContent } from './content'
+
+type SocialProofContent = NonNullable<VariantContent['socialProof']>
 
 /*
  * "Trusted by Elite Players".
@@ -22,7 +25,7 @@ import { elitePlayers, type ElitePlayer } from './data'
  */
 const MOBILE_PREVIEW_COUNT = 4
 
-export function ElitePlayers() {
+export function ElitePlayers({ content }: { content?: SocialProofContent }) {
   const [expanded, setExpanded] = useState(false)
   const hiddenCount = elitePlayers.length - MOBILE_PREVIEW_COUNT
 
@@ -37,7 +40,16 @@ export function ElitePlayers() {
         <header className="flex flex-col items-start gap-4 sm:gap-6">
           <div className="max-w-[672px]">
             <h2 className="sc-heading text-white">
-              Trusted by <span className="text-primary">Elite Players</span>
+              {content?.heading ? (
+                <>
+                  {content.heading.lead}{' '}
+                  <span className="text-primary">{content.heading.accent}</span>
+                </>
+              ) : (
+                <>
+                  Trusted by <span className="text-primary">Elite Players</span>
+                </>
+              )}
             </h2>
             <p className="mt-3 text-base leading-6 text-muted-foreground sm:mt-4 sm:text-lg sm:leading-[28.8px]">
               Top-tier athletes rely on our analytics to refine their performance and gain a

@@ -42,5 +42,5 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   // Anything outside the known combinations is a 404 rather than a blank page.
   if (!isRegionSlug(region) || !isRoleSlug(role)) notFound()
 
-  return <Landing basePath={`/${region}/${role}`} />
+  return <Landing basePath={`/${region}/${role}`} region={region} role={role} />
 }

@@ -2,10 +2,14 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/buttons'
 import { cn } from '@/lib/utils'
 import { clubLogos, navLinks } from './data'
+import type { VariantContent } from './content'
+
+type HeroContent = NonNullable<VariantContent['hero']>
 
 function scrollToId(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -44,8 +48,62 @@ function useActiveSection(ids: string[]) {
   return active
 }
 
+/*
+ * Persona switcher. Links stay inside the current region, so switching role
+ * from a Global page keeps you Global rather than dropping you back to the gate.
+ *
+ * Styled with the same eyebrow token as the nav links and the same accent for
+ * the current item, so it introduces no new visual language.
+ *
+ * Only shown from xl up on desktop. At the lg breakpoint the header has roughly
+ * 48px of slack (896px container, less a 254px logo, ~424px of nav links, a
+ * 138px button and 32px of gaps) and this control needs far more, so forcing it
+ * in at lg would push the button off the edge. Below lg it lives in the drawer.
+ */
+const PERSONAS = [
+  { role: 'player', label: 'Player' },
+  { role: 'pro', label: 'Pro Player' },
+  { role: 'agency', label: 'Agency' },
+]
+
+function PersonaSwitcher({
+  region,
+  role,
+  className,
+  onNavigate,
+}: {
+  region: string
+  role: string
+  className?: string
+  onNavigate?: () => void
+}) {
+  return (
+    <div className={cn('flex items-center gap-3', className)}>
+      <span className="sc-eyebrow whitespace-nowrap text-subtle">I am a:</span>
+      {PERSONAS.map((persona, i) => (
+        <span key={persona.role} className="flex items-center gap-3">
+          {i > 0 && <span aria-hidden className="text-subtle">|</span>}
+          <Link
+            href={`/${region}/${persona.role}`}
+            onClick={onNavigate}
+            aria-current={persona.role === role ? 'page' : undefined}
+            className={cn(
+              'sc-eyebrow whitespace-nowrap transition-colors',
+              persona.role === role
+                ? 'text-accent'
+                : 'text-muted-foreground hover:text-accent',
+            )}
+          >
+            {persona.label}
+          </Link>
+        </span>
+      ))}
+    </div>
+  )
+}
+
 /* Figma: Header - TopNavBar (2518:10250) — 80px tall, blurred 80% background. */
-export function Navbar() {
+export function Navbar({ region, role }: { region: string; role: string }) {
   const active = useActiveSection(navLinks.map((link) => link.target))
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -99,7 +157,9 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-4">
+          <PersonaSwitcher region={region} role={role} className="hidden xl:flex" />
+
           <Button size="nav" className="hidden sm:inline-flex" onClick={() => scrollToId('book')}>
             Contact us
           </Button>
@@ -124,6 +184,12 @@ export function Navbar() {
           className="border-t border-border bg-[rgba(19,19,19,0.98)] backdrop-blur-[6px] lg:hidden"
         >
           <div className="sc-container flex flex-col py-2">
+            <PersonaSwitcher
+              region={region}
+              role={role}
+              className="border-b border-border-subtle py-4"
+              onNavigate={() => setMenuOpen(false)}
+            />
             {navLinks.map((link) => (
               <button
                 key={link.label}
@@ -158,7 +224,7 @@ export function Navbar() {
 }
 
 /* Figma: Hero - Analyse. Build. Perform. (2518:10215) */
-export function Hero() {
+export function Hero({ content }: { content?: HeroContent }) {
   return (
     <section className="relative flex min-h-[560px] items-center overflow-hidden pb-20 pt-32 sm:min-h-[720px] lg:min-h-[1015px] lg:pb-[140px] lg:pt-[220px]">
       {/* Background image & overlays (2518:10217) */}
@@ -188,15 +254,36 @@ export function Hero() {
         <div className="col-span-12 flex flex-col gap-8 py-12 lg:col-span-6">
           <div className="flex flex-col gap-4">
             <h1 className="sc-heading text-foreground">
-              Analyse. <span className="text-primary">Build.</span>
-              <br />
-              Perform.
+              {content?.heading ? (
+                <>
+                  {content.heading.lead}
+                  <br />
+                  <span className="text-primary">{content.heading.accent}</span>
+                </>
+              ) : (
+                <>
+                  Analyse. <span className="text-primary">Build.</span>
+                  <br />
+                  Perform.
+                </>
+              )}
             </h1>
+
+            {/*
+              New slot — the hero carried no subheadline before. It uses the same
+              lede type as the other sections rather than a new style, and is
+              only rendered where a variant supplies one.
+            */}
+            {content?.subheadline && (
+              <p className="max-w-[560px] text-lg leading-[28px] text-muted-foreground">
+                {content.subheadline}
+              </p>
+            )}
           </div>
 
           <div className="flex flex-wrap gap-4 pt-4">
             <Button onClick={() => scrollToId('book')}>
-              Start your Journey Now
+              {content?.cta ?? 'Start your Journey Now'}
             </Button>
           </div>
 
