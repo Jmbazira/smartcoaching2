@@ -31,10 +31,8 @@ function PitchIcon({ className }: { className?: string }) {
 /*
  * "Individual 1-to-1 Performance Training" — UK pages only, all three roles.
  *
- * Two delivery modules on the left, the EBT Triangle on the right, and a
- * closing note tying the two together. Styled with the established tokens:
- * the card treatment matches Core Services and the heading uses the shared
- * sc-heading scale, with the accent falling mid-heading on "1-to-1".
+ * Two delivery modules on the left; the EBT Triangle and its closing note on
+ * the right. Card treatment and type come from the established tokens.
  */
 export function IndividualTraining() {
   return (
@@ -51,9 +49,15 @@ export function IndividualTraining() {
             Smart Coaching / Individual Module
           </span>
 
-          {/* Wide enough to keep the headline on one line at desktop, as designed. */}
-          <SectionHeading className="max-w-[1120px]">
-            Individual <Accent>1-to-1</Accent> Performance Training
+          {/*
+            The design breaks the headline after "1-to-1", so the break is
+            explicit rather than left to the container width — otherwise it
+            moves as the viewport changes.
+          */}
+          <SectionHeading className="max-w-[820px]">
+            Individual <Accent>1-to-1</Accent>
+            <br />
+            Performance Training
           </SectionHeading>
 
           <p className="max-w-[660px] text-lg leading-[28px] text-muted-foreground">
@@ -62,13 +66,15 @@ export function IndividualTraining() {
           </p>
         </header>
 
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Left: the two delivery modules, plus the closing note. */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+          {/* Left: the two delivery modules. */}
           <div className="flex flex-col gap-6">
             {trainingModules.map((module) => (
               <article
                 key={module.number}
-                className="flex flex-col gap-3 rounded-xl border border-border bg-[#1c1b1b] p-5 lg:p-[25px]"
+                /* lg:flex-1 lets the pair share the column height, which is what
+                   gives the cards their tall proportions in the design. */
+                className="flex flex-col gap-3 rounded-xl border border-border bg-[#1c1b1b] p-5 lg:flex-1 lg:p-[25px]"
               >
                 <div className="flex items-start justify-between gap-4">
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface text-xs font-bold leading-3 tracking-[1.2px] text-accent">
@@ -85,18 +91,20 @@ export function IndividualTraining() {
                 <p className="text-base leading-6 text-muted-foreground">{module.description}</p>
               </article>
             ))}
+          </div>
 
-            <div className="mt-2 flex flex-col gap-4">
-              <span aria-hidden className="h-px w-28 bg-border-strong" />
-              <p className="max-w-[560px] text-base leading-6 text-muted-foreground">
+          {/* Right: the EBT Triangle, then the closing note beneath it. */}
+          <div className="flex flex-col items-center gap-8">
+            <EbtTriangle />
+
+            <div className="flex flex-col items-center gap-4">
+              <span aria-hidden className="h-px w-36 bg-border-strong" />
+              <p className="max-w-[560px] text-center text-base leading-6 text-muted-foreground">
                 Every session targets at least two pillars of the EBT Triangle — ensuring balanced,
                 measurable development across all areas of your game.
               </p>
             </div>
           </div>
-
-          {/* Right: the EBT Triangle. */}
-          <EbtTriangle />
         </div>
       </div>
     </section>
@@ -104,78 +112,94 @@ export function IndividualTraining() {
 }
 
 /*
- * Drawn as one SVG rather than a div stack so the band dividers land exactly on
- * the triangle's edges and the outcome labels stay aligned to their band at
- * every width — the widths are computed from the triangle's own geometry:
- * half-width at any y is (y - apexY) / height * baseHalfWidth.
+ * The EBT Triangle: one pyramid sliced into three separated bands.
+ *
+ * Every edge is derived from the pyramid's own geometry — half-width at any y
+ * is (y - APEX_Y) / HEIGHT * BASE_HALF — so the bands stay on the same implied
+ * silhouette and the gaps read as cuts through a single shape rather than three
+ * unrelated blocks.
+ *
+ * Bands run top-down here, so ebtTiers (stored bottom-up) is reversed.
  */
+const APEX_Y = 10
+const BASE_Y = 530
+const CENTRE_X = 330
+const BASE_HALF = 325
+
+const halfAt = (y: number) => ((y - APEX_Y) / (BASE_Y - APEX_Y)) * BASE_HALF
+
+/* topY / bottomY per band, with a 25-unit gap between each. */
+const BANDS = [
+  { topY: APEX_Y, bottomY: 181, tierY: 127, sideY: 155 },
+  { topY: 206, bottomY: 340, tierY: 286, sideY: 316 },
+  { topY: 365, bottomY: BASE_Y, tierY: 463, sideY: 495 },
+]
+
+function bandPath(topY: number, bottomY: number) {
+  const bottomHalf = halfAt(bottomY)
+
+  /* The top band is a triangle — its top edge has zero width. */
+  if (topY === APEX_Y) {
+    return `M ${CENTRE_X} ${APEX_Y} L ${CENTRE_X + bottomHalf} ${bottomY} L ${CENTRE_X - bottomHalf} ${bottomY} Z`
+  }
+
+  const topHalf = halfAt(topY)
+  return `M ${CENTRE_X - topHalf} ${topY} L ${CENTRE_X + topHalf} ${topY} L ${CENTRE_X + bottomHalf} ${bottomY} L ${CENTRE_X - bottomHalf} ${bottomY} Z`
+}
+
 function EbtTriangle() {
-  const APEX_Y = 20
-  const BASE_Y = 480
-  const CENTRE_X = 240
-  const BASE_HALF = 220
-
-  const halfAt = (y: number) => ((y - APEX_Y) / (BASE_Y - APEX_Y)) * BASE_HALF
-
-  /* Two dividers split the triangle into three roughly equal bands. */
-  const dividers = [173, 327]
-
-  /* Band centres, bottom-up, to match ebtTiers order. */
-  const bandLabelY = [455, 300, 140]
-  const sideLabelY = [415, 262, 118]
+  /* Stored bottom-up; drawn top-down. */
+  const tiers = [...ebtTiers].reverse()
 
   return (
-    <div className="w-full">
-      <svg
-        viewBox="0 0 660 520"
-        className="h-auto w-full"
-        role="img"
-        aria-label="The EBT Triangle: Execution builds the action, Time adds pressure, Fatigue maintains quality."
-      >
-        <path
-          d={`M ${CENTRE_X} ${APEX_Y} L ${CENTRE_X + BASE_HALF} ${BASE_Y} L ${CENTRE_X - BASE_HALF} ${BASE_Y} Z`}
-          fill="none"
-          stroke="var(--color-primary)"
-          strokeWidth={3}
-        />
+    <svg
+      viewBox="0 0 660 545"
+      className="h-auto w-full max-w-[560px]"
+      role="img"
+      aria-label="The EBT Triangle: Execution builds the action, Time adds pressure, Fatigue maintains quality."
+    >
+      {BANDS.map((band, i) => {
+        const isBase = i === BANDS.length - 1
+        /* Intensity builds toward Execution: the base band is solid brand
+           yellow with dark type, as designed. */
+        const fill = isBase ? 'var(--color-primary)' : i === 1 ? '#2b2b2b' : '#1f1f1f'
+        const tierFill = isBase ? 'var(--color-primary-foreground)' : '#ffffff'
+        const sideFill = isBase
+          ? 'var(--color-primary-foreground)'
+          : 'var(--color-muted-foreground)'
 
-        {dividers.map((y) => (
-          <line
-            key={y}
-            x1={CENTRE_X - halfAt(y)}
-            y1={y}
-            x2={CENTRE_X + halfAt(y)}
-            y2={y}
-            stroke="var(--color-primary)"
-            strokeWidth={2}
-          />
-        ))}
-
-        {ebtTiers.map((tier, i) => (
-          <g key={tier.tier}>
+        return (
+          <g key={tiers[i].tier}>
+            <path
+              d={bandPath(band.topY, band.bottomY)}
+              fill={fill}
+              stroke="var(--color-primary)"
+              strokeWidth={2}
+            />
             <text
               x={CENTRE_X}
-              y={bandLabelY[i]}
+              y={band.tierY}
               textAnchor="middle"
               className="font-display uppercase"
-              fontSize={28}
-              fill="#ffffff"
+              fontSize={30}
+              fill={tierFill}
             >
-              {tier.tier}
+              {tiers[i].tier}
             </text>
             <text
-              x={BASE_HALF + CENTRE_X + 30}
-              y={sideLabelY[i]}
+              x={CENTRE_X}
+              y={band.sideY}
+              textAnchor="middle"
               className="font-sans font-bold uppercase"
-              fontSize={15}
+              fontSize={14}
               letterSpacing="1"
-              fill="var(--color-muted-foreground)"
+              fill={sideFill}
             >
-              {tier.side}
+              {tiers[i].side}
             </text>
           </g>
-        ))}
-      </svg>
-    </div>
+        )
+      })}
+    </svg>
   )
 }
