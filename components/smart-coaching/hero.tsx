@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/buttons'
 import { cn } from '@/lib/utils'
-import { clubLogos, navLinks } from './data'
+import { leagueLogos, navLinks } from './data'
 import type { VariantContent } from './content'
 
 type HeroContent = NonNullable<VariantContent['hero']>
@@ -289,18 +289,34 @@ export function Hero({ content }: { content?: HeroContent }) {
 
           <div className="hidden flex-col gap-4 pt-12 sm:flex">
             <p className="sc-eyebrow text-subtle">Trusted by Professional Players from</p>
-            <div className="flex items-center gap-6 opacity-50 grayscale">
-              {clubLogos.map((logo) => (
-                <Image
-                  key={logo.src}
-                  src={logo.src}
-                  alt=""
-                  aria-hidden
-                  width={logo.width}
-                  height={logo.height}
-                />
+            {/*
+              Real league marks are named in alt text rather than aria-hidden —
+              unlike the generic placeholder crests they replace, the logo is
+              the information here, so it has to reach a screen reader.
+            */}
+            <ul className="flex flex-wrap items-center gap-6">
+              {leagueLogos.map((league) => (
+                <li key={league.name} className="flex items-center">
+                  {league.src ? (
+                    <Image
+                      src={league.src}
+                      alt={league.name}
+                      width={league.width}
+                      height={league.height}
+                      className="opacity-50 grayscale"
+                    />
+                  ) : (
+                    /* Provisional until the licensed artwork is supplied. */
+                    <span
+                      className="rounded-sm border border-dashed border-border-strong px-2.5 py-1.5 text-[10px] font-bold uppercase leading-3 tracking-[1.2px] text-subtle"
+                      title="Awaiting supplied logo artwork"
+                    >
+                      {league.name}
+                    </span>
+                  )}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </div>

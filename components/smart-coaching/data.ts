@@ -92,12 +92,31 @@ export const navLinks = [
   { label: "Work With Us", target: "paths" },
 ]
 
-/* Hero trust row (2518:10241) — sizes are the designed leaf dimensions. */
-export const clubLogos = [
-  { src: "/images/figma/club-1.svg", width: 30, height: 30 },
-  { src: "/images/figma/club-2.svg", width: 24, height: 30 },
-  { src: "/images/figma/club-3.svg", width: 24, height: 31.5 },
-  { src: "/images/figma/club-4.svg", width: 30, height: 28.5 },
+/*
+ * Hero trust row (2518:10241) — the five major European leagues, in the order
+ * the design lays them out (which is not the order the files arrived in).
+ *
+ * Dimensions are each file's native pixel size, scaled to a common 30px height
+ * so the marks sit on one optical baseline despite differing aspect ratios;
+ * the supplied artwork is 31-32px tall, so this is a slight down-scale rather
+ * than an upscale.
+ *
+ * `src` stays optional: a badge without one renders as a provisional chip
+ * rather than a broken image.
+ */
+export type LeagueBadge = {
+  name: string
+  src?: string
+  width: number
+  height: number
+}
+
+export const leagueLogos: LeagueBadge[] = [
+  { name: "Premier League", src: "/images/leagues/premier-league.png", width: 23, height: 30 },
+  { name: "LaLiga", src: "/images/leagues/laliga.png", width: 22, height: 30 },
+  { name: "Serie A", src: "/images/leagues/serie-a.png", width: 26, height: 30 },
+  { name: "Bundesliga", src: "/images/leagues/bundesliga.png", width: 39, height: 30 },
+  { name: "Ligue 1", src: "/images/leagues/ligue-1.png", width: 24, height: 30 },
 ]
 
 export type CoreService = {
