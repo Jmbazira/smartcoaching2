@@ -4,16 +4,21 @@ import { cn } from '@/lib/utils'
 /*
  * Single source of truth for every call-to-action.
  *
- * Sizes are measured off the approved design board:
- *   default — Inter Medium 24/32, 8px radius, ~62px tall (hero and card CTAs,
- *             plus the form submit via `block`). Steps down to 18/24 at ~48px
- *             tall below sm — 62px is a heavy target on a phone and crowded the
- *             hero.
- *   nav     — the same Inter Medium face, scaled down to ~48px tall so the CTA
- *             sits comfortably inside the 80px header rather than filling it
+ * Typeface is Bebas Neue, taken from the hero CTA in the approved design
+ * (Website Design / Hero Section, node 2162:10557): Bebas Neue Regular 28/38.4
+ * in #3b2f00 on #ffd400, 8px radius, 64px tall. No `font-medium` — Bebas Neue
+ * ships a single weight, so a weight class would silently do nothing.
  *
- * Both sizes share one typeface. The approved design set the header button in
- * condensed Bebas caps, but every button now uses Inter for consistency.
+ * Sizes:
+ *   default — 28/38.4 with 12.8px vertical padding, giving the designed 64px
+ *             height (hero and card CTAs, plus the form submit via `block`).
+ *             Steps down to 24/32 below sm; the design is drawn at 1610px wide
+ *             and full-size CTAs crowded the hero on a phone.
+ *   nav     — the same face, scaled to ~48px so the CTA sits inside the 80px
+ *             header rather than filling it.
+ *
+ * Bebas Neue is caps-only by design, so these render uppercase without a
+ * text-transform; the labels stay sentence case in the source for readability.
  */
 const buttonVariants = cva(
   'inline-flex items-center justify-center gap-3 whitespace-nowrap transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-70',
@@ -26,8 +31,8 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          'rounded-lg px-6 py-3 text-lg font-medium leading-6 sm:px-8 sm:py-4 sm:text-2xl sm:leading-8',
-        nav: 'rounded-sm px-6 py-3 text-lg font-medium leading-6',
+          'font-display rounded-lg px-6 py-3 text-2xl leading-8 sm:px-10 sm:py-[12.8px] sm:text-[28px] sm:leading-[38.4px]',
+        nav: 'font-display rounded-sm px-6 py-3 text-xl leading-6',
       },
       block: {
         true: 'w-full',

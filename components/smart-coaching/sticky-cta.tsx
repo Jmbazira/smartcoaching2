@@ -69,7 +69,9 @@ export function StickyCta() {
           document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
         }
         tabIndex={visible ? 0 : -1}
-        className="flex w-full items-center justify-center rounded-lg bg-primary px-6 py-3.5 text-lg font-medium leading-6 text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        /* Same Bebas Neue face as the shared Button, so the sticky bar reads as
+           the same control rather than a second button style. */
+        className="font-display flex w-full items-center justify-center rounded-lg bg-primary px-6 py-3.5 text-2xl leading-8 text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         Start your Journey Now
       </button>
