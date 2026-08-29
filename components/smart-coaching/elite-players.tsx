@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { elitePlayers, type ElitePlayer } from './data'
+import { AllAthletes } from './all-athletes'
 import type { VariantContent } from './content'
 
 type SocialProofContent = NonNullable<VariantContent['socialProof']>
@@ -17,16 +18,19 @@ type SocialProofContent = NonNullable<VariantContent['socialProof']>
  * changes: a 2-column grid, and only the first four shown until asked for. That
  * takes the section from ~3400px to ~850px without dropping anyone.
  *
- * The design includes a "View all athletes" button and a "View Stats" link on
- * each card. Both are omitted until there is somewhere for them to lead: a
- * control that looks actionable but does nothing is worse than no control, and
- * screen readers announce it as interactive either way. Reinstate them together
- * with an /athletes route.
+ * "All Athletes" now expands the full roster inline beneath this grid. The
+ * per-card "View Stats" link from the design is still omitted — there is
+ * nowhere for it to lead, and a control that looks actionable but does nothing
+ * is worse than no control. Reinstate it with a per-athlete route.
+ *
+ * Note the roster is a different set of people from the eight featured above;
+ * none of the eight appear in it.
  */
 const MOBILE_PREVIEW_COUNT = 4
 
 export function ElitePlayers({ content }: { content?: SocialProofContent }) {
   const [expanded, setExpanded] = useState(false)
+  const [rosterOpen, setRosterOpen] = useState(false)
   const hiddenCount = elitePlayers.length - MOBILE_PREVIEW_COUNT
 
   return (
@@ -37,7 +41,7 @@ export function ElitePlayers({ content }: { content?: SocialProofContent }) {
       </div>
 
       <div className="sc-container relative flex flex-col gap-8 sm:gap-20">
-        <header className="flex flex-col items-start gap-4 sm:gap-6">
+        <header className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
           <div className="max-w-[672px]">
             <h2 className="sc-heading text-white">
               {content?.heading ? (
@@ -56,6 +60,22 @@ export function ElitePlayers({ content }: { content?: SocialProofContent }) {
               competitive edge on the pitch.
             </p>
           </div>
+
+          {/*
+            Sits top-right of the section header, per the design. Kept mounted
+            while the roster is open rather than swapped out, so the header
+            doesn't reflow mid-interaction; aria-expanded carries the state and
+            the panel's own close button is the second, contextual way out.
+          */}
+          <button
+            type="button"
+            onClick={() => setRosterOpen((open) => !open)}
+            aria-expanded={rosterOpen}
+            aria-controls="all-athletes-panel"
+            className="w-full shrink-0 rounded-lg border border-border-strong px-8 py-3.5 text-sm font-bold uppercase tracking-[1.2px] text-white transition-colors hover:border-primary hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto"
+          >
+            All Athletes
+          </button>
         </header>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
@@ -77,6 +97,15 @@ export function ElitePlayers({ content }: { content?: SocialProofContent }) {
           >
             View all {elitePlayers.length} athletes
           </button>
+        )}
+
+        {/*
+          The roster opens inline rather than as an overlay, so the section
+          simply extends. Mounted on demand: 23 more cards and a 740KB sprite
+          are not worth carrying on every page load for supplementary content.
+        */}
+        {rosterOpen && (
+          <AllAthletes id="all-athletes-panel" onClose={() => setRosterOpen(false)} />
         )}
       </div>
     </section>

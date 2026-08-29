@@ -566,3 +566,87 @@ export const playingPositions = [
   "Midfielder",
   "Forward",
 ] as const
+
+/*
+ * "All Athletes" roster — the full list behind the disclosure on the Trusted by
+ * Elite Players section, shared by every region and role.
+ *
+ * Portraits come from one sprite sheet rather than 23 separate files. The
+ * supplied artwork was a single flattened export of the whole panel, so the
+ * photographs only exist inside it; addressing each cell by position avoids
+ * slicing 23 low-quality crops out of it and keeps the whole thing to one
+ * request. SPRITE holds the geometry the component needs to place each cell.
+ *
+ * `position` is the design's own wording, kept verbatim — including its
+ * inconsistent casing. Filtering normalises instead of rewriting the labels.
+ */
+export const ATHLETE_SPRITE = {
+  src: "/images/athletes/roster.jpg",
+  imageWidth: 1336,
+  imageHeight: 2685,
+  cellWidth: 275,
+  cellHeight: 268,
+} as const
+
+export type Athlete = {
+  name: string
+  position: string
+  /** Top-left of this athlete's cell within the sprite sheet. */
+  x: number
+  y: number
+}
+
+const ATHLETE_COLS = [87, 382, 677, 971]
+const ATHLETE_ROWS = [255, 644, 1033, 1422, 1811, 2200]
+
+const roster: [string, string][] = [
+  ["Jun'ai Byfield", "Centre-Back"],
+  ["Caleb Okoli", "centre-back"],
+  ["James Abankwah", "Centre-Back"],
+  ["Andre Garcia", "left-back and winger"],
+  ["Charles Sagoe", "Left Winger"],
+  ["Abouakary Koita", "Left Winger"],
+  ["Chizaram Ezenwata", "Centre-Forward"],
+  ["Chido Obi", "Centre-Forward"],
+  ["Lucia Kendall", "Midfielder"],
+  ["Vivienne Lia", "Winger"],
+  ["Maya Le Tissier", "Centre-back"],
+  ["Moses Sesay", "Central Midfield."],
+  ["Harrison Miles", "Central Midfield"],
+  ["Leon Scarlett", "Left Winger"],
+  ["Kaden Braithwaite", "Centre-Back"],
+  ["Archie Brown", "Left-Back"],
+  ["Ola Aina", "full-back"],
+  ["Alejandro Gomes", "Central Midfield"],
+  ["Nikita Paris", "forward"],
+  ["Emmanuel Fejokwu", "Centre-Back"],
+  ["Josh Ogunnaike", "Left-Back"],
+  ["Ibrahim Cissoko", "Left Winger"],
+  ["Jayden Meghoma", "left-back"],
+]
+
+export const allAthletes: Athlete[] = roster.map(([name, position], i) => ({
+  name,
+  position,
+  x: ATHLETE_COLS[i % 4],
+  y: ATHLETE_ROWS[Math.floor(i / 4)],
+}))
+
+/*
+ * Filter groups for the Position control. The source labels vary in case and
+ * one carries a stray full stop, so they are folded to a single key per role
+ * while the cards keep the original wording.
+ */
+export const athletePositionGroups = (() => {
+  const seen = new Map<string, string>()
+  for (const { position } of allAthletes) {
+    const key = position.toLowerCase().replace(/\.$/, "").trim()
+    if (!seen.has(key)) seen.set(key, position.replace(/\.$/, "").trim())
+  }
+  return [...seen.entries()]
+    .map(([key, label]) => ({ key, label }))
+    .sort((a, b) => a.label.localeCompare(b.label))
+})()
+
+export const normalisePosition = (value: string) =>
+  value.toLowerCase().replace(/\.$/, "").trim()

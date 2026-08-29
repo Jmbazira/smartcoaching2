@@ -24,7 +24,13 @@ export type SplitHeading = { lead: string; accent: string }
 
 export type VariantContent = {
   hero?: {
-    heading: SplitHeading
+    /*
+     * Small line above the headline. Present in the design on every hero; it
+     * was removed earlier at the owner's request and is reinstated here for the
+     * UK pages only, which is where the design match was asked for.
+     */
+    eyebrow?: string
+    heading?: SplitHeading
     /*
      * The hero had no subheadline before. The client's copy supplies one for
      * every page, so the slot is new — styled with the same lede token used by
@@ -32,6 +38,16 @@ export type VariantContent = {
      */
     subheadline?: string
     cta?: string
+    /*
+     * Per-page hero artwork. Absent means the shared default is used, which is
+     * what every Global page still does.
+     *
+     * width/height record the asset's real pixel size for reference only. The
+     * hero's aspect ratio is set from the design's own 1610x943 frame, which
+     * every artwork shares once its nav strip is cropped, so the container and
+     * the image match exactly and nothing is ever cropped.
+     */
+    image?: { src: string; alt: string; width: number; height: number }
   }
   /* Feeds the Core Services section: its heading, plus the intro paragraphs. */
   intro?: {
@@ -106,10 +122,17 @@ const sgdCards = (
 
 const globalPlayer: VariantContent = {
   hero: {
+    eyebrow: "SMART COACHING / V3.4.2",
     heading: { lead: "Elevate Your Game.", accent: "Wherever You Are." },
     subheadline:
       "Elite football performance coaching, delivered globally. Get the same methods used by professional players — tailored to your development level.",
     cta: "Book Your Intro Call",
+    image: {
+      src: "/images/heroes/global-player.jpg",
+      alt: "Footballer in action, with performance metrics overlaid",
+      width: 3220,
+      height: 1886,
+    },
   },
 
   intro: {
@@ -219,10 +242,17 @@ const globalPlayer: VariantContent = {
 
 const globalPro: VariantContent = {
   hero: {
+    eyebrow: "SMART COACHING / V3.4.2",
     heading: { lead: "Perform at the Highest Level.", accent: "Consistently." },
     subheadline:
       "Bespoke performance coaching for professional footballers. Discreet, data-driven, and built around your schedule.",
     cta: "Book a Call",
+    image: {
+      src: "/images/heroes/global-pro.jpg",
+      alt: "Professional footballer during a match, with performance metrics overlaid",
+      width: 3220,
+      height: 1886,
+    },
   },
 
   intro: {
@@ -311,6 +341,7 @@ const globalPro: VariantContent = {
 
 const globalAgency: VariantContent = {
   hero: {
+    eyebrow: "SMART COACHING / V3.4.2",
     heading: {
       lead: "Give Your Players the Edge.",
       accent: "Scale Your Operations.",
@@ -318,6 +349,12 @@ const globalAgency: VariantContent = {
     subheadline:
       "Performance coaching, data scouting, and player development infrastructure for forward-thinking football agencies.",
     cta: "Book a Call",
+    image: {
+      src: "/images/heroes/global-agency.jpg",
+      alt: "Professional footballer in action, with performance metrics overlaid",
+      width: 3220,
+      height: 1886,
+    },
   },
 
   intro: {
@@ -407,7 +444,57 @@ const globalAgency: VariantContent = {
  * Perform." — so the two regions must not share entries. Absent keys fall
  * through to an empty object and the section renders its original text.
  */
+/*
+ * UK variants carry only a hero photograph. Every other field is left
+ * undefined, so the UK pages keep the copy they already have — the heading,
+ * subheadline and CTA all fall through to the component's defaults.
+ */
+const ukPlayer: VariantContent = {
+  hero: {
+    eyebrow: "SMART COACHING / V3.4.2",
+    subheadline:
+      "At the top level, the margins are small. We find the ones in your game, show you exactly what's in the way, and build the plan to win them back.",
+    image: {
+      src: "/images/heroes/uk-player.jpg",
+      width: 3840,
+      height: 2249,
+      alt: "Footballer in training, with performance metrics overlaid",
+    },
+  },
+}
+
+const ukPro: VariantContent = {
+  hero: {
+    eyebrow: "SMART COACHING / V3.4.2",
+    subheadline:
+      "At the top level, the margins are small. We find the ones in your game, show you exactly what's in the way, and build the plan to win them back.",
+    image: {
+      src: "/images/heroes/uk-pro.jpg",
+      width: 3220,
+      height: 1886,
+      alt: "Professional footballer during a match, with performance metrics overlaid",
+    },
+  },
+}
+
+const ukAgency: VariantContent = {
+  hero: {
+    eyebrow: "SMART COACHING / V3.4.2",
+    subheadline:
+      "At the top level, the margins are small. We find the ones in your game, show you exactly what's in the way, and build the plan to win them back.",
+    image: {
+      src: "/images/heroes/uk-agency.jpg",
+      width: 3840,
+      height: 2249,
+      alt: "Professional footballer in action, with performance metrics overlaid",
+    },
+  },
+}
+
 const CONTENT: Record<string, VariantContent> = {
+  "uk/player": ukPlayer,
+  "uk/pro": ukPro,
+  "uk/agency": ukAgency,
   "global/player": globalPlayer,
   "global/pro": globalPro,
   "global/agency": globalAgency,

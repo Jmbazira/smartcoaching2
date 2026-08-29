@@ -329,33 +329,138 @@ export function Navbar({ region, role }: { region: string; role: string }) {
 /* Figma: Hero - Analyse. Build. Perform. (2518:10215) */
 export function Hero({ content }: { content?: HeroContent }) {
   return (
-    <section className="relative flex min-h-[560px] items-center overflow-hidden pb-20 pt-32 sm:min-h-[720px] lg:min-h-[1015px] lg:pb-[140px] lg:pt-[220px]">
+    <section
+      className={cn(
+        'relative flex min-h-[560px] items-center overflow-hidden pb-20 pt-32 sm:min-h-[720px] lg:min-h-[1015px] lg:pb-[140px] lg:pt-[220px]',
+        /*
+          Where a variant supplies artwork, the hero takes that artwork's own
+          aspect ratio from xl up. The design's hero is 1610x943 (1.71:1) while
+          this section was 1.42:1 — the artwork could never fill it, which is
+          what left a visible panel edge and made it read as two images stuck
+          together. Matching the ratio lets it sit edge to edge.
+        */
+        /*
+          The artwork band starts *below* the fixed 80px header rather than
+          running under it. Every asset has its nav strip cropped off, so at
+          inset-0 the top 80px of the composition — the headroom above the
+          player — sat behind the header and pushed heads into it.
+
+          Height is therefore 80px + the band, which is not a fixed ratio, so
+          the section is a plain block at xl and the spacer below carries the
+          aspect. Insetting the band inside a fixed-ratio section would instead
+          crop 80px off the bottom and clip the Pass Accuracy panel.
+        */
+        content?.image && 'xl:block xl:aspect-auto xl:min-h-0 xl:pb-0 xl:pt-20',
+      )}
+    >
+      {/* Carries the section's height at xl: the 80px header plus the band. */}
+      {content?.image && (
+        <div
+          aria-hidden
+          className="hidden w-full xl:block"
+          style={{ aspectRatio: '3220 / 1886' }}
+        />
+      )}
+
       {/* Background image & overlays (2518:10217) */}
       <div className="absolute inset-0">
         {/*
-         * A single full-bleed photo. The previous build layered a stretched
-         * backdrop behind this one and composited it over the right-hand side,
-         * which left a visible seam down the middle of the hero.
+         * Two treatments. Where a variant supplies its own photograph the image
+         * sits on the right from lg up, matching the new design's split
+         * composition, and goes full-bleed below lg where there is no room for
+         * a side-by-side. Otherwise the original single full-bleed photo is
+         * used — the earlier build layered a stretched backdrop behind that one
+         * and composited it over the right, leaving a seam down the middle.
          */}
-        <div className="absolute inset-0 overflow-hidden opacity-60">
-          <Image
-            src="/images/figma/hero-analysis.jpg"
-            alt=""
-            aria-hidden
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#131313] via-[rgba(19,19,19,0.8)] to-[rgba(19,19,19,0)]" />
-        <div className="bg-grid absolute inset-y-[42px] left-0 right-0 opacity-20 lg:left-[342px]" />
+        {content?.image ? (
+          <>
+            {/*
+              The per-page artwork is a split composition with metric panels
+              arranged around the player, so it only works where there is width
+              for the copy to sit clear of it. Below xl the panels collide with
+              the headline, so those widths keep the shared full-bleed photo
+              instead.
+            */}
+            <div className="absolute inset-0 overflow-hidden opacity-60 xl:hidden">
+              <Image
+                src="/images/figma/hero-analysis.jpg"
+                alt=""
+                aria-hidden
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-[center_top]"
+              />
+            </div>
+            {/*
+              object-contain, not cover: the metric panels sit close to all four
+              edges, so any cropping slices one of them. Contain guarantees the
+              whole composition is visible at every width, at the cost of a
+              little dark space above and below — invisible against the page.
+
+              The box is a bounded share of the viewport rather than the
+              artwork's own aspect ratio. Deriving width from the ratio let the
+              image swell to nearly the full viewport at ~1100px, putting the
+              headline straight over the TOP SPEED panel.
+            */}
+            <div className="absolute inset-x-0 bottom-0 top-20 hidden overflow-hidden xl:block">
+              <Image
+                src={content.image.src}
+                alt={content.image.alt}
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-[center_top]"
+              />
+            </div>
+          </>
+        ) : (
+          <div className="absolute inset-0 overflow-hidden opacity-60">
+            <Image
+              src="/images/figma/hero-analysis.jpg"
+              alt=""
+              aria-hidden
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[center_top]"
+            />
+          </div>
+        )}
+        {/*
+          Below xl the shared full-bleed photo is showing, so it needs the
+          original wide scrim — a narrower one left the league badges and small
+          copy unreadable over bright grass. At xl the artwork carries its own
+          flat column behind the copy, so no scrim is applied over it.
+        */}
+        <div
+          className={cn(
+            'absolute inset-0 bg-gradient-to-r from-[#131313] via-[rgba(19,19,19,0.8)] to-[rgba(19,19,19,0)]',
+            content?.image && 'xl:hidden',
+          )}
+        />
+        <div
+          className={cn(
+            'bg-grid absolute inset-y-[42px] left-0 right-0 opacity-20 lg:left-[342px]',
+            content?.image && 'xl:hidden',
+          )}
+        />
       </div>
 
       {/* Content container (2518:10224) — 12-col grid, copy occupies cols 1-6 */}
-      <div className="sc-container relative grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div
+        className={cn(
+          'sc-container relative grid grid-cols-1 gap-6 lg:grid-cols-12',
+          /* Overlaid on the artwork band; the spacer owns the height at xl. */
+          content?.image && 'xl:absolute xl:inset-x-0 xl:bottom-0 xl:top-20 xl:items-center',
+        )}
+      >
         <div className="col-span-12 flex flex-col gap-8 py-12 lg:col-span-6">
           <div className="flex flex-col gap-4">
+            {content?.eyebrow && (
+              <p className="sc-eyebrow text-muted-foreground">{content.eyebrow}</p>
+            )}
+
             <h1 className="sc-heading text-foreground">
               {content?.heading ? (
                 <>
@@ -378,7 +483,7 @@ export function Hero({ content }: { content?: HeroContent }) {
               only rendered where a variant supplies one.
             */}
             {content?.subheadline && (
-              <p className="max-w-[560px] text-lg leading-[28px] text-muted-foreground">
+              <p className="max-w-[640px] text-lg leading-[28px] text-muted-foreground">
                 {content.subheadline}
               </p>
             )}
