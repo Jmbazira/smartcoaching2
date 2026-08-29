@@ -25,9 +25,10 @@ export type SplitHeading = { lead: string; accent: string }
 export type VariantContent = {
   hero?: {
     /*
-     * Small line above the headline. Present in the design on every hero; it
-     * was removed earlier at the owner's request and is reinstated here for the
-     * UK pages only, which is where the design match was asked for.
+     * Small line above the headline. The design carries "SMART COACHING /
+     * V3.4.2" here, but the owner has removed it from every page. The slot is
+     * kept because the component renders nothing without it, and this has been
+     * added and withdrawn more than once.
      */
     eyebrow?: string
     heading?: SplitHeading
@@ -122,7 +123,6 @@ const sgdCards = (
 
 const globalPlayer: VariantContent = {
   hero: {
-    eyebrow: "SMART COACHING / V3.4.2",
     heading: { lead: "Elevate Your Game.", accent: "Wherever You Are." },
     subheadline:
       "Elite football performance coaching, delivered globally. Get the same methods used by professional players — tailored to your development level.",
@@ -242,7 +242,6 @@ const globalPlayer: VariantContent = {
 
 const globalPro: VariantContent = {
   hero: {
-    eyebrow: "SMART COACHING / V3.4.2",
     heading: { lead: "Perform at the Highest Level.", accent: "Consistently." },
     subheadline:
       "Bespoke performance coaching for professional footballers. Discreet, data-driven, and built around your schedule.",
@@ -341,7 +340,6 @@ const globalPro: VariantContent = {
 
 const globalAgency: VariantContent = {
   hero: {
-    eyebrow: "SMART COACHING / V3.4.2",
     heading: {
       lead: "Give Your Players the Edge.",
       accent: "Scale Your Operations.",
@@ -451,7 +449,6 @@ const globalAgency: VariantContent = {
  */
 const ukPlayer: VariantContent = {
   hero: {
-    eyebrow: "SMART COACHING / V3.4.2",
     subheadline:
       "At the top level, the margins are small. We find the ones in your game, show you exactly what's in the way, and build the plan to win them back.",
     image: {
@@ -465,7 +462,6 @@ const ukPlayer: VariantContent = {
 
 const ukPro: VariantContent = {
   hero: {
-    eyebrow: "SMART COACHING / V3.4.2",
     subheadline:
       "At the top level, the margins are small. We find the ones in your game, show you exactly what's in the way, and build the plan to win them back.",
     image: {
@@ -479,7 +475,6 @@ const ukPro: VariantContent = {
 
 const ukAgency: VariantContent = {
   hero: {
-    eyebrow: "SMART COACHING / V3.4.2",
     subheadline:
       "At the top level, the margins are small. We find the ones in your game, show you exactly what's in the way, and build the plan to win them back.",
     image: {
