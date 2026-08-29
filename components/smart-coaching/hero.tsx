@@ -496,7 +496,9 @@ export function Hero({ content }: { content?: HeroContent }) {
           </div>
 
           <div className="hidden flex-col gap-4 pt-12 sm:flex">
-            <p className="sc-eyebrow text-subtle">Trusted by Professional Players from</p>
+            {/* Matches the badges, which are white marks at 50% opacity, so the
+                  label and the row read as one element rather than two. */}
+              <p className="sc-eyebrow text-white/50">Trusted by Professional Players from</p>
             {/*
               Real league marks are named in alt text rather than aria-hidden —
               unlike the generic placeholder crests they replace, the logo is
