@@ -1,9 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Image from 'next/image'
-import { elitePlayers, type ElitePlayer } from './data'
-import { AllAthletes } from './all-athletes'
+import { ChevronDown } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { allAthletes, elitePlayers, type ElitePlayer } from './data'
+import { AthleteCard } from './all-athletes'
 import type { VariantContent } from './content'
 
 type SocialProofContent = NonNullable<VariantContent['socialProof']>
@@ -31,10 +33,26 @@ const MOBILE_PREVIEW_COUNT = 4
 export function ElitePlayers({ content }: { content?: SocialProofContent }) {
   const [expanded, setExpanded] = useState(false)
   const [rosterOpen, setRosterOpen] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
+
+  /*
+    Collapsing removes 23 cards from the flow, which would otherwise leave the
+    viewport stranded far below the section — the reader ends up somewhere in
+    the next section with no idea what happened. Returning to the heading puts
+    them back where they opened it.
+  */
+  const closeRoster = () => {
+    setRosterOpen(false)
+    sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
   const hiddenCount = elitePlayers.length - MOBILE_PREVIEW_COUNT
 
   return (
-    <section id="players" className="relative overflow-hidden bg-background py-14 sm:py-24">
+    <section
+      ref={sectionRef}
+      id="players"
+      className="relative overflow-hidden bg-background py-14 sm:py-24"
+    >
       {/* Ambient glow */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
         <div className="size-[800px] max-w-full rounded-full bg-[rgba(255,212,0,0.05)] opacity-70 blur-[75px]" />
@@ -69,27 +87,40 @@ export function ElitePlayers({ content }: { content?: SocialProofContent }) {
           */}
           <button
             type="button"
-            onClick={() => setRosterOpen((open) => !open)}
+            onClick={() => (rosterOpen ? closeRoster() : setRosterOpen(true))}
             aria-expanded={rosterOpen}
             aria-controls="all-athletes-panel"
-            className="w-full shrink-0 rounded-lg border border-border-strong px-8 py-3.5 text-sm font-bold uppercase tracking-[1.2px] text-white transition-colors hover:border-primary hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto"
+            className="flex items-center justify-center gap-2 w-full shrink-0 rounded-lg border border-border-strong px-8 py-3.5 text-sm font-bold uppercase tracking-[1.2px] text-white transition-colors hover:border-primary hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto"
           >
-            All Athletes
+            <span>{rosterOpen ? 'Close Roster' : 'All Athletes'}</span>
+            <ChevronDown className={cn('size-4 transition-transform duration-200 motion-reduce:transition-none', rosterOpen && 'rotate-180')} />
           </button>
         </header>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+        {/*
+          One gallery, not two. The roster cards are appended to this same grid
+          rather than rendered in their own panel below it, so opening the
+          roster extends the run of players with nothing dividing them.
+        */}
+        <div id="all-athletes-panel" className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {elitePlayers.map((player, i) => (
             <PlayerCard
               key={player.name}
               player={player}
-              /* Past the preview count, hidden on mobile only until expanded. */
-              hiddenOnMobile={!expanded && i >= MOBILE_PREVIEW_COUNT}
+              /* Past the preview count, hidden on mobile only until expanded.
+                 With the roster open the truncation is dropped — hiding four
+                 featured players while showing twenty-three others is absurd. */
+              hiddenOnMobile={!expanded && !rosterOpen && i >= MOBILE_PREVIEW_COUNT}
             />
           ))}
+
+          {rosterOpen &&
+            allAthletes.map((athlete) => (
+              <AthleteCard key={athlete.name} athlete={athlete} />
+            ))}
         </div>
 
-        {hiddenCount > 0 && !expanded && (
+        {hiddenCount > 0 && !expanded && !rosterOpen && (
           <button
             type="button"
             onClick={() => setExpanded(true)}
@@ -100,12 +131,21 @@ export function ElitePlayers({ content }: { content?: SocialProofContent }) {
         )}
 
         {/*
-          The roster opens inline rather than as an overlay, so the section
-          simply extends. Mounted on demand: 23 more cards and a 740KB sprite
-          are not worth carrying on every page load for supplementary content.
+          Collapse control at the foot of the gallery. After 23 extra cards the
+          header toggle is well off-screen, so closing from up there would mean
+          scrolling back to reach the control that returns you where you are.
         */}
         {rosterOpen && (
-          <AllAthletes id="all-athletes-panel" onClose={() => setRosterOpen(false)} />
+          <div className="flex justify-center">
+            <button
+              type="button"
+              onClick={closeRoster}
+              className="flex items-center gap-2 rounded-lg border border-border-strong px-8 py-3.5 text-sm font-bold uppercase tracking-[1.2px] text-white transition-colors hover:border-primary hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Collapse Roster
+              <ChevronDown aria-hidden className="size-4 rotate-180" />
+            </button>
+          </div>
         )}
       </div>
     </section>
