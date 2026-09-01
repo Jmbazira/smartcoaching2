@@ -168,8 +168,10 @@ export const seeDifferentlyFeatures: CoreService[] = [
     icon: { src: "/images/figma/icon-sgd-video.svg", width: 17.52, height: 14.01 },
   },
   {
-    title: "Tactical Intelligence",
-    description: "Improve positioning and decision making.",
+    /* Renamed from "Tactical Intelligence"; the head glyph is unchanged, since
+       the design still uses it on this card. */
+    title: "Individual Performance Training",
+    description: "Improve technically and physically",
     icon: { src: "/images/figma/icon-sgd-tactical.svg", width: 16.65, height: 17.52 },
   },
   {
@@ -178,7 +180,7 @@ export const seeDifferentlyFeatures: CoreService[] = [
     icon: { src: "/images/figma/icon-sgd-insights.svg", width: 15.77, height: 15.77 },
   },
   {
-    title: "Mental & Health support",
+    title: "Mental & Health Support",
     description: "Assessing habits and testing ones behaviours.",
     icon: { src: "/images/figma/icon-sgd-insights.svg", width: 15.77, height: 15.77 },
   },
