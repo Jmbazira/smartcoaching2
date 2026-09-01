@@ -53,8 +53,9 @@ export function Landing({
         {isUk && role === 'agency' && <DataEvaluation />}
         <About />
         <CaseStudies />
-        {/* Service tiers sit before the form so pricing precedes the enquiry. */}
-        <DevelopmentPath />
+        {/* Global only: the service tiers are not part of the UK design. They
+            sit before the form so pricing precedes the enquiry. */}
+        {!isUk && <DevelopmentPath />}
         <Booking privacyHref={privacyHref} />
         <LetsTalk content={content.closing} />
       </main>
