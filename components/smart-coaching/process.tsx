@@ -22,18 +22,14 @@ export function Process({ content }: { content?: StepsContent }) {
     >
       <div className="sc-container flex flex-col items-center gap-20">
         {/*
-          The design tightens this heading to -3.6px, which is -0.05em at its
-          72px desktop size. Applied as px it stayed -3.6px at the 36px mobile
-          size — -0.1em, twice the relative tightness — and the letters ran into
-          each other. Bebas Neue is already condensed, so on a phone the
-          negative tracking is dropped entirely in favour of the same spacing
-          every other heading uses; from lg up the design's value applies
-          unchanged.
+          No tracking override: this heading uses the same 0.02em as every other
+          sc-heading. An earlier revision tightened it to -0.05em from a previous
+          design. Measured against the current one at 1440 the cap heights match
+          at ~47px while the design's first line is 560px against 460px here —
+          about 4.8px per character looser, which lands back on the token's own
+          default. Tightening it was the error, not the spacing.
         */}
-        <SectionHeading
-          align="center"
-          className="max-w-[768px] text-accent lg:tracking-[-0.05em]"
-        >
+        <SectionHeading align="center" className="max-w-[768px] text-accent">
           {content?.heading ? (
             <>
               {content.heading.lead}
