@@ -35,11 +35,16 @@ export function CoreServices({ content }: { content?: IntroContent }) {
             )}
           </SectionHeading>
 
-          {/* Introduction paragraphs — the slot a lede previously occupied. */}
+          {/*
+            Introduction paragraphs (2165:12190). 18/28.8 at 618px wide in
+            #e5e2e1 90% — which is the `foreground` token, so the opacity is the
+            only bespoke part. Earlier revisions used the muted token at 560px;
+            the design's copy is longer and reads as body text, not a caption.
+          */}
           {content?.paragraphs?.map((paragraph) => (
             <p
               key={paragraph.slice(0, 40)}
-              className="max-w-[560px] text-lg leading-[28px] text-muted-foreground"
+              className="max-w-[618px] text-lg leading-[28.8px] text-foreground/90"
             >
               {paragraph}
             </p>
@@ -61,7 +66,7 @@ export function CoreServices({ content }: { content?: IntroContent }) {
                   width={service.icon.width}
                   height={service.icon.height}
                 />
-                <h3 className="pt-[7px] sc-card-title text-foreground">
+                <h3 className="whitespace-pre-line pt-[7px] sc-card-title text-foreground">
                   {service.title}
                 </h3>
                 <p className="whitespace-pre-line text-base leading-6 text-muted-foreground">

@@ -50,9 +50,13 @@ export type VariantContent = {
      */
     image?: { src: string; alt: string; width: number; height: number }
   }
-  /* Feeds the Core Services section: its heading, plus the intro paragraphs. */
+  /*
+   * Feeds the Core Services section. `heading` is optional so a variant can
+   * supply paragraphs alone and leave the heading to the component's default,
+   * rather than restating it in a second place.
+   */
   intro?: {
-    heading: SplitHeading
+    heading?: SplitHeading
     paragraphs: string[]
   }
   /* Feeds the Process section's heading and numbered step cards. */
@@ -448,6 +452,12 @@ const globalAgency: VariantContent = {
  * subheadline and CTA all fall through to the component's defaults.
  */
 const ukPlayer: VariantContent = {
+  intro: {
+    paragraphs: [
+      "We\u2019re an analysis-led player development service. We study your game the way a professional club\u2019s analysis department studies its first team, identify the details affecting your performance, and turn those findings into a clear, personalised development plan.",
+      "Not generic feedback. Detailed support built around your game.",
+    ],
+  },
   hero: {
     subheadline:
       "At the top level, the margins are small. We find the ones in your game, show you exactly what's in the way, and build the plan to win them back.",
@@ -461,6 +471,12 @@ const ukPlayer: VariantContent = {
 }
 
 const ukPro: VariantContent = {
+  intro: {
+    paragraphs: [
+      "We\u2019re an analysis-led player development service. We study your game the way a professional club\u2019s analysis department studies its first team, identify the details affecting your performance, and turn those findings into a clear, personalised development plan.",
+      "Not generic feedback. Detailed support built around your game.",
+    ],
+  },
   hero: {
     subheadline:
       "At the top level, the margins are small. We find the ones in your game, show you exactly what's in the way, and build the plan to win them back.",
@@ -474,6 +490,12 @@ const ukPro: VariantContent = {
 }
 
 const ukAgency: VariantContent = {
+  intro: {
+    paragraphs: [
+      "We\u2019re an analysis-led player development service. We study your game the way a professional club\u2019s analysis department studies its first team, identify the details affecting your performance, and turn those findings into a clear, personalised development plan.",
+      "Not generic feedback. Detailed support built around your game.",
+    ],
+  },
   hero: {
     subheadline:
       "At the top level, the margins are small. We find the ones in your game, show you exactly what's in the way, and build the plan to win them back.",

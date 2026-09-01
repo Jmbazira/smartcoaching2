@@ -135,22 +135,24 @@ export type CoreService = {
 export const coreServices: CoreService[] = [
   {
     title: "Video Analysis",
-    description: "Break down every action from your matches.",
+    description: "Every key moment from your match footage, broken down and explained",
     icon: { src: "/images/figma/icon-video.svg", width: 20, height: 16 },
   },
   {
-    title: "Tactical Intelligence",
-    description: "Understand positioning, movement and decision making.",
+    /* Two lines in the design, so the break is explicit rather than left to
+       the column width. Was "Tactical Intelligence"; the icon is unchanged. */
+    title: "Individual\nPerformance Training",
+    description: "Developing you Technically and Physically",
     icon: { src: "/images/figma/icon-tactical.svg", width: 19.06, height: 20 },
   },
   {
     title: "Performance Data",
-    description: "Measure your game using professional metrics.",
+    description: "The numbers behind your game, benchmarked against pros.",
     icon: { src: "/images/figma/icon-data.svg", width: 18, height: 18 },
   },
   {
     title: "Individual Development",
-    description: "Every programme is built specifically around your analysis.",
+    description: "A programme built from what we find, not a template",
     icon: { src: "/images/figma/icon-individual.svg", width: 18, height: 21 },
   },
 ]
