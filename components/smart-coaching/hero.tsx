@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Check, ChevronDown, Menu, X } from 'lucide-react'
+import { Check, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/buttons'
 import { cn } from '@/lib/utils'
 import { getNavLinks, leagueLogos } from './data'
@@ -58,10 +58,110 @@ function useActiveSection(ids: string[]) {
  * visual language.
  */
 const PERSONAS = [
-  { role: 'player', label: 'Player' },
-  { role: 'pro', label: 'Pro Player' },
-  { role: 'agency', label: 'Agency' },
+  { role: 'player', label: 'Player', article: 'a' },
+  { role: 'pro', label: 'Pro Player', article: 'a' },
+  { role: 'agency', label: 'Agency', article: 'an' },
 ]
+
+const REGIONS = [
+  { region: 'uk', label: 'UK', flag: '\u{1F1EC}\u{1F1E7}' },
+  { region: 'global', label: 'Global', flag: '\u{1F30D}' },
+]
+
+/*
+ * Region switch — measured off Header - TopNavBar-3 (a 1610 frame, so design
+ * pixels are the container's own): a 30px-tall bar, 4px radii, dim yellow
+ * border over #1a1a1a, with the current region carrying its own bright yellow
+ * border, a 10% white wash and yellow Bebas 13; the other side is bare with
+ * the label in #d0c6ab. Segments are content-width, not halves — "UK" is 57
+ * wide against "GLOBAL"'s 82.5.
+ *
+ * The active pill's border sits exactly on the container's rather than inside
+ * it, which is what -m-px buys: the child grows 1px in every direction and
+ * lands on the container's own border, so the two never double up and the
+ * divider between the segments is simply the pill's right edge.
+ *
+ * The current region is a span, not a link — it is where you already are, and
+ * a link that renavigates the same page is a trap for anyone tabbing through.
+ */
+function RegionSwitch({
+  region,
+  role,
+  className,
+  onNavigate,
+}: {
+  region: string
+  role: string
+  className?: string
+  onNavigate?: () => void
+}) {
+  return (
+    <div
+      role="group"
+      aria-label="Region"
+      className={cn(
+        'h-[30px] items-stretch rounded-[4px] border border-primary/40 bg-[#1a1a1a]',
+        className,
+      )}
+    >
+      {REGIONS.map((item) => {
+        const isCurrent = item.region === region
+        const label = (
+          <>
+            <span aria-hidden>{item.flag}</span>
+            <span>{item.label}</span>
+          </>
+        )
+        const shared =
+          'flex items-center gap-1.5 whitespace-nowrap rounded-[4px] px-[11px] font-display text-[13px] uppercase leading-none tracking-[0.1em]'
+
+        return isCurrent ? (
+          <span
+            key={item.region}
+            aria-current="page"
+            className={cn(shared, '-m-px border border-primary bg-white/10 text-primary')}
+          >
+            {label}
+          </span>
+        ) : (
+          <Link
+            key={item.region}
+            href={`/${item.region}/${role}`}
+            onClick={onNavigate}
+            className={cn(
+              shared,
+              'text-muted-foreground transition-colors hover:text-accent',
+              'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+            )}
+          >
+            {label}
+          </Link>
+        )
+      })}
+    </div>
+  )
+}
+
+/*
+ * The design's chevron is 16.5 x 7.5 — wider and shallower than Lucide's,
+ * which is drawn on a square grid and reads as a much steeper V at this size.
+ */
+function TriggerChevron({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 17 8"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M1.25 1.25 8.5 6.75 15.75 1.25" />
+    </svg>
+  )
+}
 
 /*
  * Desktop: a dropdown rather than three inline links.
@@ -98,26 +198,29 @@ function PersonaDropdown({ region, role }: { region: string; role: string }) {
   }, [open])
 
   return (
-    <div ref={containerRef} className="relative hidden lg:block">
+    <div ref={containerRef} className="relative hidden xl:block">
+      {/*
+        Measured off Container-6 (a 1440 frame, so 1:1 with our 1312 content):
+        a 28px chip, 4px radii, solid #2e2e2e with no border, and one Bebas 12
+        label in #d0c6ab rather than the old two-tone "I am a: Player".
+      */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
         className={cn(
-          'sc-eyebrow flex items-center gap-1.5 whitespace-nowrap rounded-sm border px-2.5 py-2 transition-colors xl:gap-2 xl:px-3',
+          'flex h-7 items-center gap-1.5 whitespace-nowrap rounded-[4px] px-[15px] font-display text-xs uppercase leading-none tracking-[0.06em] transition-colors',
           'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
-          open
-            ? 'border-border-strong bg-white/5 text-accent'
-            : 'border-border-strong text-muted-foreground hover:text-accent',
+          open ? 'bg-white/[0.12] text-accent' : 'bg-[#2e2e2e] text-muted-foreground hover:text-accent',
         )}
       >
-        <span className="hidden text-subtle xl:inline">I am a:</span>
-        <span className="text-accent">{current.label}</span>
-        <ChevronDown
-          aria-hidden
+        <span>
+          I am {current.article} {current.label}
+        </span>
+        <TriggerChevron
           className={cn(
-            'size-3.5 transition-transform motion-reduce:transition-none',
+            'h-2 w-[17px] shrink-0 transition-transform motion-reduce:transition-none',
             open && 'rotate-180',
           )}
         />
@@ -244,14 +347,25 @@ export function Navbar({ region, role }: { region: string; role: string }) {
           />
         </button>
 
-        <nav className="hidden h-full items-center gap-4 lg:flex xl:gap-8">
+        {/*
+          xl, not lg. The bar was already packed edge to edge at 1024 — nav,
+          persona and CTA with 16px between them — so the region switch does
+          not fit there at any size worth shipping. Below xl the links move
+          into the drawer, which is where the switch and the persona picker
+          go too, rather than overflowing the bar.
+        */}
+        <nav className="hidden h-full items-center gap-4 xl:flex xl:gap-8">
           {navLinks.map((link) => (
             <button
               key={link.label}
               type="button"
               onClick={() => scrollToId(link.target)}
               className={cn(
-                'sc-eyebrow flex h-full items-center whitespace-nowrap transition-colors',
+                /* sc-eyebrow tracks at 1.2px; the design's nav sits at ~0.8,
+                   which is 3.5px narrower per label and part of why the
+                   gutters came out wide. Overridden here only — the token is
+                   shared with every other eyebrow on the site. */
+                'sc-eyebrow flex h-full items-center whitespace-nowrap tracking-[0.8px] transition-colors',
                 active === link.target
                   ? 'border-b-2 border-accent pb-1.5 pt-1 text-accent'
                   : 'text-muted-foreground hover:text-accent',
@@ -262,21 +376,37 @@ export function Navbar({ region, role }: { region: string; role: string }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 xl:gap-4">
+        {/*
+          xl:contents dissolves this wrapper at desktop so the header's
+          justify-between distributes across five siblings — logo, nav,
+          persona, region, CTA — which is what produces the design's even
+          61.5px gutters at 1440. Below xl it stays a real box so the CTA and
+          the menu button remain grouped on the right.
+        */}
+        <div className="flex items-center gap-2 xl:contents">
           <PersonaDropdown region={region} role={role} />
 
+          <RegionSwitch region={region} role={role} className="hidden xl:flex" />
+
+          {/*
+            Stays on the nav variant's own type. The design draws this CTA at
+            Bebas 28 in a 162.5x35 chip, but the larger text was not wanted, so
+            the button keeps the size it has always had. It is 42px narrower
+            than the design's, and since the header distributes its free space
+            evenly, that widens each gutter by roughly 5px.
+          */}
           <Button size="nav" className="hidden sm:inline-flex" onClick={() => scrollToId('book')}>
             Contact us
           </Button>
 
-          {/* Below lg the nav links have nowhere to sit, so they move into a panel. */}
+          {/* Below xl the nav links have nowhere to sit, so they move into a panel. */}
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            className="flex size-11 items-center justify-center rounded-sm border border-border-strong text-foreground transition-colors hover:bg-white/5 lg:hidden"
+            className="flex size-11 items-center justify-center rounded-sm border border-border-strong text-foreground transition-colors hover:bg-white/5 xl:hidden"
           >
             {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -286,7 +416,7 @@ export function Navbar({ region, role }: { region: string; role: string }) {
       {menuOpen && (
         <nav
           id="mobile-nav"
-          className="border-t border-border bg-[rgba(19,19,19,0.98)] backdrop-blur-[6px] lg:hidden"
+          className="border-t border-border bg-[rgba(19,19,19,0.98)] backdrop-blur-[6px] xl:hidden"
         >
           <div className="sc-container flex flex-col py-2">
             <PersonaList
@@ -294,6 +424,17 @@ export function Navbar({ region, role }: { region: string; role: string }) {
               role={role}
               onNavigate={() => setMenuOpen(false)}
             />
+            {/* Below lg the header cluster is gone, so the switch moves here —
+                otherwise a phone has no way back to the other region. */}
+            <div className="flex flex-col gap-3 border-b border-border-subtle py-4">
+              <span className="sc-eyebrow text-subtle">Region:</span>
+              <RegionSwitch
+                region={region}
+                role={role}
+                className="flex w-fit"
+                onNavigate={() => setMenuOpen(false)}
+              />
+            </div>
             {navLinks.map((link) => (
               <button
                 key={link.label}
