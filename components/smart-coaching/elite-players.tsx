@@ -20,7 +20,7 @@ type SocialProofContent = NonNullable<VariantContent['socialProof']>
  * changes: a 2-column grid, and only the first four shown until asked for. That
  * takes the section from ~3400px to ~850px without dropping anyone.
  *
- * "All Athletes" now expands the full roster inline beneath this grid. The
+ * "See All Athletes" now expands the full roster inline beneath this grid. The
  * per-card "View Stats" link from the design is still omitted — there is
  * nowhere for it to lead, and a control that looks actionable but does nothing
  * is worse than no control. Reinstate it with a per-athlete route.
@@ -92,7 +92,7 @@ export function ElitePlayers({ content }: { content?: SocialProofContent }) {
             aria-controls="all-athletes-panel"
             className="flex items-center justify-center gap-2 w-full shrink-0 rounded-lg border border-border-strong px-8 py-3.5 text-sm font-bold uppercase tracking-[1.2px] text-white transition-colors hover:border-primary hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto"
           >
-            <span>{rosterOpen ? 'Close Roster' : 'All Athletes'}</span>
+            <span>{rosterOpen ? 'Close Roster' : 'See All Athletes'}</span>
             <ChevronDown className={cn('size-4 transition-transform duration-200 motion-reduce:transition-none', rosterOpen && 'rotate-180')} />
           </button>
         </header>

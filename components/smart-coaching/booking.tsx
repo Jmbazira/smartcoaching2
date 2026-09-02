@@ -374,7 +374,7 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
               <FieldError message={errors._form} />
 
               <Button type="submit" block disabled={status === 'sending'} className="mt-2">
-                {status === 'sending' ? 'Sending…' : 'Book my analysis'}
+                {status === 'sending' ? 'Sending…' : 'Get a call back'}
                 <Image
                   src="/images/figma/icon-arrow-cta.svg"
                   alt=""
