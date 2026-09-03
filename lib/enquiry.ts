@@ -5,6 +5,12 @@ import {
 } from '@/components/smart-coaching/data'
 
 export type EnquiryPayload = {
+  /*
+   * Which site the enquiry came from, so the route can pick the right inbox.
+   * Optional: an older cached bundle posting without it still delivers, to the
+   * single ENQUIRY_TO fallback rather than to nobody.
+   */
+  region?: string
   enquirerType: EnquirerType | ''
   /** Adult's details — only collected when an adult is acting for a player. */
   adultName?: string
@@ -90,9 +96,41 @@ export function validateEnquiry(payload: EnquiryPayload): ValidationResult {
 }
 
 /** Plain-text summary used for both the email body and the mailto fallback. */
+/*
+ * Which inbox an enquiry goes to. UK enquiries go to Anthony, Global to
+ * Thomas, via ENQUIRY_TO_UK / ENQUIRY_TO_GLOBAL so the addresses can be
+ * changed in the dashboard without a deploy.
+ *
+ * The region is client-supplied, so it is matched against the two known values
+ * rather than used to build a variable name: a forged or missing region falls
+ * back to ENQUIRY_TO and is still delivered. A region whose own variable is
+ * unset does the same, which is what lets the routing be rolled out or rolled
+ * back one region at a time.
+ *
+ * Lives here rather than in the route so it can be tested directly.
+ */
+export function pickEnquiryRecipient(
+  region: string | undefined,
+  env: Record<string, string | undefined>,
+): { to: string | undefined; region: 'uk' | 'global' | null } {
+  const key = region === 'uk' || region === 'global' ? region : null
+  const routed =
+    key === 'uk' ? env.ENQUIRY_TO_UK : key === 'global' ? env.ENQUIRY_TO_GLOBAL : undefined
+  return { to: routed || env.ENQUIRY_TO, region: key }
+}
+
 export function formatEnquiry(payload: EnquiryPayload): string {
   const lines: string[] = []
   const actingAdult = ADULT_TYPES.includes(payload.enquirerType as EnquirerType)
+
+  /*
+   * Which site this came from, first line. Both inboxes can receive either
+   * region if the routing is ever misconfigured, and the body is the only
+   * place that would show it.
+   */
+  if (payload.region) {
+    lines.push(`Enquiry source: ${payload.region === 'uk' ? 'UK' : 'Global'} site`, '')
+  }
 
   if (actingAdult) {
     lines.push(

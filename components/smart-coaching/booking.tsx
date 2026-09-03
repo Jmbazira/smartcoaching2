@@ -12,10 +12,9 @@ import {
   enquirerTypes,
   playingPositions,
   type EnquirerType,
+  enquiryEmailFor,
 } from './data'
 import { Accent, SectionHeading } from './section-heading'
-
-const ENQUIRY_EMAIL = 'anthony@smart-coaching.co.uk'
 
 type Status = 'idle' | 'sending' | 'delivered' | 'mailto'
 
@@ -47,7 +46,14 @@ function focusFirstError(errors: Record<string, string>) {
 }
 
 /* Figma: Book Your Analysis (2518:10958) */
-export function Booking({ privacyHref }: { privacyHref: string }) {
+export function Booking({ privacyHref, region }: { privacyHref: string; region: string }) {
+  /*
+   * UK enquiries go to Anthony, Global to Thomas. The server does the real
+   * routing from env vars; this is the address the mailto fallback uses and
+   * the one shown in "email us directly", so a Global visitor whose send
+   * fails is never handed the UK inbox.
+   */
+  const enquiryEmail = enquiryEmailFor(region)
   const [enquirerType, setEnquirerType] = useState<EnquirerType | ''>('')
   const [ageGroup, setAgeGroup] = useState('')
   const [position, setPosition] = useState('')
@@ -63,6 +69,7 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
     const value = (key: string) => String(form.get(key) ?? '')
 
     const payload: EnquiryPayload = {
+      region,
       enquirerType,
       adultName: value('adultName'),
       adultEmail: value('adultEmail'),
@@ -113,7 +120,7 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
       // Online delivery isn't configured yet — hand off to the visitor's own
       // email client so the enquiry still reaches us.
       const subject = `Analysis enquiry — ${payload.firstName} ${payload.lastName} (${payload.ageGroup})`
-      window.location.href = `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(
+      window.location.href = `mailto:${enquiryEmail}?subject=${encodeURIComponent(
         subject,
       )}&body=${encodeURIComponent(formatEnquiry(payload))}`
       setStatus('mailto')
@@ -195,10 +202,10 @@ export function Booking({ privacyHref }: { privacyHref: string }) {
                     We&apos;ve opened your email app with your enquiry ready to send. If nothing
                     happened, email us directly at{' '}
                     <a
-                      href={`mailto:${ENQUIRY_EMAIL}`}
+                      href={`mailto:${enquiryEmail}`}
                       className="text-primary underline underline-offset-2"
                     >
-                      {ENQUIRY_EMAIL}
+                      {enquiryEmail}
                     </a>
                     .
                   </>

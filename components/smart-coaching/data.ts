@@ -14,6 +14,20 @@ export const sitePaths: string[] = regionSlugs.flatMap((region) =>
   roleSlugs.map((role) => `/${region}/${role}`),
 )
 
+/*
+ * Enquiry inbox per region. Server-side delivery uses ENQUIRY_TO_UK /
+ * ENQUIRY_TO_GLOBAL so the addresses can change without a deploy; these are
+ * the client-side copies, used only for the mailto fallback and the "email us
+ * directly" line, so they must stay in step with the dashboard.
+ */
+export const enquiryEmails: Record<string, string> = {
+  uk: "anthony@smart-coaching.co.uk",
+  global: "thomas@smartcoachingglobal.com",
+}
+
+export const enquiryEmailFor = (region: string): string =>
+  enquiryEmails[region] ?? enquiryEmails.uk
+
 export const isRegionSlug = (value: string): value is RegionSlug =>
   (regionSlugs as readonly string[]).includes(value)
 

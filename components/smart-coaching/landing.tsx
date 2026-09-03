@@ -56,7 +56,7 @@ export function Landing({
         {/* Global only: the service tiers are not part of the UK design. They
             sit before the form so pricing precedes the enquiry. */}
         {!isUk && <DevelopmentPath />}
-        <Booking privacyHref={privacyHref} />
+        <Booking privacyHref={privacyHref} region={region} />
         <LetsTalk content={content.closing} />
       </main>
       {/* Bottom padding clears the mobile sticky bar so the footer isn't hidden. */}

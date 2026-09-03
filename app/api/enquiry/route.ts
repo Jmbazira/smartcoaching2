@@ -1,5 +1,10 @@
 import { NextResponse } from 'next/server'
-import { formatEnquiry, validateEnquiry, type EnquiryPayload } from '@/lib/enquiry'
+import {
+  formatEnquiry,
+  pickEnquiryRecipient,
+  validateEnquiry,
+  type EnquiryPayload,
+} from '@/lib/enquiry'
 
 /*
  * Enquiry endpoint.
@@ -12,10 +17,15 @@ import { formatEnquiry, validateEnquiry, type EnquiryPayload } from '@/lib/enqui
  *
  * Required to enable delivery:
  *   RESEND_API_KEY   — from resend.com
- *   ENQUIRY_TO       — e.g. anthony@smart-coaching.co.uk
+ *   ENQUIRY_TO       — the default inbox, and the fallback for either region
  *   ENQUIRY_FROM     — e.g. enquiries@send.smart-coaching.co.uk (verified domain)
  *
  * Optional:
+ *   ENQUIRY_TO_UK      — inbox for enquiries from the /uk pages
+ *   ENQUIRY_TO_GLOBAL  — inbox for enquiries from the /global pages
+ *                      Either one absent falls back to ENQUIRY_TO, so routing
+ *                      can be introduced or rolled back one region at a time
+ *                      and an enquiry is never dropped for want of a variable.
  *   ENQUIRY_CC       — extra recipients, comma-separated. Kept separate from
  *                      ENQUIRY_TO so the primary recipient is never disturbed
  *                      when adding or removing someone; deleting this variable
@@ -66,8 +76,10 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY
-  const to = process.env.ENQUIRY_TO
   const from = process.env.ENQUIRY_FROM
+
+  // UK -> Anthony, Global -> Thomas. See pickEnquiryRecipient for the rules.
+  const { to, region: regionKey } = pickEnquiryRecipient(payload.region, process.env)
 
   // Not configured yet — validated, but the client sends it via the user's own
   // email client instead. No data is stored or transmitted by us.
@@ -104,7 +116,7 @@ export async function POST(request: Request) {
       to: [to],
       ...(cc.length > 0 && { cc }),
       reply_to: replyTo,
-      subject: `Analysis enquiry — ${payload.firstName} ${payload.lastName} (${payload.ageGroup})`,
+      subject: `${regionKey === 'global' ? 'Global' : 'UK'} analysis enquiry — ${payload.firstName} ${payload.lastName} (${payload.ageGroup})`,
       text: formatEnquiry(payload),
     }),
   })
