@@ -1,6 +1,3 @@
-import type { LucideIcon } from "lucide-react"
-import { Building2, ClipboardList, User } from "lucide-react"
-
 /*
  * Route model. The region/role choice lives in the URL rather than React
  * state, so a refresh keeps you on the same page, the back button works, and
@@ -47,7 +44,6 @@ export const onboardingRoles: {
   id: string
   title: string
   description: string
-  icon: LucideIcon
   illustration: string
 }[] = [
   {
@@ -55,7 +51,6 @@ export const onboardingRoles: {
     title: "Player",
     description:
       "Improve your game through professional performance analysis and personalised development.",
-    icon: User,
     illustration: "/images/role-player.png",
   },
   {
@@ -63,7 +58,6 @@ export const onboardingRoles: {
     title: "Professional Player",
     description:
       "Advanced tactical analysis and elite performance support for professional footballers.",
-    icon: ClipboardList,
     illustration: "/images/role-pro.png",
   },
   {
@@ -71,7 +65,6 @@ export const onboardingRoles: {
     title: "Agency",
     description:
       "Player profiling, recruitment intelligence and performance reports for agencies.",
-    icon: Building2,
     illustration: "/images/role-agency.png",
   },
 ]

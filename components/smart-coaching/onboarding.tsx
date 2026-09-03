@@ -108,7 +108,6 @@ export function Onboarding() {
 
             <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
               {onboardingRoles.map((r, i) => {
-                const Icon = r.icon
                 const selected = role === r.id
                 return (
                   <OptionCard
@@ -131,16 +130,6 @@ export function Onboarding() {
                         )}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#1c1b1b] via-transparent to-transparent" />
-                      <span
-                        className={cn(
-                          'absolute left-5 top-5 inline-flex size-11 items-center justify-center rounded-lg transition-colors',
-                          selected
-                            ? 'bg-primary text-primary-foreground'
-                            : 'bg-background/80 text-primary backdrop-blur-sm group-hover:bg-primary group-hover:text-primary-foreground',
-                        )}
-                      >
-                        <Icon className="size-5" />
-                      </span>
                     </div>
                     <h2 className="sc-card-title uppercase text-foreground">
                       {r.title}
