@@ -16,8 +16,18 @@ export const metadata: Metadata = {
  * how enquiries are handled — it is a legal representation, and a policy that
  * misdescribes the processing is worse than none.
  */
-const UPDATED = '6 August 2026'
+const UPDATED = '3 September 2026'
+
+/*
+ * Enquiries are routed by region, so the policy has to name both inboxes: a
+ * notice that lists one recipient while the form delivers to another
+ * misdescribes the processing. CONTACT stays the general address for rights
+ * requests and deletion; the pair below is quoted where it matters who
+ * receives an enquiry.
+ */
 const CONTACT = 'anthony@smart-coaching.co.uk'
+const CONTACT_UK = 'anthony@smart-coaching.co.uk'
+const CONTACT_GLOBAL = 'thomas@smartcoachingglobal.com'
 
 /*
  * ?from= carries the variant the visitor came from, so "Back to site" returns
@@ -73,6 +83,13 @@ export default async function PrivacyPage({
               Smart Coaching provides football performance analysis. We are the data controller for
               personal data collected through this website. You can reach us at{' '}
               <A href={`mailto:${CONTACT}`}>{CONTACT}</A>.
+            </P>
+            <P>
+              Enquiries are handled by region. An enquiry submitted from our UK pages goes to
+              Anthony at <A href={`mailto:${CONTACT_UK}`}>{CONTACT_UK}</A>; an enquiry submitted
+              from our Global pages goes to Thomas at{' '}
+              <A href={`mailto:${CONTACT_GLOBAL}`}>{CONTACT_GLOBAL}</A>. Whichever you use, your
+              details reach only the person responsible for that region.
             </P>
           </Section>
 
