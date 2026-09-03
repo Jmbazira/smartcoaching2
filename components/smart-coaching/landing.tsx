@@ -49,8 +49,8 @@ export function Landing({
         {/* UK only: sits between The Quality of Our Work and Trusted by Elite Players. */}
         {isUk && <IndividualTraining />}
         <ElitePlayers content={content.socialProof} />
-        {/* UK agency only: between Trusted by Elite Players and Who's Behind It. */}
-        {isUk && role === 'agency' && <DataEvaluation />}
+        {/* Both agency pages: between Trusted by Elite Players and Who's Behind It. */}
+        {role === 'agency' && <DataEvaluation />}
         <About />
         <CaseStudies />
         {/* Global only: the service tiers are not part of the UK design. They

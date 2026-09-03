@@ -3,13 +3,17 @@ import { agencyEvalCards, type AgencyEvalCard } from './data'
 import { Accent, SectionHeading } from './section-heading'
 
 /*
- * "Data Evaluation" — UK agency page only.
+ * "Player Profiling & Player Data Evaluation Services" — both agency pages.
  *
  * Three cards, each closing with a different proof device: plain metrics,
- * labelled bars, and a trajectory line. Kept on the site's dark background like
- * every other section; the supplied artwork sits on white, which reads as an
- * export background rather than a light band mid-page — flagged for the owner
- * and a one-line change if it was intended.
+ * labelled bars, and a trajectory line.
+ *
+ * Copy and structure follow the supplied design; the type scale, container and
+ * palette do not, deliberately. That artwork is drawn on its own grid — a
+ * 1211.5 container against this site's 1312, neutral #aaa body text against the
+ * warm #d0c6ab used everywhere else, and a #1a1a1a ground against #131313 — so
+ * reproducing its measurements would leave this one section off the rhythm of
+ * every section around it. The tokens win; the words are the design's.
  */
 export function DataEvaluation() {
   return (
@@ -23,10 +27,10 @@ export function DataEvaluation() {
             For Sports Agencies &amp; Representatives
           </span>
 
-          <SectionHeading align="center" className="max-w-[820px]">
-            <Accent>Data</Accent>
+          <SectionHeading align="center" className="max-w-[980px] text-white">
+            Player Profiling &amp;
             <br />
-            <Accent>Evaluation</Accent>
+            Player <Accent>Data Evaluation</Accent> Services
           </SectionHeading>
 
           <p className="max-w-[840px] text-lg leading-[28px] text-muted-foreground">
@@ -40,6 +44,17 @@ export function DataEvaluation() {
           {agencyEvalCards.map((card) => (
             <EvalCard key={card.number} card={card} />
           ))}
+        </div>
+
+        {/* Closing trust line, ruled off from the cards as in the design. */}
+        <div className="flex flex-col items-center gap-3 border-t border-border-subtle pt-10 text-center">
+          <p className="font-display text-2xl uppercase leading-7 text-white sm:text-[28px] sm:leading-8">
+            Trusted by <span className="text-primary">Agencies</span> representing players across
+            Europe
+          </p>
+          <p className="text-base leading-6 text-muted-foreground">
+            Professional-grade analytics. Delivered with clarity and confidentiality.
+          </p>
         </div>
       </div>
     </section>
