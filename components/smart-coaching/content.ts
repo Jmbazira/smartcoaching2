@@ -481,7 +481,7 @@ const ukPro: VariantContent = {
     subheadline:
       "At the top level, the margins are small. We find the ones in your game, show you exactly what's in the way, and build the plan to win them back.",
     image: {
-      src: "/images/heroes/uk-pro.jpg",
+      src: "/images/heroes/uk-pro-v2.jpg",
       width: 3220,
       height: 1886,
       alt: "Professional footballer during a match, with performance metrics overlaid",
