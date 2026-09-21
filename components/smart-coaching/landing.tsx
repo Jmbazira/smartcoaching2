@@ -34,6 +34,7 @@ export function Landing({
 }) {
   const privacyHref = `/privacy?from=${encodeURIComponent(basePath)}`
   const content = getVariantContent(region, role)
+  const isUk = region === 'uk'
 
   return (
     <div className="animate-fade-in">
@@ -44,8 +45,8 @@ export function Landing({
         <Process content={content.steps} />
         <SeeDifferently content={content.benefits} />
         <Quality content={content.addOn} />
-        {/* Sits between The Quality of Our Work and Trusted by Elite Players. */}
-        <IndividualTraining />
+        {/* UK only: sits between The Quality of Our Work and Trusted by Elite Players. */}
+        {isUk && <IndividualTraining />}
         <ElitePlayers content={content.socialProof} />
         {/* Both agency pages: between Trusted by Elite Players and Who's Behind It. */}
         {role === 'agency' && <DataEvaluation />}
