@@ -6,7 +6,6 @@ import { Quality } from './quality'
 import { ElitePlayers } from './elite-players'
 import { About } from './about'
 import { CaseStudies } from './case-studies'
-import { DevelopmentPath } from './development-path'
 import { Booking } from './booking'
 import { LetsTalk } from './lets-talk'
 import { Footer } from './footer'
@@ -35,7 +34,6 @@ export function Landing({
 }) {
   const privacyHref = `/privacy?from=${encodeURIComponent(basePath)}`
   const content = getVariantContent(region, role)
-  const isUk = region === 'uk'
 
   return (
     <div className="animate-fade-in">
@@ -46,16 +44,13 @@ export function Landing({
         <Process content={content.steps} />
         <SeeDifferently content={content.benefits} />
         <Quality content={content.addOn} />
-        {/* UK only: sits between The Quality of Our Work and Trusted by Elite Players. */}
-        {isUk && <IndividualTraining />}
+        {/* Sits between The Quality of Our Work and Trusted by Elite Players. */}
+        <IndividualTraining />
         <ElitePlayers content={content.socialProof} />
         {/* Both agency pages: between Trusted by Elite Players and Who's Behind It. */}
         {role === 'agency' && <DataEvaluation />}
         <About />
         <CaseStudies />
-        {/* Global only: the service tiers are not part of the UK design. They
-            sit before the form so pricing precedes the enquiry. */}
-        {!isUk && <DevelopmentPath />}
         <Booking privacyHref={privacyHref} region={region} />
         <LetsTalk content={content.closing} />
       </main>

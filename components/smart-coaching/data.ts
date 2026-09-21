@@ -96,23 +96,14 @@ export const navLinks = [
   { label: "What We Do", target: "services" },
   { label: "How It Works", target: "process" },
   { label: "Results", target: "case-studies" },
-  { label: "Work With Us", target: "paths" },
+  /*
+    * Points at the enquiry form, not #paths: the Development Path tiers that
+    * owned that anchor are no longer on any page. The design still shows all
+    * four labels, so the item stays and leads to the next thing "work with us"
+    * can mean.
+    */
+  { label: "Work With Us", target: "book" },
 ]
-
-/*
- * The UK pages do not carry the Development Path tiers — that section is not in
- * the approved design — so "Work With Us" has no #paths to reach there. The
- * design still shows all four labels, so the item stays and points at the
- * enquiry form instead, which is the next thing "work with us" can mean.
- *
- * Returning the list per region keeps the navbar's scroll-spy and its rendered
- * links reading from one source; a hardcoded list would leave one of them
- * watching a section that isn't on the page.
- */
-export const getNavLinks = (region: string) =>
-  region === "uk"
-    ? navLinks.map((link) => (link.target === "paths" ? { ...link, target: "book" } : link))
-    : navLinks
 
 /*
  * Hero trust row (2518:10241) — the five major European leagues, in the order

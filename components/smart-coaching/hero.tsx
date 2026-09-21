@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { Check, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/buttons'
 import { cn } from '@/lib/utils'
-import { getNavLinks, leagueLogos } from './data'
+import { leagueLogos, navLinks } from './data'
 import type { VariantContent } from './content'
 
 type HeroContent = NonNullable<VariantContent['hero']>
@@ -311,7 +311,6 @@ function PersonaList({
 
 /* Figma: Header - TopNavBar (2518:10250) — 80px tall, blurred 80% background. */
 export function Navbar({ region, role }: { region: string; role: string }) {
-  const navLinks = getNavLinks(region)
   const active = useActiveSection(navLinks.map((link) => link.target))
   const [menuOpen, setMenuOpen] = useState(false)
 
