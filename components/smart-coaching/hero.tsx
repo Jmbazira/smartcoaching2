@@ -525,8 +525,13 @@ export function Hero({ content }: { content?: HeroContent }) {
               the metric panels sit near the edges and cannot all survive. The
               crop is anchored right-of-centre to hold the player, who is the
               subject, and the scrim below keeps the copy legible over it.
+
+              Not dimmed. The 60% opacity here was inherited from the shared
+              photograph it replaced, and left the artwork visibly washed out
+              against the same image on desktop, which carries no opacity and no
+              scrim. Legibility is the scrim's job, not the image's.
             */}
-            <div className="absolute inset-0 overflow-hidden opacity-60 xl:hidden">
+            <div className="absolute inset-0 overflow-hidden xl:hidden">
               <Image
                 src={content.image.src}
                 alt=""
@@ -581,7 +586,15 @@ export function Hero({ content }: { content?: HeroContent }) {
         <div
           className={cn(
             'absolute inset-0 bg-gradient-to-r from-[#131313] via-[rgba(19,19,19,0.8)] to-[rgba(19,19,19,0)]',
-            content?.image && 'xl:hidden',
+            /*
+              Where the page's own artwork is behind the copy, the scrim keeps a
+              little weight at its right end instead of falling to nothing. With
+              the image no longer dimmed, the lighter kits — uk-agency's pale
+              blue worst of all — put the end of the subheadline at 4.46:1,
+              just under AA. This carries every page past it while leaving the
+              image far brighter than the blanket 60% it used to sit behind.
+            */
+            content?.image && 'xl:hidden bg-gradient-to-r from-[#131313] via-[rgba(19,19,19,0.84)] to-[rgba(19,19,19,0.34)]',
           )}
         />
         <div
