@@ -499,6 +499,16 @@ export function Hero({ content }: { content?: HeroContent }) {
         content?.image &&
           'min-h-[85vh] items-end pb-9 pt-24 supports-[height:100dvh]:min-h-[85dvh]',
         /*
+          Below md the hero stops being an overlay and becomes a column: the
+          whole uncropped composition on top, the copy beneath it. Nothing is
+          anchored to the foot and nothing sits over the picture, which is what
+          makes a zero-crop image possible — an overlay needs the image to fill
+          the frame, and a landscape frame cannot fill a portrait one without
+          losing its sides.
+        */
+        content?.image &&
+          'max-md:min-h-[80vh] max-md:flex-col max-md:items-stretch max-md:justify-center max-md:gap-4 max-md:pb-0 max-md:pt-20 max-md:supports-[height:100dvh]:min-h-[80dvh]',
+        /*
           On a 320x568 screen the copy alone came to 560px and pushed the hero
           to 99% of the viewport, losing the peek. Trimming the vertical rhythm
           below 375px brings it under 85vh there without touching any larger
@@ -543,6 +553,26 @@ export function Hero({ content }: { content?: HeroContent }) {
         />
       )}
 
+      {/*
+        Ambient backdrop, below md only. The contained image leaves space above
+        and below it in an 80dvh frame; rather than flat black bars, a blurred,
+        over-scaled copy of the same artwork fills the frame and the picture
+        floats on its own colours. Over-scaled because a blur samples beyond
+        the element's edges and would otherwise feather to transparent at them.
+      */}
+      {content?.image && (
+        <div aria-hidden className="absolute inset-0 overflow-hidden md:hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={content.image.mobileSrc ?? content.image.src}
+            alt=""
+            aria-hidden
+            className="size-full scale-125 object-cover opacity-60 blur-[25px]"
+          />
+          <div className="absolute inset-0 bg-[#131313]/55" />
+        </div>
+      )}
+
       {/* Background image & overlays (2518:10217) */}
       <div className="absolute inset-0">
         {/*
@@ -571,7 +601,7 @@ export function Hero({ content }: { content?: HeroContent }) {
               against the same image on desktop, which carries no opacity and no
               scrim. Legibility is the scrim's job, not the image's.
             */}
-            <div className="absolute inset-0 overflow-hidden xl:hidden">
+            <div className="absolute inset-0 hidden overflow-hidden md:block xl:hidden">
               {/*
                 A plain <picture>, not next/image: this is art direction, which
                 means swapping the asset itself at a breakpoint rather than
@@ -668,7 +698,8 @@ export function Hero({ content }: { content?: HeroContent }) {
               darkened.
             */
             content?.image &&
-              'xl:hidden bg-[linear-gradient(to_top,#131313_0%,#131313_26%,rgba(19,19,19,0.93)_50%,rgba(19,19,19,0.78)_63%,rgba(19,19,19,0.25)_72%,rgba(19,19,19,0)_80%)]',
+              /* Only where the copy overlays the picture, which below md it no longer does. */
+              'max-md:hidden xl:hidden bg-[linear-gradient(to_top,#131313_0%,#131313_26%,rgba(19,19,19,0.93)_50%,rgba(19,19,19,0.78)_63%,rgba(19,19,19,0.25)_72%,rgba(19,19,19,0)_80%)]',
           )}
         />
         <div
@@ -680,6 +711,37 @@ export function Hero({ content }: { content?: HeroContent }) {
         />
       </div>
 
+      {/*
+        The uncropped composition, below md only. Width-driven with height
+        auto, so the element simply takes the image's own ratio — there is no
+        object-fit to crop against and no fixed box to overflow. Every pixel
+        the desktop hero shows is shown here.
+
+        Full-bleed rather than inside the container: the artwork's own frame
+        reads better edge to edge, and the ambient backdrop behind it carries
+        the colour out to the screen edges either way.
+      */}
+      {content?.image && (
+        <div className="relative w-full md:hidden">
+          <picture>
+            {content.image.mobileSrc && (
+              <source media="(max-width: 767px)" srcSet={content.image.mobileSrc} />
+            )}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={content.image.src}
+              alt={content.image.alt}
+              width={content.image.width}
+              height={content.image.height}
+              fetchPriority="high"
+              loading="eager"
+              decoding="async"
+              className="h-auto w-full"
+            />
+          </picture>
+        </div>
+      )}
+
       {/* Content container (2518:10224) — 12-col grid, copy occupies cols 1-6 */}
       <div
         className={cn(
@@ -688,13 +750,19 @@ export function Hero({ content }: { content?: HeroContent }) {
           content?.image && 'xl:absolute xl:inset-x-0 xl:bottom-0 xl:top-20 xl:items-center',
         )}
       >
-        <div className="col-span-12 flex flex-col gap-8 py-12 max-[374px]:gap-4 max-[374px]:py-2 lg:col-span-6">
+        <div className="col-span-12 flex flex-col gap-8 py-12 max-md:gap-4 max-md:py-5 max-[374px]:gap-3 max-[374px]:py-4 lg:col-span-6">
           <div className="flex flex-col gap-4">
             {content?.eyebrow && (
               <p className="sc-eyebrow text-muted-foreground">{content.eyebrow}</p>
             )}
 
-            <h1 className="sc-heading text-foreground">
+            {/*
+              sc-heading's own clamp bottoms out at 2.25rem, which is tuned for
+              the overlay layout. In the stacked one the copy has less height to
+              work with, so the hero headline gets its own clamp below md —
+              proportional across 320-480 rather than flat.
+            */}
+            <h1 className="sc-heading text-foreground max-md:text-[clamp(1.9rem,8.5vw,2.75rem)]">
               {content?.heading ? (
                 <>
                   {content.heading.lead}
@@ -716,14 +784,15 @@ export function Hero({ content }: { content?: HeroContent }) {
               only rendered where a variant supplies one.
             */}
             {content?.subheadline && (
-              <p className="max-w-[640px] text-lg leading-[28px] text-muted-foreground">
+              <p className="max-w-[640px] text-lg leading-[28px] text-muted-foreground max-md:text-base max-md:leading-6">
                 {content.subheadline}
               </p>
             )}
           </div>
 
-          <div className="flex flex-wrap gap-4 pt-4">
-            <Button onClick={() => scrollToId('book')}>
+          {/* Full width below sm; the default size is already a 56px target. */}
+          <div className="flex flex-wrap gap-4 pt-4 max-sm:flex-col">
+            <Button className="max-sm:w-full" onClick={() => scrollToId('book')}>
               {content?.cta ?? 'Start your Journey Now'}
             </Button>
           </div>
