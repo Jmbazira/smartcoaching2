@@ -474,6 +474,14 @@ export function Hero({ content }: { content?: HeroContent }) {
       className={cn(
         'relative flex min-h-[560px] items-center overflow-hidden pb-20 pt-32 sm:min-h-[720px] lg:min-h-[1015px] lg:pb-[140px] lg:pt-[220px]',
         /*
+          On a phone the copy drops to the foot of the hero rather than sitting
+          in the middle of it. The artwork is a landscape composition on a
+          portrait screen, so something has to give: anchoring the copy low
+          leaves the whole upper frame to the player, who is the subject, and
+          confines the scrim to the band the text actually occupies.
+        */
+        content?.image && 'min-h-[700px] items-end pb-9 pt-24 sm:min-h-[780px]',
+        /*
           Where a variant supplies artwork, the hero takes that artwork's own
           aspect ratio from xl up. The design's hero is 1610x943 (1.71:1) while
           this section was 1.42:1 — the artwork could never fill it, which is
@@ -594,13 +602,26 @@ export function Hero({ content }: { content?: HeroContent }) {
               just under AA. This carries every page past it while leaving the
               image far brighter than the blanket 60% it used to sit behind.
             */
-            content?.image && 'xl:hidden bg-gradient-to-r from-[#131313] via-[rgba(19,19,19,0.84)] to-[rgba(19,19,19,0.34)]',
+            /*
+              Vertical, not horizontal. The left-to-right scrim is a desktop
+              idea — copy on the left, artwork on the right — and on a
+              full-width phone layout it sat fully opaque over the left of the
+              frame and 84% over the middle, erasing most of the picture. That,
+              not the image, was what still read as washed out.
+
+              Bottom-up instead: solid under the copy, clear by the upper third,
+              so the player is seen at full strength and only the text band is
+              darkened.
+            */
+            content?.image &&
+              'xl:hidden bg-[linear-gradient(to_top,#131313_0%,#131313_26%,rgba(19,19,19,0.93)_50%,rgba(19,19,19,0.78)_63%,rgba(19,19,19,0.25)_72%,rgba(19,19,19,0)_80%)]',
           )}
         />
         <div
           className={cn(
             'bg-grid absolute inset-y-[42px] left-0 right-0 opacity-20 lg:left-[342px]',
-            content?.image && 'xl:hidden',
+            /* Belongs to the shared photograph; over the artwork it is haze. */
+            content?.image && 'hidden',
           )}
         />
       </div>
