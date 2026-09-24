@@ -516,21 +516,25 @@ export function Hero({ content }: { content?: HeroContent }) {
         {content?.image ? (
           <>
             {/*
-              The per-page artwork is a split composition with metric panels
-              arranged around the player, so it only works where there is width
-              for the copy to sit clear of it. Below xl the panels collide with
-              the headline, so those widths keep the shared full-bleed photo
-              instead.
+              Below xl the same artwork runs full-bleed behind the copy. It used
+              to fall back to one shared photograph here, which meant every page
+              — UK and Global, all three roles — showed the same image on a
+              phone while the desktop showed six different ones.
+
+              It is a wide split composition, so a portrait viewport crops it:
+              the metric panels sit near the edges and cannot all survive. The
+              crop is anchored right-of-centre to hold the player, who is the
+              subject, and the scrim below keeps the copy legible over it.
             */}
             <div className="absolute inset-0 overflow-hidden opacity-60 xl:hidden">
               <Image
-                src="/images/figma/hero-analysis.jpg"
+                src={content.image.src}
                 alt=""
                 aria-hidden
                 fill
                 priority
                 sizes="100vw"
-                className="object-cover object-[center_top]"
+                className="object-cover object-[62%_top]"
               />
             </div>
             {/*
