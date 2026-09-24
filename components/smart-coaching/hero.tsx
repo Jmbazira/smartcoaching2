@@ -480,7 +480,39 @@ export function Hero({ content }: { content?: HeroContent }) {
           leaves the whole upper frame to the player, who is the subject, and
           confines the scrim to the band the text actually occupies.
         */
-        content?.image && 'min-h-[700px] items-end pb-9 pt-24 sm:min-h-[780px]',
+        /*
+          Height is 85dvh, not 100vh. On iOS Safari and Android Chrome the
+          address bar collapses on scroll, so vh units resolve against the
+          larger viewport and the hero jumps; dvh tracks the visible viewport
+          instead. 85 rather than 100 deliberately leaves roughly 15% of the
+          next section showing at the fold, which is what tells a reader there
+          is more below.
+
+          No floor: this is a min-height, so on a very short viewport the copy
+          simply makes the section taller. Forcing a floor would instead push
+          the hero past the fold on a 320x568 screen, where 85vh is 483px, and
+          cost the very peek the 85 exists to create.
+
+          supports- gives the vh fallback first for anything predating dvh
+          (iOS < 15.4, Chrome < 108).
+        */
+        content?.image &&
+          'min-h-[85vh] items-end pb-9 pt-24 supports-[height:100dvh]:min-h-[85dvh]',
+        /*
+          On a 320x568 screen the copy alone came to 560px and pushed the hero
+          to 99% of the viewport, losing the peek. Trimming the vertical rhythm
+          below 375px brings it under 85vh there without touching any larger
+          phone.
+        */
+        /*
+          Below 375px the hero compresses to ~483px and the copy, being bottom
+          anchored, rose until the headline sat on the TOP SPEED panel. Zooming
+          or recropping cannot fix it: in these compositions the panel and the
+          player's head overlap horizontally, so anything that removes one
+          clips the other. Reclaiming the copy's own spacing moves it down
+          clear of the panel and costs nothing else.
+        */
+        content?.image && 'max-[374px]:pb-2 max-[374px]:pt-16',
         /*
           Where a variant supplies artwork, the hero takes that artwork's own
           aspect ratio from xl up. The design's hero is 1610x943 (1.71:1) while
@@ -540,15 +572,37 @@ export function Hero({ content }: { content?: HeroContent }) {
               scrim. Legibility is the scrim's job, not the image's.
             */}
             <div className="absolute inset-0 overflow-hidden xl:hidden">
-              <Image
-                src={content.image.src}
-                alt=""
-                aria-hidden
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover object-[62%_top]"
-              />
+              {/*
+                A plain <picture>, not next/image: this is art direction, which
+                means swapping the asset itself at a breakpoint rather than
+                serving sizes of one asset, and next/image cannot express that.
+                Both files are pre-optimised — the mobile crop is 37-63KB
+                against a 400-800KB source — so nothing is lost by going direct,
+                and it avoids a re-encode of an already-tuned image.
+
+                This is the LCP element on a phone, hence eager + high priority.
+              */}
+              <picture>
+                {content.image.mobileSrc && (
+                  <source media="(max-width: 767px)" srcSet={content.image.mobileSrc} />
+                )}
+                <source media="(min-width: 768px)" srcSet={content.image.src} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={content.image.src}
+                  alt={content.image.alt}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
+                  /*
+                    The mobile asset is already framed on the player, so it is
+                    centred; the landscape asset still needs the 62% anchor that
+                    holds the player and the TOP SPEED panel.
+
+                  */
+                  className="size-full object-cover object-center md:object-[62%_top]"
+                />
+              </picture>
             </div>
             {/*
               object-contain, not cover: the metric panels sit close to all four
@@ -634,7 +688,7 @@ export function Hero({ content }: { content?: HeroContent }) {
           content?.image && 'xl:absolute xl:inset-x-0 xl:bottom-0 xl:top-20 xl:items-center',
         )}
       >
-        <div className="col-span-12 flex flex-col gap-8 py-12 lg:col-span-6">
+        <div className="col-span-12 flex flex-col gap-8 py-12 max-[374px]:gap-4 max-[374px]:py-2 lg:col-span-6">
           <div className="flex flex-col gap-4">
             {content?.eyebrow && (
               <p className="sc-eyebrow text-muted-foreground">{content.eyebrow}</p>

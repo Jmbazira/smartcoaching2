@@ -48,7 +48,13 @@ export type VariantContent = {
      * every artwork shares once its nav strip is cropped, so the container and
      * the image match exactly and nothing is ever cropped.
      */
-    image?: { src: string; alt: string; width: number; height: number }
+    /*
+     * `src` is the wide composition the desktop hero uses. `mobileSrc` is a 4:5
+     * crop of it, framed on the player, served below 768px as true art
+     * direction — CSS alone could only cover-crop the landscape asset and show
+     * about a third of its width on a phone.
+     */
+    image?: { src: string; mobileSrc?: string; alt: string; width: number; height: number }
   }
   /*
    * Feeds the Core Services section. `heading` is optional so a variant can
@@ -133,7 +139,11 @@ const variant = (
   subheadline: string,
 ): VariantContent => ({
   intro: { paragraphs: INTRO_PARAGRAPHS },
-  hero: { subheadline, image },
+  /* The mobile crop is built from the same asset and sits beside it. */
+  hero: {
+    subheadline,
+    image: { ...image, mobileSrc: image.src.replace(/\.jpg$/, "-mobile.webp") },
+  },
 })
 
 const ukPlayer: VariantContent = variant({
