@@ -740,11 +740,17 @@ export function Hero({ content }: { content?: HeroContent }) {
                 Full width always, so no side gap can appear. Height is capped
                 and the overflow cropped vertically: on a tall phone the cap
                 does not bind and the whole frame shows, on a short one the
-                headroom above and below the player gives way rather than the
-                hero swallowing the fold. Cropping horizontally instead would
-                bring back the empty column this asset exists to remove.
+                lower body gives way rather than the hero swallowing the fold.
+                Cropping horizontally instead would bring back the empty column
+                this asset exists to remove.
+
+                object-top, not the default centre. Centred, the cap took its
+                crop equally from both ends and sliced the tops of heads —
+                which is the one part of a portrait that cannot be lost.
+                Anchored to the top, the whole head and torso are always in
+                frame and the trim falls below the waist.
               */
-              className="h-auto max-h-[34vh] w-full object-cover max-[374px]:max-h-[29vh] supports-[height:100dvh]:max-h-[34dvh] max-[374px]:supports-[height:100dvh]:max-h-[29dvh]"
+              className="h-auto max-h-[34vh] w-full object-cover object-top max-[374px]:max-h-[29vh] supports-[height:100dvh]:max-h-[34dvh] max-[374px]:supports-[height:100dvh]:max-h-[29dvh]"
             />
           </picture>
         </div>
