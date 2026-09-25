@@ -507,7 +507,7 @@ export function Hero({ content }: { content?: HeroContent }) {
           losing its sides.
         */
         content?.image &&
-          'max-md:min-h-[80vh] max-md:flex-col max-md:items-stretch max-md:justify-center max-md:gap-4 max-md:pb-0 max-md:pt-20 max-md:supports-[height:100dvh]:min-h-[80dvh]',
+          'max-md:min-h-[80vh] max-md:flex-col max-md:items-stretch max-md:justify-center max-md:gap-5 max-md:pb-0 max-md:pt-20 max-md:supports-[height:100dvh]:min-h-[80dvh]',
         /*
           On a 320x568 screen the copy alone came to 560px and pushed the hero
           to 99% of the viewport, losing the peek. Trimming the vertical rhythm
@@ -722,7 +722,7 @@ export function Hero({ content }: { content?: HeroContent }) {
         the colour out to the screen edges either way.
       */}
       {content?.image && (
-        <div className="relative w-full md:hidden">
+        <div className="relative h-auto w-full overflow-visible px-4 py-2 md:hidden">
           <picture>
             {content.image.mobileSrc && (
               <source media="(max-width: 767px)" srcSet={content.image.mobileSrc} />
@@ -737,20 +737,16 @@ export function Hero({ content }: { content?: HeroContent }) {
               loading="eager"
               decoding="async"
               /*
-                Full width always, so no side gap can appear. Height is capped
-                and the overflow cropped vertically: on a tall phone the cap
-                does not bind and the whole frame shows, on a short one the
-                lower body gives way rather than the hero swallowing the fold.
-                Cropping horizontally instead would bring back the empty column
-                this asset exists to remove.
+                No height cap and no crop: width drives, height follows the
+                image's own ratio, so head, full body and every floating panel
+                are shown whole. object-contain and object-center are stated
+                explicitly, though with height auto there is no box to fit
+                against and nothing for either to crop.
 
-                object-top, not the default centre. Centred, the cap took its
-                crop equally from both ends and sliced the tops of heads —
-                which is the one part of a portrait that cannot be lost.
-                Anchored to the top, the whole head and torso are always in
-                frame and the trim falls below the waist.
+                The trade this makes is the fold — see the section's min-height
+                note. It was asked for twice and is the owner's call.
               */
-              className="h-auto max-h-[34vh] w-full object-cover object-top max-[374px]:max-h-[29vh] supports-[height:100dvh]:max-h-[34dvh] max-[374px]:supports-[height:100dvh]:max-h-[29dvh]"
+              className="block h-auto w-full object-contain object-center"
             />
           </picture>
         </div>
