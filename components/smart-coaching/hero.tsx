@@ -736,7 +736,15 @@ export function Hero({ content }: { content?: HeroContent }) {
               fetchPriority="high"
               loading="eager"
               decoding="async"
-              className="h-auto w-full"
+              /*
+                Full width always, so no side gap can appear. Height is capped
+                and the overflow cropped vertically: on a tall phone the cap
+                does not bind and the whole frame shows, on a short one the
+                headroom above and below the player gives way rather than the
+                hero swallowing the fold. Cropping horizontally instead would
+                bring back the empty column this asset exists to remove.
+              */
+              className="h-auto max-h-[34vh] w-full object-cover max-[374px]:max-h-[29vh] supports-[height:100dvh]:max-h-[34dvh] max-[374px]:supports-[height:100dvh]:max-h-[29dvh]"
             />
           </picture>
         </div>
@@ -750,7 +758,7 @@ export function Hero({ content }: { content?: HeroContent }) {
           content?.image && 'xl:absolute xl:inset-x-0 xl:bottom-0 xl:top-20 xl:items-center',
         )}
       >
-        <div className="col-span-12 flex flex-col gap-8 py-12 max-md:gap-4 max-md:py-5 max-[374px]:gap-3 max-[374px]:py-4 lg:col-span-6">
+        <div className="col-span-12 flex flex-col gap-8 py-12 max-md:gap-4 max-md:py-5 max-[374px]:gap-2 max-[374px]:py-3 lg:col-span-6">
           <div className="flex flex-col gap-4">
             {content?.eyebrow && (
               <p className="sc-eyebrow text-muted-foreground">{content.eyebrow}</p>
