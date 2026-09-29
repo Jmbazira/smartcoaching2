@@ -79,7 +79,14 @@ export function Onboarding() {
                       alt={`${r.title} map`}
                       fill
                       className={cn(
-                        'object-contain p-6 transition-opacity',
+                        /*
+                          Contain with no padding: the map grows to the panel's
+                          full height instead of floating in the middle of it.
+                          Not cover — both assets are 1.2:1 with wide baked-in
+                          margins while the panel is nearer 2:1, so cover scales
+                          by width and crops the artwork clean out of frame.
+                        */
+                        'object-contain transition-opacity',
                         region === r.id ? 'opacity-100' : 'opacity-60 group-hover:opacity-100',
                       )}
                     />

@@ -61,10 +61,6 @@ export function Process({ content }: { content?: StepsContent }) {
                 </div>
 
                 <article className="relative flex h-full w-full flex-col gap-3 overflow-hidden rounded-xl border border-border bg-[#1c1b1b] p-5 lg:p-[25px]">
-                  {/* Mobile counterpart to the badge above, attached to the card. */}
-                  <span className="absolute right-4 top-4 z-[1] text-xs font-bold uppercase leading-3 tracking-[1.2px] text-subtle lg:hidden">
-                    {step.step}
-                  </span>
                   <div className="relative h-32 w-full overflow-hidden rounded-lg border border-[#3a3939] bg-background">
                     <StepVisual visual={step.visual} />
                   </div>

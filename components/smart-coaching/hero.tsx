@@ -722,7 +722,7 @@ export function Hero({ content }: { content?: HeroContent }) {
         the colour out to the screen edges either way.
       */}
       {content?.image && (
-        <div className="relative h-auto w-full overflow-visible px-5 py-2 md:hidden">
+        <div className="relative h-auto w-full overflow-hidden md:hidden">
           <picture>
             {content.image.mobileSrc && (
               <source media="(max-width: 767px)" srcSet={content.image.mobileSrc} />
@@ -749,6 +749,16 @@ export function Hero({ content }: { content?: HeroContent }) {
               className="block h-auto w-full object-contain object-center"
             />
           </picture>
+          {/*
+            Fades the foot of the picture into the page rather than ending it
+            on a hard horizontal line above the headline. Tall enough to read
+            as a transition and not a band, and pointer-events-none so it never
+            sits between a finger and anything beneath it.
+          */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#131313] via-[rgba(19,19,19,0.72)] to-transparent"
+          />
         </div>
       )}
 
