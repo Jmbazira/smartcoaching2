@@ -18,7 +18,7 @@ export function CoreServices({ content }: { content?: IntroContent }) {
       <div className="pointer-events-none absolute -left-24 -top-24 size-96 rounded-full bg-[rgba(255,243,214,0.05)] blur-[60px]" />
 
       <div className="sc-container relative grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="col-span-12 flex flex-col gap-8 self-center lg:col-span-6">
+        <div className="flex flex-col gap-8 self-center lg:col-span-6">
           <SectionHeading>
             {content?.heading ? (
               <>
@@ -80,7 +80,7 @@ export function CoreServices({ content }: { content?: IntroContent }) {
         {/* Right column: coach image behind a bottom fade (2518:10322).
             Figma desaturates this via a white mix-blend-saturation layer; kept
             in colour here at the client's request. */}
-        <div className="col-span-12 lg:col-span-6">
+        <div className="lg:col-span-6">
           <div className="relative h-[380px] overflow-hidden lg:h-[764px] rounded-xl border border-border p-px">
             <Image
               src="/images/figma/services-coach.jpg"

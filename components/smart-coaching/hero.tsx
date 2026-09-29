@@ -722,7 +722,7 @@ export function Hero({ content }: { content?: HeroContent }) {
         the colour out to the screen edges either way.
       */}
       {content?.image && (
-        <div className="relative h-auto w-full overflow-visible px-4 py-2 md:hidden">
+        <div className="relative h-auto w-full overflow-visible px-5 py-2 md:hidden">
           <picture>
             {content.image.mobileSrc && (
               <source media="(max-width: 767px)" srcSet={content.image.mobileSrc} />
@@ -755,12 +755,19 @@ export function Hero({ content }: { content?: HeroContent }) {
       {/* Content container (2518:10224) — 12-col grid, copy occupies cols 1-6 */}
       <div
         className={cn(
+          /*
+            col-span-* only from lg, where the 12 columns actually exist. A
+            bare col-span-12 on a single-column grid does not mean "full
+            width" — it spans twelve tracks, eleven of which the browser
+            creates implicitly and sizes to content, so the row grows past the
+            container and the text is cut off at the screen edge.
+          */
           'sc-container relative grid grid-cols-1 gap-6 lg:grid-cols-12',
           /* Overlaid on the artwork band; the spacer owns the height at xl. */
           content?.image && 'xl:absolute xl:inset-x-0 xl:bottom-0 xl:top-20 xl:items-center',
         )}
       >
-        <div className="col-span-12 flex flex-col gap-8 py-12 max-md:gap-4 max-md:py-5 max-[374px]:gap-2 max-[374px]:py-3 lg:col-span-6">
+        <div className="flex flex-col gap-8 py-12 max-md:gap-4 max-md:py-5 max-[374px]:gap-2 max-[374px]:py-3 lg:col-span-6">
           <div className="flex flex-col gap-4">
             {content?.eyebrow && (
               <p className="sc-eyebrow text-muted-foreground">{content.eyebrow}</p>
