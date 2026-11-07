@@ -1,39 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Coaching
 
-## Getting Started
+Marketing site for Smart Coaching, a football performance-analysis service.
+Live at [smartcoachingglobal.com](https://www.smartcoachingglobal.com).
 
-First, run the development server:
+## What it does
+
+A visitor lands on the gate at `/`, picks a region and then a role, and is sent
+to the page written for that combination. Each page explains the analysis
+service, shows proof, and ends in an enquiry form that reaches the right inbox.
+
+### Six pages from one codebase
+
+Region and role live in the URL rather than in React state, so a refresh keeps
+you in place, the back button works, and any variant can be linked directly.
+
+| | `player` | `pro` | `agency` |
+|---|---|---|---|
+| `uk` | `/uk/player` | `/uk/pro` | `/uk/agency` |
+| `global` | `/global/player` | `/global/pro` | `/global/agency` |
+
+All six are statically generated at build time from `app/[region]/[role]`.
+
+### What a page contains
+
+Sections render in this order. Two are conditional, so the six pages differ in
+structure as well as copy:
+
+1. **Hero** — headline, subheadline and the page's own artwork
+2. **Core services** — what the service is, and four service cards
+3. **Process** — the three-step analysis journey
+4. **See the game differently** — five feature cards
+5. **Quality of our work** — the Performance 360 add-on
+6. **Individual 1-to-1 training** — *UK pages only*; delivery modules and the EBT triangle
+7. **Trusted by elite players** — eight featured athletes, expanding to a 31-strong roster
+8. **Player profiling & data evaluation** — *agency pages only*
+9. **Who's behind it** — credentials
+10. **Results** — case studies
+11. **Book your analysis** — the enquiry form
+12. **Let's talk** — closing CTA
+
+Region and role are also switchable from the header without returning to the
+gate, so a visitor who picked wrong isn't stuck.
+
+### Copy and content
+
+Per-page copy lives in `components/smart-coaching/content.ts`, one entry per
+variant. Every field is optional and falls back to the component's own default,
+so a variant overrides only what differs. Today that is the hero artwork and,
+for the Global pages, the hero subheadline — everything else is shared.
+
+### The enquiry form
+
+`POST /api/enquiry` validates the submission in `lib/enquiry.ts`, then routes it
+by region: UK enquiries go to one inbox and Global to another, each falling back
+to a default if its address isn't configured. That means routing can be turned
+on or rolled back one region at a time without disturbing the primary recipient.
+
+| Variable | Purpose |
+|---|---|
+| `RESEND_API_KEY` | Resend credential for sending |
+| `ENQUIRY_FROM` | Sender address |
+| `ENQUIRY_TO` | Default inbox, and the fallback for either region |
+| `ENQUIRY_TO_UK` | Inbox for enquiries from `/uk` pages |
+| `ENQUIRY_TO_GLOBAL` | Inbox for enquiries from `/global` pages |
+| `ENQUIRY_CC` | Optional extra recipient, for testing |
+
+Vercel bakes environment variables in at deploy time, so changing one requires a
+redeploy before it takes effect.
+
+## Running it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build; the authoritative check
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The dev server binds to `0.0.0.0`, so it is reachable from a phone on the same
+network at `http://<your-LAN-ip>:3000`. `localhost` on a phone means the phone.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Verifying changes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The production build is the check that matters — dev can serve a page that the
+build rejects. Two traps worth knowing:
 
-## Learn More
+- **Headless Chrome will not lay out below ~600px on this machine.** It renders
+  wider and crops, which looks exactly like a mobile overflow bug. Use real
+  device emulation for anything narrower.
+- **Next caches optimised images by URL.** Replacing an image in place shows no
+  change locally or in production; rename the file instead. That is why one
+  asset is `uk-pro-v2.jpg`.
 
-To learn more about Next.js, take a look at the following resources:
+## Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4
+(CSS-first `@theme`) · Resend · deployed on Vercel.
 
 ## Repositories and deployment
 
